@@ -91,6 +91,40 @@
 }
 
 @layer base {
+  html:has(.public-home),
+  body:has(.public-home) {
+    background: #1E5D5C;
+  }
+
+  .public-hero-art {
+    position: absolute;
+    inset: 0;
+    background: url('/images/taskforge-wave.webp') center 160% / auto 72% no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.9;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .public-hero-art {
+      background-size: cover;
+      background-position: center 80px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .public-hero-art {
+      inset: auto;
+      left: -30px;
+      top: 165px;
+      width: max(1684px, calc(100vw + 60px));
+      aspect-ratio: 1684 / 946.08;
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: color-dodge;
+      opacity: 1;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;

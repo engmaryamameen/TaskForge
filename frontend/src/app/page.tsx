@@ -33,12 +33,12 @@ export default function HomePage() {
   if (status === 'authenticated') return null;
 
   return (
-    <div className="min-h-dvh bg-white text-[#142B3D]">
+    <div className="public-home min-h-dvh bg-[linear-gradient(180deg,#0C111D_0%,#1E5D5C_1024px)] text-white">
       <main>
-        <section className="px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10 lg:pt-9" aria-labelledby="home-title">
-          <div className="relative mx-auto max-w-[1480px] overflow-hidden rounded-t-[24px] bg-[linear-gradient(180deg,#0C111D_0%,#1E5D5C_100%)] text-white sm:rounded-t-[30px]">
+        <section className="w-full lg:min-h-[1024px]" aria-labelledby="home-title">
+          <div className="relative w-full overflow-hidden lg:min-h-[1024px]">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div className="absolute inset-0 bg-[url('/images/taskforge-wave.webp')] bg-[length:auto_72%] bg-[position:center_160%] bg-no-repeat opacity-90 mix-blend-screen sm:bg-cover sm:bg-[position:center_80px]" />
+              <div className="public-hero-art" />
               <div className="absolute inset-0 bg-gradient-to-b from-[#0C111D]/30 via-transparent to-transparent" />
             </div>
 
@@ -67,20 +67,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="why-taskforge" className="bg-white px-3 sm:px-6 lg:px-10" aria-labelledby="why-title">
-          <div className="mx-auto max-w-[1480px] overflow-hidden rounded-b-[24px] bg-[linear-gradient(180deg,#1E5D5C,#18494C)] px-6 pb-16 pt-12 text-white sm:rounded-b-[30px] sm:px-10 lg:px-16 lg:pb-20 lg:pt-14">
+        <section id="why-taskforge" className="px-3 sm:px-6 lg:px-10" aria-labelledby="why-title">
+          <div className="mx-auto max-w-[1480px] overflow-hidden border-t border-white/10 px-6 pb-14 pt-12 sm:px-10 lg:px-16 lg:pb-10 lg:pt-14">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#77D7CA]">How it works</p><h2 id="why-title" className="mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium tracking-[-0.06em]">A simpler way to keep moving.</h2></div><p className="max-w-[380px] text-[14px] leading-relaxed text-[#B8D1D1]">A focused set of tools for planning, ownership, and progress.</p></div>
             <div className="mt-9 grid gap-3 md:grid-cols-3">
               {features.map((feature) => <div key={feature.number} className="min-h-[210px] rounded-[17px] border border-white/15 bg-white/[0.075] px-7 py-7 shadow-[0_12px_35px_rgba(9,34,40,0.08)] sm:px-8 sm:py-8"><span className="text-[12px] font-semibold text-[#7DE0D3]">{feature.number} /</span><h3 className="mt-7 text-[21px] font-semibold tracking-[-0.045em] text-white">{feature.title}</h3><p className="mt-2 max-w-[315px] text-[14px] leading-[1.65] text-[#BED2D1]">{feature.description}</p></div>)}
             </div>
           </div>
         </section>
-        <section id="workspace" className="mx-auto grid max-w-[1380px] items-center gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-28" aria-labelledby="workspace-title">
+        <section id="workspace" className="mx-auto grid max-w-[1380px] items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-14" aria-labelledby="workspace-title">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#287B83]">The workspace</p>
-            <h2 id="workspace-title" className="mt-4 max-w-[480px] text-[clamp(2.35rem,4vw,3.85rem)] font-medium leading-[1.08] tracking-[-0.065em] text-[#142B3D]">The whole project, in view.</h2>
-            <p className="mt-5 max-w-[430px] text-[16px] leading-[1.75] text-[#58707D]">Plan the work, move tasks across a board, and keep your team on the same page as plans change.</p>
-            <Link href="/register" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#125E75] hover:underline">Start with a workspace <span aria-hidden="true">↗</span></Link>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8AE0D4]">The workspace</p>
+            <h2 id="workspace-title" className="mt-4 max-w-[480px] text-[clamp(2.35rem,4vw,3.85rem)] font-medium leading-[1.08] tracking-[-0.065em] text-white">The whole project, in view.</h2>
+            <p className="mt-5 max-w-[430px] text-[16px] leading-[1.75] text-[#C0D8D8]">Plan the work, move tasks across a board, and keep your team on the same page as plans change.</p>
+            <Link href="/register" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#A5EEE1] hover:underline">Start with a workspace <span aria-hidden="true">↗</span></Link>
           </div>
 
           <div className="rounded-[22px] border border-[#DCE7E5] bg-[#F7FAF9] p-3 shadow-[0_25px_70px_rgba(19,45,55,0.09)] sm:p-5" aria-label="Sample project board">
@@ -110,7 +110,7 @@ export default function HomePage() {
 
       </main>
 
-      <footer className="border-t border-[#E7EDEA] px-6 py-7 sm:px-10"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 text-[13px] text-[#7B8C94] sm:flex-row sm:items-center"><Brand /><span>© {new Date().getFullYear()} TaskForge</span></div></footer>
+      <footer className="border-t border-white/15 px-6 py-7 sm:px-10"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 text-[13px] text-[#ACC7C8] sm:flex-row sm:items-center"><Brand inverted /><span>© {new Date().getFullYear()} TaskForge</span></div></footer>
     </div>
   );
 }

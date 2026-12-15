@@ -18,13 +18,15 @@ TaskForge already had a broad feature set and attractive screens, but the public
 
 ## Design direction
 
-TaskForge uses a practical hierarchy: the next action first, then current work, then reporting when there is enough data to report. The public page has a white outer canvas and a navy-to-teal gradient under artwork supplied for this project; the auth screens keep the canvas white, give more width to the form, and use a smaller project preview. The board preview shows sample data without invented customer logos, counts, or claims. The dashboard shows real projects before it has tasks, then introduces charts only when there is enough task data. Mobile controls stay in the document flow and task movement is available through the edit form as well as drag and drop. This direction draws on [Linear's interface thinking](https://linear.app/now/behind-the-latest-design-refresh), [GitHub Projects' interchangeable views](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project), and [Asana's accessible design guidance](https://asana.com/inside-asana/accessible-design), without reproducing their layouts.
+TaskForge uses a practical hierarchy: the next action first, then current work, then reporting when there is enough data to report. The public page carries a navy-to-teal gradient from top to footer under artwork supplied for this project; the auth screens keep the canvas white, give more width to the form, and use a smaller project preview. The board preview shows sample data without invented customer logos, counts, or claims. The dashboard shows real projects before it has tasks, then introduces charts only when there is enough task data. Mobile controls stay in the document flow and task movement is available through the edit form as well as drag and drop. This direction draws on [Linear's interface thinking](https://linear.app/now/behind-the-latest-design-refresh), [GitHub Projects' interchangeable views](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project), and [Asana's accessible design guidance](https://asana.com/inside-asana/accessible-design), without reproducing their layouts.
 
 ## Screenshots from the local checkout
 
 ![Public home on desktop](screenshots/home-desktop.jpg)
 
 ![Public home on mobile](screenshots/home-mobile.jpg)
+
+![Public home at tablet width](screenshots/home-tablet.jpg)
 
 ![Desktop sign-in with a smaller project preview](screenshots/login-desktop.jpg)
 
