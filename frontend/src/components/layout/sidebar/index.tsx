@@ -13,9 +13,9 @@ import {
   IconUsers,
   IconActivity,
   IconSettings,
-  IconBolt,
   IconSearch,
 } from '@/components/icons';
+import { Wordmark } from '@/components/brand/wordmark';
 import { useCommandPalette } from '@/features/command/use-command-palette';
 import { matchTasksSubNav } from '@/features/tasks/lib/task-subnav-match';
 
@@ -111,12 +111,7 @@ export function Sidebar() {
       >
         {/* Logo */}
         <div className="flex h-16 shrink-0 items-center gap-2.5 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 shadow-soft">
-            <IconBolt className="h-5 w-5 text-white" />
-          </div>
-          <Link href="/dashboard" className="text-[17px] font-bold tracking-tight text-neutral-900">
-            TaskForge
-          </Link>
+          <Link href="/dashboard" className="inline-flex min-h-11 items-center"><Wordmark className="text-[21px]" /></Link>
           <button type="button" onClick={closeMobileSidebar} aria-label="Close navigation" className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 md:hidden">
             <span aria-hidden>×</span>
           </button>

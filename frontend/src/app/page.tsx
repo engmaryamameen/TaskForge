@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { IconBolt } from '@/components/icons';
+import { Wordmark } from '@/components/brand/wordmark';
 import { useSessionGuard } from '@/features/auth/hooks/useSessionGuard';
 
 const sampleColumns = [
@@ -15,17 +15,6 @@ const features = [
   { number: '02', title: 'Tasks with clear owners', description: 'See what is next, who owns it, and where it stands.' },
   { number: '03', title: 'Work together in context', description: 'Updates and notifications stay close to the work.' },
 ];
-
-function Brand({ inverted = false }: { inverted?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 text-[18px] font-semibold tracking-[-0.05em] ${inverted ? 'text-white' : 'text-[#142B3D]'}`}>
-      <span className={`flex h-9 w-9 items-center justify-center rounded-[11px] ${inverted ? 'bg-[#43C3C0] text-[#0A2731]' : 'bg-[#1B5BAF] text-white'}`}>
-        <IconBolt className="h-[19px] w-[19px]" />
-      </span>
-      TaskForge
-    </span>
-  );
-}
 
 export default function HomePage() {
   const status = useSessionGuard('guest');
@@ -43,7 +32,7 @@ export default function HomePage() {
             </div>
 
             <header className="relative z-10 mx-auto flex h-[76px] max-w-[1440px] items-center gap-5 px-5 sm:h-[90px] sm:px-9 lg:px-12">
-              <Link href="/" aria-label="TaskForge home" className="shrink-0"><Brand inverted /></Link>
+              <Link href="/" aria-label="TaskForge home" className="shrink-0"><Wordmark inverse className="text-[22px] sm:text-[24px]" /></Link>
               <nav className="ml-auto hidden items-center gap-8 text-[13px] font-medium text-[#C2D6D7] md:flex" aria-label="Main navigation">
                 <a href="#workspace" className="inline-flex min-h-11 items-center transition hover:text-white">Product</a>
                 <a href="#why-taskforge" className="inline-flex min-h-11 items-center transition hover:text-white">How it works</a>
@@ -110,7 +99,7 @@ export default function HomePage() {
 
       </main>
 
-      <footer className="border-t border-white/15 px-6 py-7 sm:px-10"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 text-[13px] text-[#ACC7C8] sm:flex-row sm:items-center"><Brand inverted /><span>© {new Date().getFullYear()} TaskForge</span></div></footer>
+      <footer className="border-t border-white/15 px-6 py-7 sm:px-10"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 text-[13px] text-[#ACC7C8] sm:flex-row sm:items-center"><Wordmark inverse className="text-[20px]" /><span>© {new Date().getFullYear()} TaskForge</span></div></footer>
     </div>
   );
 }

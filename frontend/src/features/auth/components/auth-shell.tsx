@@ -1,4 +1,4 @@
-import { IconBolt } from '@/components/icons';
+import { Wordmark } from '@/components/brand/wordmark';
 import { AuthVisualPanel } from './auth-visual-panel';
 
 type AuthShellProps = {
@@ -23,12 +23,7 @@ export function AuthShell({
 
       <div className="flex min-h-dvh w-full flex-col xl:w-auto xl:flex-1">
         <header className="flex h-[72px] shrink-0 items-center border-b border-[#E7E8E3] px-6 sm:px-10 xl:hidden">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#1C5BB8] text-white">
-              <IconBolt className="h-[19px] w-[19px]" />
-            </div>
-            <span className="text-[17px] font-semibold tracking-[-0.045em] text-[#17283A]">TaskForge</span>
-          </div>
+          <Wordmark className="text-[21px]" />
         </header>
 
         <main className="flex w-full flex-1 flex-col items-center px-6 pb-8 pt-7 sm:px-10 xl:items-start xl:justify-center xl:px-16 xl:pb-16 xl:pt-0 2xl:px-20">
