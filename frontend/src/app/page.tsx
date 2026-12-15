@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import { Wordmark } from '@/components/brand/wordmark';
 import { useSessionGuard } from '@/features/auth/hooks/useSessionGuard';
 
@@ -18,11 +19,31 @@ const features = [
 
 export default function HomePage() {
   const status = useSessionGuard('guest');
+  const [showFloatingNav, setShowFloatingNav] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const updateNavigation = () => setShowFloatingNav((headerRef.current?.getBoundingClientRect().bottom ?? 0) <= 8);
+    updateNavigation();
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    return () => window.removeEventListener('scroll', updateNavigation);
+  }, []);
 
   if (status === 'authenticated') return null;
 
   return (
     <div className="public-home min-h-dvh bg-[linear-gradient(180deg,#0C111D_0%,#1E5D5C_1024px)] text-white">
+        <nav aria-label="Floating navigation" aria-hidden={!showFloatingNav} inert={!showFloatingNav} className={`public-floating-nav fixed inset-x-3 top-3 z-50 mx-auto flex min-h-14 w-[calc(100vw-24px)] items-center justify-between gap-2 rounded-full p-1.5 pl-4 text-white transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:top-5 sm:min-h-[72px] sm:w-[calc(100vw-48px)] sm:px-2 sm:pl-7 lg:w-[calc(100vw-96px)] lg:max-w-[1652px] ${showFloatingNav ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-[0.985] opacity-0'}`}>
+          <Link href="/" aria-label="TaskForge home" className="inline-flex min-h-10 shrink-0 items-center"><Wordmark inverse className="text-[17px] sm:text-[24px]" /></Link>
+          <div className="ml-auto flex items-center gap-2 sm:gap-7">
+            <a href="#workspace" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]">Product</a>
+            <a href="#why-taskforge" aria-label="How it works" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]"><span className="sm:hidden">How</span><span className="hidden sm:inline">How it works</span></a>
+          </div>
+          <div className="flex items-center gap-4 sm:gap-6 lg:ml-8">
+            <Link href="/login" className="public-nav-link hidden min-h-10 shrink-0 items-center text-[14px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white md:inline-flex">Sign in</Link>
+            <Link href="/register" className="public-primary-button inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-3 text-[12px] font-semibold text-[#0C3038] sm:min-h-12 sm:px-6 sm:text-[14px]">Get started<span aria-hidden="true" className="public-arrow-icon ml-2 hidden sm:inline-block" /></Link>
+          </div>
+        </nav>
       <main>
         <section className="w-full lg:min-h-[1024px]" aria-labelledby="home-title">
           <div className="relative w-full overflow-hidden lg:min-h-[1024px]">
@@ -31,32 +52,32 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-b from-[#0C111D]/30 via-transparent to-transparent" />
             </div>
 
-            <header className="relative z-10 mx-auto flex h-[76px] max-w-[1440px] items-center gap-5 px-5 sm:h-[90px] sm:px-9 lg:px-12">
+            <header ref={headerRef} className="relative z-10 mx-auto flex h-[76px] max-w-[1440px] items-center gap-5 px-5 sm:h-[90px] sm:px-9 lg:px-12">
               <Link href="/" aria-label="TaskForge home" className="shrink-0"><Wordmark inverse className="text-[22px] sm:text-[24px]" /></Link>
               <nav className="ml-auto hidden items-center gap-8 text-[13px] font-medium text-[#C2D6D7] md:flex" aria-label="Main navigation">
-                <a href="#workspace" className="inline-flex min-h-11 items-center transition hover:text-white">Product</a>
-                <a href="#why-taskforge" className="inline-flex min-h-11 items-center transition hover:text-white">How it works</a>
+                <a href="#workspace" className="public-nav-link inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white">Product</a>
+                <a href="#why-taskforge" className="public-nav-link inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white">How it works</a>
               </nav>
               <div className="ml-auto flex items-center justify-end gap-3 sm:gap-5 md:ml-3 lg:ml-8">
-                <Link href="/login" className="hidden min-h-11 items-center text-[13px] font-semibold text-[#C2D6D7] transition hover:text-white sm:inline-flex">Sign in</Link>
-                <Link href="/register" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#73D5C9] px-4 text-[12px] font-semibold text-[#0C3038] shadow-[0_5px_20px_rgba(59,190,181,0.15)] transition hover:bg-[#91E5D8] sm:px-5 sm:text-[13px]">Get started <span aria-hidden="true" className="ml-2">↗</span></Link>
+                <Link href="/login" className="public-nav-link hidden min-h-11 items-center text-[13px] font-semibold text-[#C2D6D7] transition-colors duration-300 hover:text-white sm:inline-flex">Sign in</Link>
+                <Link href="/register" className="public-primary-button inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-4 text-[12px] font-semibold text-[#0C3038] sm:px-5 sm:text-[13px]">Get started<span aria-hidden="true" className="public-arrow-icon ml-2" /></Link>
               </div>
             </header>
 
-            <div className="relative z-10 mx-auto flex min-h-[440px] max-w-[900px] flex-col items-center px-6 pb-32 pt-16 text-center sm:min-h-[520px] sm:pb-36 sm:pt-20 lg:pt-24">
-              <h1 id="home-title" className="max-w-[850px] text-[clamp(2.85rem,6.5vw,5.75rem)] font-medium leading-[1.03] tracking-[-0.075em] text-[#F7FAF8]">
-                Make work <span className="text-[#76D7CA]">visible.</span><br />Move it forward.
+            <div className="relative z-10 mx-auto flex min-h-[440px] max-w-[1024px] flex-col items-center px-6 pb-32 pt-16 text-center sm:min-h-[520px] sm:pb-36 sm:pt-20 lg:px-0 lg:pt-[145px]">
+              <h1 id="home-title" className="public-hero-heading w-full text-[clamp(2.25rem,10vw,4.5rem)]">
+                Make work visible.<br />Move it forward.
               </h1>
               <p className="mt-6 max-w-[560px] text-[16px] leading-[1.7] text-[#B7CDD0] sm:text-[18px]">Projects, tasks, and the people responsible, together in one workspace.</p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-                <Link href="/register" className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#73D5C9] px-7 text-[14px] font-semibold text-[#0C3038] shadow-[0_5px_20px_rgba(59,190,181,0.18)] transition hover:bg-[#91E5D8]">Create a workspace <span aria-hidden="true" className="ml-3">↗</span></Link>
-                <Link href="/login" className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white transition hover:bg-white/10">Sign in</Link>
+                <Link href="/register" className="public-primary-button inline-flex min-h-[50px] items-center justify-center rounded-full px-7 text-[14px] font-semibold text-[#0C3038]">Create a workspace<span aria-hidden="true" className="public-arrow-icon ml-3" /></Link>
+                <Link href="/login" className="public-secondary-button inline-flex min-h-[50px] items-center justify-center rounded-full px-7 text-[14px] font-semibold text-white">Sign in</Link>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="why-taskforge" className="px-3 sm:px-6 lg:px-10" aria-labelledby="why-title">
+        <section id="why-taskforge" className="scroll-mt-24 px-3 sm:px-6 lg:px-10" aria-labelledby="why-title">
           <div className="mx-auto max-w-[1480px] overflow-hidden border-t border-white/10 px-6 pb-14 pt-12 sm:px-10 lg:px-16 lg:pb-10 lg:pt-14">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#77D7CA]">How it works</p><h2 id="why-title" className="mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium tracking-[-0.06em]">A simpler way to keep moving.</h2></div><p className="max-w-[380px] text-[14px] leading-relaxed text-[#B8D1D1]">A focused set of tools for planning, ownership, and progress.</p></div>
             <div className="mt-9 grid gap-3 md:grid-cols-3">
@@ -64,12 +85,12 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section id="workspace" className="mx-auto grid max-w-[1380px] items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-14" aria-labelledby="workspace-title">
+        <section id="workspace" className="mx-auto grid max-w-[1380px] scroll-mt-24 items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-14" aria-labelledby="workspace-title">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8AE0D4]">The workspace</p>
             <h2 id="workspace-title" className="mt-4 max-w-[480px] text-[clamp(2.35rem,4vw,3.85rem)] font-medium leading-[1.08] tracking-[-0.065em] text-white">The whole project, in view.</h2>
             <p className="mt-5 max-w-[430px] text-[16px] leading-[1.75] text-[#C0D8D8]">Plan the work, move tasks across a board, and keep your team on the same page as plans change.</p>
-            <Link href="/register" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#A5EEE1] hover:underline">Start with a workspace <span aria-hidden="true">↗</span></Link>
+            <Link href="/register" className="public-arrow-link mt-7 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#A5EEE1] hover:underline">Start with a workspace<span aria-hidden="true" className="public-arrow-icon" /></Link>
           </div>
 
           <div className="rounded-[22px] border border-[#DCE7E5] bg-[#F7FAF9] p-3 shadow-[0_25px_70px_rgba(19,45,55,0.09)] sm:p-5" aria-label="Sample project board">
