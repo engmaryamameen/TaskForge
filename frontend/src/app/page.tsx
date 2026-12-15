@@ -35,18 +35,11 @@ export default function HomePage() {
   return (
     <div className="min-h-dvh bg-white text-[#142B3D]">
       <main>
-        <section className="px-3 pb-4 pt-3 sm:px-6 sm:pt-6 lg:px-10 lg:pt-9" aria-labelledby="home-title">
-          <div className="relative mx-auto max-w-[1480px] overflow-hidden rounded-[24px] bg-[#102A35] text-white sm:rounded-[30px]">
+        <section className="px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10 lg:pt-9" aria-labelledby="home-title">
+          <div className="relative mx-auto max-w-[1480px] overflow-hidden rounded-t-[24px] bg-[linear-gradient(180deg,#0C111D_0%,#1E5D5C_100%)] text-white sm:rounded-t-[30px]">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div className="absolute -right-36 -top-64 h-[620px] w-[620px] rounded-full border border-[#6FD2CA]/[0.13]" />
-              <div className="absolute -right-16 -top-44 h-[470px] w-[470px] rounded-full border border-[#6FD2CA]/[0.12]" />
-              <svg className="absolute bottom-0 left-0 h-[48%] w-full sm:h-[57%]" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" role="presentation">
-                <defs><linearGradient id="wave-glow" x1="0" y1="0" x2="1440" y2="0"><stop stopColor="#45CFCC" /><stop offset=".48" stopColor="#69F1DD" /><stop offset="1" stopColor="#26AFB4" /></linearGradient><filter id="wave-blur"><feGaussianBlur stdDeviation="11" /></filter></defs>
-                <path d="M-80 380C170 395 360 530 610 345C860 158 1110 98 1530 245" stroke="url(#wave-glow)" strokeWidth="80" opacity=".24" filter="url(#wave-blur)" />
-                <path d="M-80 360C170 380 360 505 610 330C860 155 1110 95 1530 245" stroke="url(#wave-glow)" strokeWidth="3" opacity=".9" />
-                <path d="M-80 390C190 410 380 520 615 355C880 170 1130 120 1530 260" stroke="#77E0D3" strokeWidth="1" opacity=".36" />
-                <path d="M-80 415C190 430 380 535 625 370C900 185 1140 135 1530 275" stroke="#77E0D3" strokeWidth="1" opacity=".2" />
-              </svg>
+              <div className="absolute inset-0 bg-[url('/images/taskforge-wave.webp')] bg-[length:auto_72%] bg-[position:center_160%] bg-no-repeat opacity-90 mix-blend-screen sm:bg-cover sm:bg-[position:center_80px]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0C111D]/30 via-transparent to-transparent" />
             </div>
 
             <header className="relative z-10 mx-auto flex h-[76px] max-w-[1340px] items-center justify-between gap-3 px-5 sm:h-[90px] sm:px-9 lg:px-12">
@@ -61,10 +54,7 @@ export default function HomePage() {
               </div>
             </header>
 
-            <div className="relative z-10 mx-auto flex min-h-[520px] max-w-[900px] flex-col items-center px-6 pb-48 pt-14 text-center sm:min-h-[590px] sm:pb-52 sm:pt-20 lg:pt-24">
-              <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#A6D8D1]/25 bg-white/[0.06] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B9D9D6] sm:text-[12px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#60D2C4]" /> A clearer view of the work
-              </p>
+            <div className="relative z-10 mx-auto flex min-h-[440px] max-w-[900px] flex-col items-center px-6 pb-32 pt-16 text-center sm:min-h-[520px] sm:pb-36 sm:pt-20 lg:pt-24">
               <h1 id="home-title" className="max-w-[850px] text-[clamp(2.85rem,6.5vw,5.75rem)] font-medium leading-[1.03] tracking-[-0.075em] text-[#F7FAF8]">
                 Make work <span className="text-[#76D7CA]">visible.</span><br />Move it forward.
               </h1>
@@ -74,12 +64,17 @@ export default function HomePage() {
                 <Link href="/login" className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white transition hover:bg-white/10">Sign in</Link>
               </div>
             </div>
-            <div className="absolute bottom-8 left-0 right-0 z-10 flex items-center justify-center gap-3 px-5 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#9AB7BB] sm:bottom-10 sm:text-[12px]">
-              <span className="h-px w-8 bg-[#9AB7BB]/45" /> Built for the work between ideas and done <span className="h-px w-8 bg-[#9AB7BB]/45" />
-            </div>
           </div>
         </section>
 
+        <section id="why-taskforge" className="bg-white px-3 sm:px-6 lg:px-10" aria-labelledby="why-title">
+          <div className="mx-auto max-w-[1480px] overflow-hidden rounded-b-[24px] bg-[linear-gradient(180deg,#1E5D5C,#18494C)] px-6 pb-16 pt-12 text-white sm:rounded-b-[30px] sm:px-10 lg:px-16 lg:pb-20 lg:pt-14">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#77D7CA]">How it works</p><h2 id="why-title" className="mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium tracking-[-0.06em]">A simpler way to keep moving.</h2></div><p className="max-w-[380px] text-[14px] leading-relaxed text-[#B8D1D1]">A focused set of tools for planning, ownership, and progress.</p></div>
+            <div className="mt-9 grid gap-3 md:grid-cols-3">
+              {features.map((feature) => <div key={feature.number} className="min-h-[210px] rounded-[17px] border border-white/15 bg-white/[0.075] px-7 py-7 shadow-[0_12px_35px_rgba(9,34,40,0.08)] sm:px-8 sm:py-8"><span className="text-[12px] font-semibold text-[#7DE0D3]">{feature.number} /</span><h3 className="mt-7 text-[21px] font-semibold tracking-[-0.045em] text-white">{feature.title}</h3><p className="mt-2 max-w-[315px] text-[14px] leading-[1.65] text-[#BED2D1]">{feature.description}</p></div>)}
+            </div>
+          </div>
+        </section>
         <section id="workspace" className="mx-auto grid max-w-[1380px] items-center gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-28" aria-labelledby="workspace-title">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#287B83]">The workspace</p>
@@ -113,14 +108,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="why-taskforge" className="bg-white px-3 pb-10 sm:px-6 lg:px-10" aria-labelledby="why-title">
-          <div className="mx-auto max-w-[1480px] overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#143943,#1A5050)] px-6 py-16 text-white sm:rounded-[30px] sm:px-10 lg:px-16 lg:py-20">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#77D7CA]">How it works</p><h2 id="why-title" className="mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium tracking-[-0.06em]">A simpler way to keep moving.</h2></div><p className="max-w-[380px] text-[14px] leading-relaxed text-[#B8D1D1]">A focused set of tools for planning, ownership, and progress.</p></div>
-            <div className="mt-9 grid gap-3 md:grid-cols-3">
-              {features.map((feature) => <div key={feature.number} className="min-h-[210px] rounded-[17px] border border-white/15 bg-white/[0.075] px-7 py-7 shadow-[0_12px_35px_rgba(9,34,40,0.08)] sm:px-8 sm:py-8"><span className="text-[12px] font-semibold text-[#7DE0D3]">{feature.number} /</span><h3 className="mt-7 text-[21px] font-semibold tracking-[-0.045em] text-white">{feature.title}</h3><p className="mt-2 max-w-[315px] text-[14px] leading-[1.65] text-[#BED2D1]">{feature.description}</p></div>)}
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="border-t border-[#E7EDEA] px-6 py-7 sm:px-10"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 text-[13px] text-[#7B8C94] sm:flex-row sm:items-center"><Brand /><span>© {new Date().getFullYear()} TaskForge</span></div></footer>
