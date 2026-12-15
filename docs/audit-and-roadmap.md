@@ -11,12 +11,12 @@ Audit date: 16 December 2026. This document records observed behavior and code i
 
 ## Incomplete or unverified
 
-- The previously advertised hosted demo returns Vercel `DEPLOYMENT_NOT_FOUND`; deployment and demo data need a new verified setup.
-- Member removal and role changes have no endpoints or interface. Invitations exist, but their full flow has not been audited end to end.
+- The previously advertised `task-forge-demo.vercel.app` link returns Vercel `DEPLOYMENT_NOT_FOUND`. A different, older deployment at `task-forge-peach.vercel.app` accepted the public demo account on 16 December 2026 and displayed sample data. It does not contain these review-branch fixes; deployment of this revision and demo-data safety still need verification.
+- Member removal and role changes are implemented on a separate unmerged feature branch; the invitation acceptance and role-denial paths passed local smoke checks. A wider browser and concurrency audit remains.
 - The notification bell builds an in-memory event list; it does not hydrate persistent notifications on reload. WebSocket authorization after membership changes and multi-instance delivery need tests.
 - Stripe is optional for free workspaces in this branch, but paid checkout, portal, webhook lifecycle, and billing UI are not verified. Safepay support is requested and planned; it is not implemented. Do not advertise paid billing as complete.
 - The application has no automated browser tests. Major flows, error states, touch targets, and keyboard behavior need a device matrix.
-- Dependency audit reports high and critical findings in the original lockfiles. Version updates and CI verification are in progress.
+- The original lockfiles had high and critical dependency findings. The local update removes high and critical backend findings, while frontend dependency findings and CI verification remain under review.
 - Authentication tokens are persisted in browser storage. A dedicated review of token storage, refresh concurrency, CORS, rate limits, and logout remains.
 - Existing screenshots predate this audit. They are visual references, not evidence of the current hosted state.
 
