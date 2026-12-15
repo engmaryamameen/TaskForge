@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 
 const MAX_NOTIFICATIONS = 50;
-const DEDUP_WINDOW_MS = 2000;
 
 export interface AppNotification {
   id: string;
@@ -40,15 +39,6 @@ export const useNotificationStore = create<NotificationState>()((set, get) => ({
   addNotification: (n) => {
     const { notifications } = get();
     if (notifications.some((existing) => existing.id === n.id)) return;
-
-    // Dedup: same type + entityId within window
-    const isDuplicate = notifications.some(
-      (existing) =>
-        existing.type === n.type &&
-        existing.entityId === n.entityId &&
-        Date.now() - new Date(existing.createdAt).getTime() < DEDUP_WINDOW_MS,
-    );
-    if (isDuplicate) return;
 
     const updated = [n, ...notifications].slice(0, MAX_NOTIFICATIONS);
     set({
