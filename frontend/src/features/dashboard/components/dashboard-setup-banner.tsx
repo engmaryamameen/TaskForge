@@ -42,10 +42,10 @@ export function DashboardSetupBanner({ variant, onPrimary }: DashboardSetupBanne
     <div className="rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50/60 via-white to-neutral-50/90 px-5 py-4 shadow-xs sm:px-6 sm:py-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Momentum</p>
-          <h2 className="mt-1 text-lg font-semibold text-neutral-900">Good start — your workspace is active</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Next step</p>
+          <h2 className="mt-1 text-lg font-semibold text-neutral-900">Add your first task</h2>
           <p className="mt-1 text-sm text-neutral-600">
-            Add your first task to start tracking progress, priorities, and deadlines.
+            Your project is ready. Create a task to start tracking the work.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
