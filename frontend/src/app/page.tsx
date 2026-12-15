@@ -42,13 +42,13 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-b from-[#0C111D]/30 via-transparent to-transparent" />
             </div>
 
-            <header className="relative z-10 mx-auto flex h-[76px] max-w-[1340px] items-center justify-between gap-3 px-5 sm:h-[90px] sm:px-9 lg:px-12">
-              <nav className="hidden min-w-0 flex-1 items-center gap-8 text-[13px] font-medium text-[#C2D6D7] md:flex" aria-label="Main navigation">
-                <a href="#workspace" className="transition hover:text-white">Workspace</a>
-                <a href="#why-taskforge" className="transition hover:text-white">How it works</a>
+            <header className="relative z-10 mx-auto flex h-[76px] max-w-[1440px] items-center gap-5 px-5 sm:h-[90px] sm:px-9 lg:px-12">
+              <Link href="/" aria-label="TaskForge home" className="shrink-0"><Brand inverted /></Link>
+              <nav className="ml-auto hidden items-center gap-8 text-[13px] font-medium text-[#C2D6D7] md:flex" aria-label="Main navigation">
+                <a href="#workspace" className="inline-flex min-h-11 items-center transition hover:text-white">Product</a>
+                <a href="#why-taskforge" className="inline-flex min-h-11 items-center transition hover:text-white">How it works</a>
               </nav>
-              <Link href="/" aria-label="TaskForge home" className="min-w-0 md:flex-1 md:text-center"><Brand inverted /></Link>
-              <div className="flex flex-1 items-center justify-end gap-3 sm:gap-5">
+              <div className="ml-auto flex items-center justify-end gap-3 sm:gap-5 md:ml-3 lg:ml-8">
                 <Link href="/login" className="hidden min-h-11 items-center text-[13px] font-semibold text-[#C2D6D7] transition hover:text-white sm:inline-flex">Sign in</Link>
                 <Link href="/register" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#73D5C9] px-4 text-[12px] font-semibold text-[#0C3038] shadow-[0_5px_20px_rgba(59,190,181,0.15)] transition hover:bg-[#91E5D8] sm:px-5 sm:text-[13px]">Get started <span aria-hidden="true" className="ml-2">↗</span></Link>
               </div>
