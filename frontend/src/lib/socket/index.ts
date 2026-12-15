@@ -1,5 +1,8 @@
 export {
   getSocket,
+  getSocketConnection,
+  subscribeSocket,
+  isSocketConnected,
   connectSocket,
   disconnectSocket,
   updateToken,

@@ -4,6 +4,21 @@ const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3000'
 
 let socket: Socket | null = null;
 let currentOrgId: string | null = null;
+let connected = false;
+const listeners = new Set<() => void>();
+
+function publish() {
+  connected = Boolean(socket?.connected);
+  listeners.forEach((listener) => listener());
+}
+
+export function subscribeSocket(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+
+export function getSocketConnection(): Socket | null { return socket; }
+export function isSocketConnected(): boolean { return connected; }
 
 export function getSocket(): Socket | null {
   return socket;
@@ -16,6 +31,7 @@ export function connectSocket(token: string): Socket {
     socket.removeAllListeners();
     socket.disconnect();
     socket = null;
+    publish();
   }
 
   socket = io(SOCKET_URL, {
@@ -29,8 +45,10 @@ export function connectSocket(token: string): Socket {
     reconnectionDelayMax: 30000,
     timeout: 20_000,
   });
+  publish();
 
   socket.on('connect', () => {
+    publish();
     console.debug('[Socket] Connected:', socket?.id);
     if (currentOrgId) {
       joinOrgRoom(currentOrgId);
@@ -38,6 +56,7 @@ export function connectSocket(token: string): Socket {
   });
 
   socket.on('disconnect', (reason) => {
+    publish();
     console.debug('[Socket] Disconnected:', reason);
   });
 
@@ -69,6 +88,7 @@ export function disconnectSocket(): void {
     socket = null;
   }
   currentOrgId = null;
+  publish();
 }
 
 export function joinOrgRoom(orgId: string): void {
