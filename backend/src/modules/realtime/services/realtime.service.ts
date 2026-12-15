@@ -35,4 +35,10 @@ export class RealtimeService {
     this.server.to(`user:${userId}`).emit(eventName, payload);
     this.logger.debug(`Broadcast [${eventName}] to user:${userId}`);
   }
+
+  revokeOrgAccess(userId: string, orgId: string): void {
+    if (!this.server) return;
+    this.server.to(`user:${userId}`).emit('org-access-revoked', { organizationId: orgId });
+    this.server.in(`user:${userId}`).socketsLeave(`org:${orgId}`);
+  }
 }

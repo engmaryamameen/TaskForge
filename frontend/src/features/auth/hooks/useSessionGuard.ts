@@ -6,6 +6,7 @@ import { useAuthStore, type AuthStatus } from '@/store/auth.store';
 import { authApi } from '@/lib/api/auth.api';
 import { connectSocket, joinOrgRoom } from '@/lib/socket';
 import { ApiError } from '@/types';
+import { useQueryClient } from '@tanstack/react-query';
 
 /** Only clear the session when the server rejects credentials — not on timeouts or 5xx. */
 function isAuthFailure(error: unknown): boolean {
@@ -22,6 +23,7 @@ function isAuthFailure(error: unknown): boolean {
 export function useSessionGuard(mode: 'protected' | 'guest'): AuthStatus {
   const router = useRouter();
   const pathname = usePathname();
+  const queryClient = useQueryClient();
   const verifyingRef = useRef(false);
   const backgroundSyncRef = useRef(false);
   const {
@@ -32,6 +34,7 @@ export function useSessionGuard(mode: 'protected' | 'guest'): AuthStatus {
     _hasHydrated,
     setAuth,
     setStatus,
+    setCurrentOrganization,
     logout,
   } = useAuthStore();
 
@@ -117,13 +120,28 @@ export function useSessionGuard(mode: 'protected' | 'guest'): AuthStatus {
 
     const socket = connectSocket(accessToken);
 
+    const onRevoked = (data: { organizationId: string }) => {
+      if (data.organizationId !== useAuthStore.getState().currentOrganizationId) return;
+      setCurrentOrganization(null);
+      queryClient.clear();
+      router.replace('/organizations');
+    };
+    socket.on('org-access-revoked', onRevoked);
+
+    const onConnect = () => {
+      if (currentOrganizationId) joinOrgRoom(currentOrganizationId);
+    };
     if (currentOrganizationId) {
-      socket.on('connect', () => joinOrgRoom(currentOrganizationId));
+      socket.on('connect', onConnect);
       if (socket.connected) {
         joinOrgRoom(currentOrganizationId);
       }
     }
-  }, [status, accessToken, currentOrganizationId]);
+    return () => {
+      socket.off('org-access-revoked', onRevoked);
+      socket.off('connect', onConnect);
+    };
+  }, [status, accessToken, currentOrganizationId, queryClient, router, setCurrentOrganization]);
 
   return status;
 }

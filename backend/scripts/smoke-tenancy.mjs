@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { io } from 'socket.io-client';
 
 const api = process.env.TASKFORGE_API_URL ?? 'http://127.0.0.1:3000/api/v1';
 const inbox = process.env.TASKFORGE_MAILPIT_URL ?? 'http://127.0.0.1:8025';
@@ -109,6 +110,24 @@ const invite = await invitationToken(bob.email);
 await request('POST', '/invitations/accept', { token: invite }, bob.token, bob.org, 201);
 await request('POST', '/organizations/invites', { email: `unauthorized-${suffix}@taskforge.local` }, bob.token, alice.org, 403);
 
+const socket = io(api.replace(/\/api\/v1$/, ''), {
+  auth: { token: bob.token }, transports: ['websocket'], autoConnect: false,
+});
+await new Promise((resolve, reject) => {
+  socket.once('connect', resolve);
+  socket.once('connect_error', reject);
+  socket.connect();
+});
+const joined = await socket.timeout(3000).emitWithAck('join-org', { orgId: alice.org });
+assert.equal(joined.status, 'ok', JSON.stringify(joined));
+let taskEvents = 0;
+socket.on('task.updated', () => { taskEvents += 1; });
+await request('PATCH', `/tasks/${task.id}`, { status: 'done' }, alice.token, alice.org);
+for (let attempt = 0; attempt < 20 && taskEvents === 0; attempt++) {
+  await new Promise((resolve) => setTimeout(resolve, 100));
+}
+assert.equal(taskEvents, 1, 'Member did not receive organization task event');
+
 const assigned = await request('POST', `/projects/${project.id}/tasks`, {
   title: 'Assigned inside organization', assignedTo: bob.id,
 }, alice.token, alice.org, 201);
@@ -129,4 +148,21 @@ await request('POST', `/notifications/${notification.id}/read`, undefined, bob.t
 const nowRead = await request('GET', '/notifications', undefined, bob.token, alice.org);
 assert.equal(nowRead.find((item) => item.id === notification.id)?.read, true);
 
-console.log('Smoke passed: account, invitation, task, permission, and notification tenant workflows');
+await request('PATCH', `/organizations/members/${bob.id}/role`, { role: 'admin' }, bob.token, alice.org, 403);
+await request('PATCH', `/organizations/members/${bob.id}/role`, { role: 'admin' }, alice.token, alice.org);
+await request('PATCH', `/organizations/members/${bob.id}/role`, { role: 'member' }, alice.token, alice.org);
+await request('PATCH', `/organizations/members/${alice.id}/role`, { role: 'member' }, alice.token, alice.org, 409);
+await request('DELETE', `/organizations/members/${alice.id}`, undefined, alice.token, alice.org, 409);
+const revoked = new Promise((resolve) => socket.once('org-access-revoked', resolve));
+await request('DELETE', `/organizations/members/${bob.id}`, undefined, alice.token, alice.org);
+assert.equal((await revoked).organizationId, alice.org);
+assert.equal((await socket.timeout(3000).emitWithAck('join-org', { orgId: alice.org })).status, 'error');
+await request('PATCH', `/tasks/${task.id}`, { status: 'in_progress' }, alice.token, alice.org);
+await new Promise((resolve) => setTimeout(resolve, 300));
+assert.equal(taskEvents, 1, 'Removed member received an organization task event');
+socket.disconnect();
+await request('GET', '/projects', undefined, bob.token, alice.org, 403);
+await request('GET', '/notifications', undefined, bob.token, alice.org, 403);
+await request('PATCH', `/organizations/members/${alice.id}/role`, { role: 'admin' }, bob.token, bob.org, 404);
+
+console.log('Smoke passed: account, invitation, task, member management, permission, and notification tenant workflows');

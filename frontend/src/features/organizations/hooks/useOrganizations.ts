@@ -125,6 +125,25 @@ export function useResendInvite() {
   });
 }
 
+export function useChangeMemberRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ userId, role }: { userId: string; role: Role }) => organizationsApi.changeMemberRole(userId, role),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: orgKeys.members });
+      queryClient.invalidateQueries({ queryKey: orgKeys.all });
+    },
+  });
+}
+
+export function useRemoveMember() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (userId: string) => organizationsApi.removeMember(userId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: orgKeys.members }),
+  });
+}
+
 export function useAcceptInvite() {
   const queryClient = useQueryClient();
 

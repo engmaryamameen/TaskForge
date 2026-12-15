@@ -21,6 +21,8 @@ export enum EventType {
   ORGANIZATION_CREATED = 'organization.created',
   MEMBER_INVITED = 'member.invited',
   MEMBER_JOINED = 'member.joined',
+  MEMBER_ROLE_UPDATED = 'member.role_updated',
+  MEMBER_REMOVED = 'member.removed',
   INVITE_CREATED = 'invite.created',
   PROJECT_CREATED = 'project.created',
   PROJECT_UPDATED = 'project.updated',

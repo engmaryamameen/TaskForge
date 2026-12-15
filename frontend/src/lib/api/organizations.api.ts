@@ -38,6 +38,16 @@ export const organizationsApi = {
       .catch(normalizeError);
   },
 
+  changeMemberRole(userId: string, role: Role) {
+    return apiClient.patch<ApiResponse<Membership>>(`/organizations/members/${userId}/role`, { role })
+      .catch(normalizeError);
+  },
+
+  removeMember(userId: string) {
+    return apiClient.delete<ApiResponse<void>>(`/organizations/members/${userId}`)
+      .catch(normalizeError);
+  },
+
   listPendingInvites() {
     return apiClient.get<ApiResponse<PendingInvite[]>>('/organizations/invites')
       .catch(normalizeError);
