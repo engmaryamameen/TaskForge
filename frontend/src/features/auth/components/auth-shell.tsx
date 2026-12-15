@@ -3,62 +3,45 @@ import { AuthVisualPanel } from './auth-visual-panel';
 
 type AuthShellProps = {
   children: React.ReactNode;
-  /** Left panel marketing — defaults are productivity-focused */
   panelTitle?: React.ReactNode;
   panelDescription?: string;
-  /** Replace entire left column (rare) */
   visual?: React.ReactNode;
-  /** Use a shorter left panel on compact auth flows */
   compactVisual?: boolean;
 };
 
-const defaultTitle = (
-  <>
-    Ship work
-    <br />
-    with clarity.
-  </>
-);
-const defaultDescription =
-  'Multi-tenant project management for teams that plan, track, and deliver without the noise.';
-
 export function AuthShell({
   children,
-  panelTitle = defaultTitle,
-  panelDescription = defaultDescription,
+  panelTitle = 'Project board',
+  panelDescription = 'Tasks grouped by status, with their owners in view.',
   visual,
-  compactVisual = false,
 }: AuthShellProps) {
-  const desktopMinH = compactVisual ? 'lg:min-h-[520px]' : 'lg:min-h-[600px]';
-  const visualW = compactVisual ? 'lg:w-[42%]' : 'lg:w-[46%]';
-
   return (
-    <div className="min-h-dvh w-full bg-white lg:min-h-screen lg:bg-[#f8fafc]">
-      <div className="flex min-h-dvh w-full flex-col lg:box-border lg:min-h-screen lg:justify-center lg:px-6 lg:py-10">
-        <div
-          className={`mx-auto flex min-h-dvh w-full max-w-[1180px] flex-col overflow-hidden bg-white lg:min-h-0 ${desktopMinH} lg:h-auto lg:w-full lg:max-w-[1180px] lg:flex-row lg:rounded-3xl lg:border lg:border-neutral-200/80 lg:shadow-[0_25px_50px_-12px_rgba(15,23,42,0.12),0_0_0_1px_rgba(15,23,42,0.04)]`}
-        >
-          {/* Desktop blue panel */}
-          <div className={`relative hidden min-h-0 shrink-0 overflow-hidden lg:block ${visualW}`}>
-            {visual ?? <AuthVisualPanel title={panelTitle} description={panelDescription} />}
-          </div>
+    <div className="flex min-h-dvh w-full bg-white text-[#17283A]">
+      <aside className="relative z-10 hidden min-h-dvh w-[38%] shrink-0 shadow-[8px_0_28px_rgba(16,35,55,0.08)] xl:block 2xl:w-[32%]" aria-hidden="true">
+        {visual ?? <AuthVisualPanel title={panelTitle} description={panelDescription} />}
+      </aside>
 
-          {/* Mobile brand strip */}
-          <div className="flex shrink-0 items-center justify-center gap-2.5 border-b border-neutral-100 bg-white px-6 py-3 sm:py-3.5 lg:hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 shadow-sm ring-1 ring-black/5">
-              <IconBolt className="h-5 w-5 text-white" />
+      <div className="flex min-h-dvh w-full flex-col xl:w-auto xl:flex-1">
+        <header className="flex h-[72px] shrink-0 items-center border-b border-[#E7E8E3] px-6 sm:px-10 xl:hidden">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#1C5BB8] text-white">
+              <IconBolt className="h-[19px] w-[19px]" />
             </div>
-            <span className="text-[15px] font-bold tracking-tight text-neutral-900">TaskForge</span>
+            <span className="text-[17px] font-semibold tracking-[-0.045em] text-[#17283A]">TaskForge</span>
           </div>
+        </header>
 
-          {/* Form column */}
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-start bg-white lg:min-w-0 lg:flex-1 lg:justify-center">
-            <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col min-h-0 px-6 pt-6 lg:flex lg:max-h-none lg:flex-none lg:justify-center lg:px-10 lg:py-11 xl:px-11">
-              {children}
-            </div>
+        <main className="flex w-full flex-1 flex-col items-center px-6 pb-8 pt-7 sm:px-10 xl:items-start xl:justify-center xl:px-16 xl:pb-16 xl:pt-0 2xl:px-20">
+          <div className="flex w-full max-w-[420px] flex-1 flex-col xl:max-w-[600px] xl:flex-none">
+            {children}
           </div>
-        </div>
+        </main>
+
+        <footer className="hidden shrink-0 px-16 pb-9 text-[12px] text-[#87929C] xl:block 2xl:px-20">
+          © {new Date().getFullYear()} TaskForge
+        </footer>
       </div>
+
     </div>
   );
 }

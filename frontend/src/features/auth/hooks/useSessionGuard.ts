@@ -110,7 +110,7 @@ export function useSessionGuard(mode: 'protected' | 'guest'): AuthStatus {
     }
     if (mode === 'guest' && status === 'authenticated') {
       if (pathname === '/auth/verify-email') return;
-      router.push('/');
+      router.push('/dashboard');
     }
   }, [_hasHydrated, status, mode, router, pathname]);
 

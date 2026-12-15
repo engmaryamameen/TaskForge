@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'TaskForge',
-  description: 'Multi-tenant project management platform',
+  title: 'TaskForge — Make work visible',
+  description: 'Plan projects, assign tasks, and keep your team aligned in one shared workspace.',
 };
 
 export default function RootLayout({

@@ -57,21 +57,12 @@ function LoginPageContent() {
   const isNotVerified = apiErr?.code === 'EMAIL_NOT_VERIFIED';
 
   return (
-    <AuthShell
-      panelTitle={
-        <>
-          Where teams
-          <br />
-          ship together.
-        </>
-      }
-      panelDescription="Plan milestones, assign ownership, and keep everyone aligned from one workspace."
-    >
+    <AuthShell>
       <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col lg:block lg:flex-none">
         <div className={AUTH_MOBILE_SCROLL_COLUMN}>
           <header className={AUTH_HEADER_SECTION}>
             <h1 className={AUTH_PAGE_TITLE}>Welcome back</h1>
-            <p className={AUTH_PAGE_SUBTITLE}>Sign in to continue managing your workspace.</p>
+            <p className={AUTH_PAGE_SUBTITLE}>Sign in to your workspace.</p>
             {resetDone && (
               <p className="mt-3 rounded-xl border border-success-200 bg-success-50 px-3 py-2.5 text-sm leading-snug text-success-800">
                 Your password has been reset. You can now sign in.

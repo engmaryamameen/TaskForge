@@ -25,6 +25,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
       id,
       className = '',
       'aria-invalid': ariaInvalidProp,
+      'aria-describedby': describedBy,
       toggleSrLabel = 'Show password',
       autoCompleteMode,
       autoComplete,
@@ -55,6 +56,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             autoComplete={resolvedAuto}
             {...props}
             aria-invalid={error ? true : ariaInvalidProp}
+            aria-describedby={[describedBy, error || hint ? `${inputId}-message` : null].filter(Boolean).join(' ') || undefined}
             className={`min-h-[48px] w-full rounded-xl border bg-white px-4 py-3 pr-12 text-base leading-normal transition-all duration-150 placeholder:text-neutral-400 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-50 sm:text-[15px] ${
               error
                 ? 'border-2 border-danger-500 hover:border-danger-600 focus:border-danger-600 focus:ring-danger-200 focus-visible:border-danger-600 focus-visible:ring-danger-200'
@@ -63,7 +65,6 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           />
           <button
             type="button"
-            tabIndex={-1}
             disabled={disabled}
             className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-neutral-500 transition hover:text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 disabled:opacity-50"
             onClick={() => setVisible((v) => !v)}
@@ -72,13 +73,11 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             {visible ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
           </button>
         </div>
-        <div className="mt-1.5 min-h-6">
-          {error ? (
-            <p className="text-xs leading-snug text-danger-600">{error}</p>
-          ) : hint ? (
-            <p className="text-xs text-neutral-500">{hint}</p>
-          ) : null}
-        </div>
+        {(error || hint) && (
+          <p id={`${inputId}-message`} className={`mt-1.5 text-xs leading-snug ${error ? 'text-danger-600' : 'text-neutral-500'}`}>
+            {error || hint}
+          </p>
+        )}
       </div>
     );
   },

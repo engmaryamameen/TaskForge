@@ -23,7 +23,7 @@ const navigation = [
   {
     section: 'Main',
     items: [
-      { href: '/', label: 'Dashboard', icon: IconHome, exact: true },
+      { href: '/dashboard', label: 'Dashboard', icon: IconHome, exact: true },
       {
         href: '/projects',
         label: 'Projects',
@@ -114,7 +114,7 @@ export function Sidebar() {
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 shadow-soft">
             <IconBolt className="h-5 w-5 text-white" />
           </div>
-          <Link href="/" className="text-[17px] font-bold tracking-tight text-neutral-900">
+          <Link href="/dashboard" className="text-[17px] font-bold tracking-tight text-neutral-900">
             TaskForge
           </Link>
           <button type="button" onClick={closeMobileSidebar} aria-label="Close navigation" className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 md:hidden">

@@ -93,21 +93,12 @@ function RegisterPageContent() {
   }
 
   return (
-    <AuthShell
-      panelTitle={
-        <>
-          Build momentum
-          <br />
-          every sprint.
-        </>
-      }
-      panelDescription="Plan projects, track tasks, and keep your team moving in one workspace."
-    >
+    <AuthShell>
       <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col lg:block lg:flex-none">
         <div className={AUTH_MOBILE_SCROLL_COLUMN}>
           <header className={AUTH_HEADER_SECTION}>
             <h1 className={AUTH_PAGE_TITLE}>Create your workspace</h1>
-            <p className={AUTH_PAGE_SUBTITLE}>Start planning, tracking, and shipping work with your team.</p>
+            <p className={AUTH_PAGE_SUBTITLE}>Set up a place for your projects and team.</p>
           </header>
 
           <div className={AUTH_FORM_STACK}>
@@ -163,6 +154,7 @@ function RegisterPageContent() {
             <div className="space-y-0">
               <PasswordInput
                 id="password"
+                aria-describedby="password-rules"
                 label="Password"
                 autoCompleteMode="new-password"
                 value={password}

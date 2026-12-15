@@ -8,7 +8,7 @@ import { NotificationDropdown } from './notification-dropdown';
 import { IconMenu } from '@/components/icons';
 
 const PAGE_TITLES: Record<string, string> = {
-  '/': 'Dashboard',
+  '/dashboard': 'Dashboard',
   '/projects': 'Projects',
   '/tasks': 'Tasks',
   '/organizations': 'Organizations',

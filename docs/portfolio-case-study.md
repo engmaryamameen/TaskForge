@@ -14,22 +14,31 @@ TaskForge already had a broad feature set and attractive screens, but the public
 - Made free workspaces start without Stripe keys and kept paid checkout unavailable when those keys are absent.
 - Moved the phone sign-up action into normal page flow so password guidance remains readable, improved form message association, made mobile navigation dismissible, and removed a nonfunctional upgrade prompt.
 - Added member role and removal controls in a separate branch, with last-admin protection and live room revocation. Local API and socket tests pass, but that branch still awaits review.
+- Added a public home at `/` for signed-out visitors and moved the signed-in dashboard to `/dashboard`. The home uses a centered headline, a wave motif, and a sample board clearly identified as sample data. Sign-in and registration use a white form canvas beside a compact project preview; mobile keeps the form in one reading order, with a keyboard-reachable password visibility control.
 
 ## Design direction
 
-TaskForge should support focused planning with clear hierarchy, readable content density, and one primary action per screen. The project uses a restrained blue for actions, semantic status colors, and compact workspace navigation. Mobile controls should remain reachable without covering form content; moving tasks must have an explicit control in addition to drag and drop. Reusable inputs, buttons, cards, empty states, and spacing rules are the basis for the next screen pass. This direction draws on [Linear's interface thinking](https://linear.app/now/behind-the-latest-design-refresh), [GitHub Projects' interchangeable views](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project), and [Asana's accessible design guidance](https://asana.com/inside-asana/accessible-design), without reproducing their layouts.
+TaskForge uses a practical hierarchy: the next action first, then current work, then reporting when there is enough data to report. The public page has a white outer canvas with an ink and teal hero; the auth screens keep the canvas white, give more width to the form, and use a smaller project preview. The board preview shows sample data without invented customer logos, counts, or claims. The dashboard shows real projects before it has tasks, then introduces charts only when there is enough task data. Mobile controls stay in the document flow and task movement is available through the edit form as well as drag and drop. This direction draws on [Linear's interface thinking](https://linear.app/now/behind-the-latest-design-refresh), [GitHub Projects' interchangeable views](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project), and [Asana's accessible design guidance](https://asana.com/inside-asana/accessible-design), without reproducing their layouts.
 
 ## Screenshots from the local checkout
 
-![Mobile workspace registration after spacing fix](screenshots/signup-mobile.jpg)
+![Public home on desktop](screenshots/home-desktop.jpg)
 
-![Desktop workspace registration after spacing fix](screenshots/signup-desktop.jpg)
+![Public home on mobile](screenshots/home-mobile.jpg)
+
+![Desktop sign-in with a smaller project preview](screenshots/login-desktop.jpg)
+
+![Desktop workspace registration on a white canvas](screenshots/register-desktop.jpg)
+
+![Mobile workspace registration with password guidance visible](screenshots/register-mobile.jpg)
+
+![Mobile task board after moving a task](screenshots/board-mobile.jpg)
 
 ![Mobile project empty state](screenshots/projects-mobile.jpg)
 
 ![Member management controls in the separate feature branch](screenshots/members-desktop.jpg)
 
-These are local captures from review branches, not screenshots of the deployed demo. The member screenshot branch currently includes the older sidebar; the mobile navigation fix is a separate branch.
+These are local captures from review branches, not screenshots of the deployed demo. The member screenshot was captured before the mobile navigation and auth design changes were combined.
 
 ## Walkthrough
 
@@ -39,7 +48,7 @@ For the locally checked version: start Compose, run the frontend, register a dis
 
 | Implemented and locally checked | Planned or unverified |
 | --- | --- |
-| Account verification, local startup, projects/tasks, tenant smoke checks, notification scoping, mobile auth spacing | Full browser journey suite, multi-instance live delivery, database composite tenant constraints |
+| Public home route, account verification, local startup, projects/tasks, tenant smoke checks, notification scoping, mobile auth spacing | Consistent visual system across every signed-in screen, full browser journey suite, multi-instance live delivery, database composite tenant constraints |
 | Existing public demo account authenticates on an older deployment | Deploying the reviewed revision and establishing safe sample-data reset |
 | Stripe-free local startup | Stripe sandbox lifecycle and Safepay sandbox integration |
 | Member management on an unmerged branch | Review, CI, deployment, and combined UI verification |

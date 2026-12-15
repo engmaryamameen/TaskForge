@@ -17,7 +17,7 @@ export interface Command {
 
 export function getNavigationCommands(): Command[] {
   return [
-    { id: 'nav-dashboard', label: 'Go to Dashboard', group: 'navigation', run: (ctx) => ctx.navigate('/') },
+    { id: 'nav-dashboard', label: 'Go to Dashboard', group: 'navigation', run: (ctx) => ctx.navigate('/dashboard') },
     { id: 'nav-projects', label: 'Go to Projects', group: 'navigation', run: (ctx) => ctx.navigate('/projects') },
     { id: 'nav-tasks', label: 'Go to Tasks', group: 'navigation', run: (ctx) => ctx.navigate('/tasks') },
     { id: 'nav-organizations', label: 'Go to Organizations', group: 'navigation', run: (ctx) => ctx.navigate('/organizations') },

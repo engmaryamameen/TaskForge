@@ -6,14 +6,14 @@
  * - Footer links: 20px below primary actions (mt-5)
  */
 export const AUTH_PAGE_TITLE =
-  'text-left text-[1.625rem] font-bold leading-tight tracking-tight text-neutral-900 sm:text-[1.75rem]';
+  'text-left text-[1.8rem] font-semibold leading-tight tracking-[-0.045em] text-[#112337] sm:text-[2rem]';
 
 export const AUTH_PAGE_SUBTITLE = 'mt-3 text-left text-[15px] leading-relaxed text-neutral-500';
 
 /** Wraps h1 + subtitle (+ optional banner). Space before form/errors. */
 export const AUTH_HEADER_SECTION = 'mb-7 text-left';
 
-export const AUTH_FORM_STACK = 'flex flex-col gap-2';
+export const AUTH_FORM_STACK = 'flex flex-col gap-4';
 
 /** Primary button row is inside AUTH_FORM_STACK; links sit closer with mt-5. */
 export const AUTH_FOOTER_LINKS = 'mt-5 text-left text-sm text-neutral-500';
