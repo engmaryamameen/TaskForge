@@ -55,6 +55,15 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
     // Structured logging (pino)
     LoggerModule.forRoot({
       pinoHttp: {
+        redact: {
+          paths: [
+            'req.headers.authorization',
+            'req.headers.cookie',
+            'req.headers["x-api-key"]',
+            'res.headers["set-cookie"]',
+          ],
+          censor: '[REDACTED]',
+        },
         genReqId: (req) => req.headers['x-request-id'] as string,
         // pino-pretty is devOnly; prod images use `npm ci --omit=dev` (no pino-pretty).
         // Only enable when explicitly development — unset NODE_ENV must not load pino-pretty.

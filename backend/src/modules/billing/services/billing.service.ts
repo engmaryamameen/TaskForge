@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { ConfigService } from '@nestjs/config';
+import { OrganizationsService } from '../../organizations/services/organizations.service';
+import { UsersService } from '../../users/services/users.service';
 import { SubscriptionService } from './subscription.service';
 import { StripeService } from './stripe.service';
 import { UsageService } from './usage.service';
@@ -29,6 +31,8 @@ export class BillingService {
     private readonly planRepository: PlanRepository,
     private readonly configService: ConfigService,
     private readonly eventEmitter: EventEmitter2,
+    private readonly organizationsService: OrganizationsService,
+    private readonly usersService: UsersService,
   ) {}
 
   async initializeOrgBilling(
@@ -41,15 +45,13 @@ export class BillingService {
       await this.subscriptionService.ensureBillingExists(organizationId);
     if (existing) return;
 
-    const customer = await this.stripeService.createCustomer(
-      creatorEmail,
-      orgName,
-      { organizationId },
-    );
+    const customer = this.stripeService.isConfigured()
+      ? await this.stripeService.createCustomer(creatorEmail, orgName, { organizationId })
+      : null;
 
     await this.subscriptionService.createFreeSubscription(
       organizationId,
-      customer.id,
+      customer?.id ?? null,
     );
 
     await this.usageService.getOrCreateUsage(organizationId);
@@ -75,12 +77,33 @@ export class BillingService {
     organizationId: string,
     planId: string,
   ): Promise<{ url: string }> {
-    const sub = await this.subscriptionService.getSubscription(organizationId);
-
+    if (!this.stripeService.isConfigured()) {
+      throw new AppError(ErrorCodes.BILLING_NOT_CONFIGURED, 'Paid billing is unavailable', 503);
+    }
     const priceId = this.getPriceId(planId);
+    const sub = await this.subscriptionService.getSubscription(organizationId);
+    let customerId = sub.stripeCustomerId;
+    if (!customerId) {
+      const org = await this.organizationsService.findById(organizationId);
+      if (!org) {
+        throw new AppError(ErrorCodes.ORG_NOT_FOUND, 'Organization not found', 404);
+      }
+      const creator = await this.usersService.findById(org.createdBy);
+      if (!creator) {
+        throw new AppError(ErrorCodes.USER_NOT_FOUND, 'Organization creator not found', 404);
+      }
+      const customer = await this.stripeService.createCustomer(
+        creator.email,
+        org.name,
+        { organizationId },
+      );
+      customerId = customer.id;
+      await this.subscriptionService.updateSubscription(organizationId, { stripeCustomerId: customerId });
+    }
+
     const frontendUrl = this.configService.get<string>('billing.frontendUrl');
 
-    return this.stripeService.createCheckoutSession(sub.stripeCustomerId, priceId, {
+    return this.stripeService.createCheckoutSession(customerId, priceId, {
       success: `${frontendUrl}/billing/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel: `${frontendUrl}/billing/cancel`,
     });
@@ -91,6 +114,9 @@ export class BillingService {
     returnUrl: string,
   ): Promise<{ url: string }> {
     const sub = await this.subscriptionService.getSubscription(organizationId);
+    if (!sub.stripeCustomerId) {
+      throw new AppError(ErrorCodes.BILLING_NOT_CONFIGURED, 'Paid billing is unavailable', 503);
+    }
     return this.stripeService.createPortalSession(
       sub.stripeCustomerId,
       returnUrl,

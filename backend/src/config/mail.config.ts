@@ -1,6 +1,7 @@
 import { registerAs } from '@nestjs/config';
 
 export const mailConfig = registerAs('mail', () => ({
+  enabled: process.env.SMTP_ENABLED === 'true',
   host: process.env.SMTP_HOST || 'localhost',
   port: parseInt(process.env.SMTP_PORT || '587', 10),
   secure: process.env.SMTP_SECURE === 'true',

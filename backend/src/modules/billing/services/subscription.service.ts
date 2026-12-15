@@ -24,7 +24,7 @@ export class SubscriptionService {
 
   async createFreeSubscription(
     organizationId: string,
-    stripeCustomerId: string,
+    stripeCustomerId: string | null,
   ): Promise<Subscription> {
     return this.subscriptionRepository.create({
       organizationId,

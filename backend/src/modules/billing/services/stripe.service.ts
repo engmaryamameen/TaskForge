@@ -2,21 +2,33 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Stripe from 'stripe';
 import { IBillingProvider } from '../interfaces/billing-provider.interface';
+import { AppError } from '../../../shared/errors/app-error';
+import { ErrorCodes } from '../../../shared/errors/error-codes';
 
 @Injectable()
 export class StripeService implements IBillingProvider {
   private readonly logger = new Logger(StripeService.name);
-  private readonly stripe: InstanceType<typeof Stripe>;
+  private readonly stripe: InstanceType<typeof Stripe> | null;
   private readonly webhookSecret: string;
 
   constructor(private readonly configService: ConfigService) {
-    this.stripe = new Stripe(
-      this.configService.get<string>('billing.stripeSecretKey', ''),
-    );
+    const apiKey = this.configService.get<string>('billing.stripeSecretKey', '');
+    this.stripe = apiKey ? new Stripe(apiKey) : null;
     this.webhookSecret = this.configService.get<string>(
       'billing.stripeWebhookSecret',
       '',
     );
+  }
+
+  isConfigured(): boolean {
+    return this.stripe !== null;
+  }
+
+  private getClient(): InstanceType<typeof Stripe> {
+    if (!this.stripe) {
+      throw new AppError(ErrorCodes.BILLING_NOT_CONFIGURED, 'Paid billing is unavailable', 503);
+    }
+    return this.stripe;
   }
 
   async createCustomer(
@@ -24,7 +36,7 @@ export class StripeService implements IBillingProvider {
     name: string,
     metadata: Record<string, string>,
   ): Promise<{ id: string }> {
-    const customer = await this.stripe.customers.create({
+    const customer = await this.getClient().customers.create({
       email,
       name,
       metadata,
@@ -38,7 +50,7 @@ export class StripeService implements IBillingProvider {
     priceId: string,
     urls: { success: string; cancel: string },
   ): Promise<{ url: string }> {
-    const session = await this.stripe.checkout.sessions.create({
+    const session = await this.getClient().checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
@@ -52,7 +64,7 @@ export class StripeService implements IBillingProvider {
     customerId: string,
     returnUrl: string,
   ): Promise<{ url: string }> {
-    const session = await this.stripe.billingPortal.sessions.create({
+    const session = await this.getClient().billingPortal.sessions.create({
       customer: customerId,
       return_url: returnUrl,
     });
@@ -60,7 +72,7 @@ export class StripeService implements IBillingProvider {
   }
 
   constructWebhookEvent(rawBody: Buffer, signature: string): any {
-    return this.stripe.webhooks.constructEvent(
+    return this.getClient().webhooks.constructEvent(
       rawBody,
       signature,
       this.webhookSecret,
@@ -68,6 +80,6 @@ export class StripeService implements IBillingProvider {
   }
 
   async fetchSubscription(subscriptionId: string): Promise<any> {
-    return this.stripe.subscriptions.retrieve(subscriptionId);
+    return this.getClient().subscriptions.retrieve(subscriptionId);
   }
 }

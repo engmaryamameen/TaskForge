@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RealtimeModule } from '../realtime/realtime.module';
+import { OrganizationsModule } from '../organizations/organizations.module';
+import { UsersModule } from '../users/users.module';
 import { BillingController } from './controllers/billing.controller';
 import { WebhookController } from './controllers/webhook.controller';
 import { BillingService } from './services/billing.service';
@@ -30,6 +32,8 @@ import { ProcessedWebhook } from './entities/processed-webhook.entity';
       ProcessedWebhook,
     ]),
     RealtimeModule,
+    OrganizationsModule,
+    UsersModule,
   ],
   controllers: [BillingController, WebhookController],
   providers: [

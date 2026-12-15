@@ -1,14 +1,14 @@
 ![TaskForge Dashboard](screenshots/dashboard/1.png)
 
-# TaskForge — Multi-Tenant SaaS Project Management Platform
+# TaskForge — Project Management SaaS in Active Development
 
-TaskForge is a production-grade SaaS project management platform built with **Next.js, NestJS, PostgreSQL, Redis, Socket.IO, Stripe, Docker, and CI/CD**.
+TaskForge is a project management application built with **Next.js, NestJS, PostgreSQL, Redis, Socket.IO, Stripe, Docker, and CI/CD**. It is under active hardening; see [the verified audit and roadmap](docs/audit-and-roadmap.md) before treating it as production ready.
 
 It includes organization-based multi-tenancy, role-based access control, Kanban task management, real-time notifications, email workflows, billing architecture, and a polished dashboard UI.
 
 ## Live Demo
 
-**Demo:** [https://task-forge-demo.vercel.app](https://task-forge-demo.vercel.app)
+**Hosted demo:** Unavailable. The previously published Vercel URL returned `DEPLOYMENT_NOT_FOUND` on 16 December 2026. Use the local setup below until a new deployment is verified.
 
 ### Demo Account
 
@@ -17,7 +17,7 @@ It includes organization-based multi-tenancy, role-based access control, Kanban 
 | **Email** | `demo@taskforge.com` |
 | **Password** | `Demo@12345` |
 
-> The demo account has sample projects, tasks, members, notifications, and dashboard data pre-loaded.
+> These credentials are retained here only as historical documentation. They cannot be verified while the hosted demo is unavailable.
 
 ---
 
@@ -173,7 +173,20 @@ TaskForge/
 - PostgreSQL 16+
 - Redis 7+
 
-### Backend Setup
+### Recommended local setup
+
+```bash
+docker compose up -d --build
+curl http://localhost:3000/api/v1/health
+cd frontend
+cp .env.local.example .env.local
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3001` and register. Email verification links appear in the local inbox at `http://localhost:8025`. PostgreSQL and Redis are available only to the Compose network, so their ports do not conflict with other local projects. Run `cd backend && npm test` while the stack is up for the account and tenant isolation smoke test.
+
+### Backend setup without Compose
 
 ```bash
 cd backend
@@ -284,7 +297,7 @@ SMTP_PASS=your-mailtrap-pass
 | Task assigned to user | Assigned user's email | Task title, description, priority, due date |
 | Task reassigned | Newly assigned user | Same as above |
 
-When SMTP is not configured, emails are logged to console for development visibility.
+Set `SMTP_ENABLED=true` to send email through the configured server. The Compose stack routes messages to Mailpit. With delivery disabled, the app logs a preview, which does not complete verification through the UI.
 
 ---
 

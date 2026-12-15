@@ -16,7 +16,7 @@ import { UsersService } from '../../users/services/users.service';
 import { MembershipsService } from '../../organizations/services/memberships.service';
 import { RealtimeService } from '../services/realtime.service';
 
-@WebSocketGateway({ cors: { origin: '*' } })
+@WebSocketGateway({ cors: { origin: new URL(process.env.FRONTEND_URL || 'http://localhost:3001').origin } })
 export class AppGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
 {

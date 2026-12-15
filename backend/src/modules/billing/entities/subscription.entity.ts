@@ -32,8 +32,8 @@ export class Subscription {
   @Column({ type: 'varchar', default: 'active' })
   status: 'active' | 'trialing' | 'past_due' | 'incomplete' | 'unpaid' | 'canceled';
 
-  @Column({ name: 'stripe_customer_id', unique: true })
-  stripeCustomerId: string;
+  @Column({ name: 'stripe_customer_id', type: 'varchar', unique: true, nullable: true })
+  stripeCustomerId: string | null;
 
   @Column({ name: 'stripe_subscription_id', type: 'varchar', unique: true, nullable: true })
   stripeSubscriptionId: string | null;
