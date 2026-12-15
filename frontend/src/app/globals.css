@@ -146,6 +146,16 @@
 }
 
 @layer utilities {
+  .auth-desktop-submit {
+    display: none !important;
+  }
+
+  @media (min-width: 64rem) {
+    .auth-desktop-submit {
+      display: inline-flex !important;
+    }
+  }
+
   .glass {
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(12px);

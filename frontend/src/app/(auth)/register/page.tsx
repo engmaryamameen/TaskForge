@@ -101,7 +101,7 @@ function RegisterPageContent() {
           every sprint.
         </>
       }
-      panelDescription="Join teams that use TaskForge to plan, track, and deliver projects with confidence."
+      panelDescription="Plan projects, track tasks, and keep your team moving in one workspace."
     >
       <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col lg:block lg:flex-none">
         <div className={AUTH_MOBILE_SCROLL_COLUMN}>

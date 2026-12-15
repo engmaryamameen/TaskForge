@@ -31,16 +31,16 @@ export const AUTH_ALERT_MARGIN = 'mb-7';
 export const AUTH_PAGE_TITLE_SECONDARY =
   'text-left text-xl font-bold leading-snug tracking-tight text-neutral-900 sm:text-2xl';
 
-/** Mobile: scrollable column — reserve space for fixed primary dock */
+/** Keep all form guidance in normal document flow so it cannot sit behind the action. */
 export const AUTH_MOBILE_SCROLL_COLUMN =
-  'flex flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain pb-[calc(7.25rem+env(safe-area-inset-bottom))] [-webkit-overflow-scrolling:touch] lg:flex-none lg:overflow-visible lg:pb-0';
+  'flex flex-col lg:flex-none';
 
-/** Mobile: fixed primary action bar (Sign in, Continue, etc.) — hidden on lg where inline button is used */
+/** Mobile primary action follows the content and scrolls with it. */
 export const AUTH_MOBILE_PRIMARY_DOCK =
-  'fixed bottom-0 left-0 right-0 z-10 border-t border-neutral-100 bg-white/95 px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] lg:hidden';
+  'mt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden';
 
 export const AUTH_MOBILE_DOCK_INNER = 'mx-auto w-full max-w-[430px]';
 
 /** Desktop-only primary submit (paired with dock duplicate on mobile) */
 export const AUTH_DESKTOP_SUBMIT =
-  'mt-5 hidden min-h-[48px] w-full text-[15px] lg:inline-flex lg:w-full';
+  'auth-desktop-submit mt-5 min-h-[48px] w-full text-[15px]';
