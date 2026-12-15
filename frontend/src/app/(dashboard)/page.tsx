@@ -158,6 +158,40 @@ export default function DashboardPage() {
     );
   }
 
+  if (totalTasks < 5) {
+    return (
+      <div className="space-y-6">
+        {header}
+        <DashboardKpiRow
+          totalProjects={totalProjects}
+          totalTasks={totalTasks}
+          inProgressCount={inProgressCount}
+          completionRate={completionRate}
+          doneCount={doneCount}
+        />
+        <section className="grid gap-6 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
+            <WorkflowSummaryCard
+              todoCount={todoCount}
+              inProgressCount={inProgressCount}
+              doneCount={doneCount}
+              totalTasks={totalTasks}
+              completionRate={completionRate}
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-5">
+            <RecentActivityCard
+              activities={activityItems}
+              members={members}
+              currentUserId={user?.id}
+              onCreateTask={openTaskModal}
+            />
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const taskFlowBody =
     totalTasks === 0 ? (
       <EmptyChartPlaceholder

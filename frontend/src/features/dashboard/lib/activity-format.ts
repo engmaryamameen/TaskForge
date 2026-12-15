@@ -29,6 +29,8 @@ export function formatActivityLine(activity: Activity, actorDisplayName: string)
   const projectName = typeof snap?.name === 'string' ? snap.name : undefined;
 
   switch (activity.eventType as EventType) {
+    case EventType.ORGANIZATION_CREATED:
+      return `${actorDisplayName} created the workspace`;
     case EventType.TASK_CREATED:
       return title
         ? `${actorDisplayName} created task "${title}"`
@@ -53,6 +55,10 @@ export function formatActivityLine(activity: Activity, actorDisplayName: string)
       return projectName ? `${actorDisplayName} removed "${projectName}"` : `${actorDisplayName} removed a project`;
     case EventType.MEMBER_JOINED:
       return `${actorDisplayName} joined the workspace`;
+    case EventType.MEMBER_ROLE_UPDATED:
+      return `${actorDisplayName} changed a member's role`;
+    case EventType.MEMBER_REMOVED:
+      return `${actorDisplayName} removed a member`;
     case EventType.INVITE_CREATED: {
       const email = payload.email;
       return email
