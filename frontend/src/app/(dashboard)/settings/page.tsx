@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 import { useAuthStore } from '@/store/auth.store';
 import { useCurrentOrganization } from '@/features/organizations/hooks/useOrganizations';
@@ -17,6 +18,12 @@ export default function SettingsPage() {
   const { data: org, isLoading, isError, refetch } = useCurrentOrganization();
   const currentRole = useCurrentOrgRole();
 
+  useEffect(() => {
+    if (!isLoading && window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [isLoading]);
+
   if (isLoading) return <PageSkeleton variant="detail" />;
   if (isError) return <ErrorState onRetry={refetch} />;
 
@@ -29,7 +36,7 @@ export default function SettingsPage() {
         </p>
       </header>
 
-      {user && <ProfileSettingsForm />}
+      {user && <section id="profile" className="scroll-mt-8"><ProfileSettingsForm /></section>}
 
       {org && (
         <WorkspaceSettingsCard
@@ -43,7 +50,7 @@ export default function SettingsPage() {
 
       {org && <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6"><h2 className="text-lg font-semibold text-neutral-900">Billing and plans</h2><p className="mt-1 text-sm leading-6 text-neutral-600">See the current plan, capacity, and payment options for this workspace.</p><Link href="/billing" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-teal-700 hover:text-teal-900">View billing →</Link></div>}
 
-      {user && <SecuritySettingsCard user={user} />}
+      {user && <section id="security" className="scroll-mt-8"><SecuritySettingsCard user={user} /></section>}
     </div>
   );
 }

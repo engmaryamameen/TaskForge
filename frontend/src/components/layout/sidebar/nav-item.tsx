@@ -57,10 +57,11 @@ export function NavItem({
       <div>
         <button
           type="button"
+          aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
           className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
             isActive
-              ? 'text-primary-700'
+              ? 'bg-primary-50 text-primary-800'
               : 'text-neutral-600 hover:text-neutral-900'
           }`}
         >
@@ -89,7 +90,7 @@ export function NavItem({
                   onClick={onClick}
                   className={`flex min-h-11 items-center justify-between rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors duration-150 ${
                     subActive
-                      ? 'font-semibold text-primary-600'
+                      ? 'bg-primary-50 font-semibold text-primary-700'
                       : 'font-normal text-neutral-500 hover:text-neutral-800'
                   }`}
                 >
@@ -113,7 +114,7 @@ export function NavItem({
       href={href}
       onClick={onClick}
       className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
-        isActive ? 'font-semibold text-primary-700' : 'text-neutral-600 hover:text-neutral-900'
+        isActive ? 'bg-primary-50 font-semibold text-primary-800' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
       }`}
     >
       <Icon className={`h-[18px] w-[18px] shrink-0 ${isActive ? 'text-primary-600' : 'text-neutral-400'}`} />

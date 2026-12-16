@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 import { IconPlus, IconUserPlus } from '@/components/icons';
 
 const SUBTITLE =
@@ -20,6 +21,7 @@ export function DashboardHeader({ actionsDisabled, onNewProject, onNewTask, onIn
         <div className="min-w-0 max-w-2xl">
           <h1 className="text-xl font-extrabold tracking-tight text-neutral-900 sm:text-2xl">Dashboard</h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{SUBTITLE}</p>
+          <Link href="/reviews#share-review" className="mt-2 inline-flex min-h-8 items-center text-sm font-medium text-primary-700 underline-offset-4 transition-colors hover:text-primary-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Share your experience ↗</Link>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button

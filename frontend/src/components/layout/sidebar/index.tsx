@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useUIStore } from '@/store/ui.store';
 import { NavItem } from './nav-item';
@@ -13,6 +13,10 @@ import {
   IconUsers,
   IconActivity,
   IconSettings,
+  IconUserCircle,
+  IconStar,
+  IconUserPlus,
+  IconCreditCard,
 } from '@/components/icons';
 import { Wordmark } from '@/components/brand/wordmark';
 import { matchTasksSubNav } from '@/features/tasks/lib/task-subnav-match';
@@ -22,15 +26,7 @@ const navigation = [
     section: 'Main',
     items: [
       { href: '/dashboard', label: 'Dashboard', icon: IconHome, exact: true },
-      {
-        href: '/projects',
-        label: 'Projects',
-        icon: IconFolder,
-        exact: false,
-        subLinks: [
-          { href: '/projects', label: 'All Projects' },
-        ],
-      },
+      { href: '/projects', label: 'Projects', icon: IconFolder, exact: false },
       {
         href: '/tasks',
         label: 'Tasks',
@@ -44,27 +40,20 @@ const navigation = [
     ],
   },
   {
-    section: 'Workspace',
+    section: 'Team',
     items: [
-      {
-        href: '/organizations',
-        label: 'Organizations',
-        icon: IconUsers,
-        exact: false,
-        subLinks: [
-          { href: '/organizations', label: 'My Organizations' },
-        ],
-      },
+      { href: '/organizations', label: 'Organizations', icon: IconUsers, exact: true },
+      { href: '/organizations#members', label: 'Members & invites', icon: IconUserPlus, exact: true },
       { href: '/activity', label: 'Activity', icon: IconActivity, exact: false },
-      {
-        href: '/settings',
-        label: 'Settings',
-        icon: IconSettings,
-        exact: false,
-        subLinks: [
-          { href: '/settings', label: 'General' },
-        ],
-      },
+    ],
+  },
+  {
+    section: 'Account',
+    items: [
+      { href: '/reviews#share-review', label: 'Write a review', icon: IconStar, exact: true },
+      { href: '/billing', label: 'Billing & plans', icon: IconCreditCard, exact: false },
+      { href: '/settings#profile', label: 'Profile', icon: IconUserCircle, exact: true },
+      { href: '/settings', label: 'Settings', icon: IconSettings, exact: false },
     ],
   },
 ];
@@ -72,7 +61,15 @@ const navigation = [
 export function Sidebar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [hash, setHash] = useState('');
   const { sidebarOpen, setSidebarOpen } = useUIStore();
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [pathname]);
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -118,15 +115,17 @@ export function Sidebar() {
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto px-3 pt-1">
           {navigation.map((group) => (
-            <div key={group.section} className="mb-2">
-              <p className="px-3 pb-1.5 pt-3 text-[10px] font-semibold uppercase tracking-widest text-neutral-400">
+            <div key={group.section} className="mb-4">
+              <p className="px-3 pb-2 pt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
                 {group.section}
               </p>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {group.items.map((item) => {
-                  const isActive = item.exact
-                    ? pathname === item.href
-                    : pathname.startsWith(item.href);
+                  const path = item.href.split('#')[0];
+                  const itemHash = item.href.includes('#') ? `#${item.href.split('#')[1]}` : '';
+                  const isActive = itemHash
+                    ? pathname === path && hash === itemHash
+                    : item.exact ? pathname === path && !hash : pathname.startsWith(path) && !hash;
                   return (
                     <NavItem
                       key={item.href}
