@@ -43,6 +43,8 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
+      - run: npm ci
+
       - name: Start the application and apply migrations
         run: docker compose up -d --build
         working-directory: ${{ github.workspace }}
