@@ -67,6 +67,8 @@ services:
   api:
     <<: *backend-image
     command: ["node", "dist/main"]
+    volumes:
+      - uploads:/app/uploads
     environment:
       <<: *backend-env
     depends_on:
@@ -104,3 +106,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

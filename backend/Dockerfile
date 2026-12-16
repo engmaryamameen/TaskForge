@@ -18,6 +18,8 @@ RUN addgroup -S app && adduser -S app -G app
 
 WORKDIR /app
 
+RUN mkdir -p /app/uploads && chown app:app /app/uploads
+
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 

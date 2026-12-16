@@ -13,6 +13,7 @@ import { formatTaskPriority, formatTaskStatus } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar } from '@/components/ui/avatar';
+import { TaskAttachments } from './task-attachments';
 import {
   IconX,
   IconEdit,
@@ -242,6 +243,8 @@ export function TaskDetailsDrawer({
                 {githubIssue && !githubIssue.available && <p className="mt-2 text-xs text-neutral-500">Status unavailable. The issue may be private.</p>}
               </section>
             )}
+
+            <TaskAttachments taskId={panelTask.id} />
 
             {/* Metadata */}
             <section>

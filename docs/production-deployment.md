@@ -9,7 +9,7 @@ This is an operational guide for the **self-hosted Compose API and worker** plus
 - Access to the repository's GitHub Container Registry backend image. The CI workflow publishes `sha-<short commit>` tags only after a push to `main`. Keep the deployment pinned to a reviewed image tag.
 - A verified SMTP sender. Account verification and password recovery require actual email delivery. Do not use Mailpit or a disposable sender for a public deployment.
 
-The Compose file starts private PostgreSQL 16 and Redis 7 containers. Their data remains on the host volume. Back up and monitor these services; a single host is not highly available. If using managed PostgreSQL or Redis, deploy the API, worker, and migration job separately with `DB_*`, `DB_SSL`, `REDIS_*`, and `REDIS_TLS` settings; the supplied production Compose file does **not** switch to managed services.
+The Compose file starts private PostgreSQL 16 and Redis 7 containers. PostgreSQL data and task uploads remain on named host volumes. Back up and monitor both; a single host is not highly available. If using managed PostgreSQL or Redis, deploy the API, worker, and migration job separately with `DB_*`, `DB_SSL`, `REDIS_*`, and `REDIS_TLS` settings; the supplied production Compose file does **not** switch to managed services.
 
 ## Secrets and environment
 
@@ -50,7 +50,7 @@ For a demo, create a dedicated workspace with safe fictional project and task co
 
 Pin each release to its Git commit and image tag. Take a PostgreSQL backup and verify it can be restored before any schema-changing release. Run the new migration job, verify health and critical flows, then publish the frontend build. Roll back the image and frontend only if the migration is compatible with the older code; otherwise restore the verified database backup in a maintenance window. Do not run `docker compose down -v` on a live deployment: it deletes the database volume.
 
-Back up PostgreSQL and the `INTEGRATIONS_ENCRYPTION_KEY` separately. Set retention, monitor free disk space, failed email delivery, API/worker restarts, queue failures, and non-2xx webhook responses. PostgreSQL and Redis are not exposed on host ports by the Compose file. Keep the Docker host, images, and TLS proxy updated.
+Back up PostgreSQL, the `uploads` volume, and the `INTEGRATIONS_ENCRYPTION_KEY` separately. Task attachments are limited to 5 MB per file and 20 files per task; only PNG, JPEG, PDF, and plain text are accepted. They are served through authenticated task endpoints, never as public static files. This volume-based storage is for one API host; move to S3-compatible object storage before scaling the API across hosts. Set retention, monitor free disk space, failed email delivery, API/worker restarts, queue failures, and non-2xx webhook responses. PostgreSQL and Redis are not exposed on host ports by the Compose file. Keep the Docker host, images, and TLS proxy updated.
 
 ## Common failures
 
