@@ -5,12 +5,114 @@
     max-width: 1024px;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: 500;
+    font-size: clamp(36px, 10vw, 72px);
     letter-spacing: -0.02em;
     line-height: 1.08;
     background: linear-gradient(0deg, #FFFFFF -4.78%, rgba(255, 255, 255, 0) 223.03%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+
+  .public-hero-supporting {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, rgba(234, 234, 234, 0.66) 0%, rgba(234, 234, 234, 0.3) 321.67%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (max-width: 639px) {
+    .public-hero-heading {
+      max-width: 373px;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .public-hero-description {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #EAEAEA 0%, rgba(234, 234, 234, 0) 321.67%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+  }
+
+  .public-feature-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    background: currentColor;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  @media (max-width: 639px) {
+    .public-feature-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .public-feature-icon--projects {
+    -webkit-mask-image: url('../shared/assets/icons/projects.svg');
+    mask-image: url('../shared/assets/icons/projects.svg');
+  }
+
+  .public-feature-icon--boards {
+    -webkit-mask-image: url('../shared/assets/icons/boards.svg');
+    mask-image: url('../shared/assets/icons/boards.svg');
+  }
+
+  .public-feature-icon--tasks {
+    -webkit-mask-image: url('../shared/assets/icons/tasks.svg');
+    mask-image: url('../shared/assets/icons/tasks.svg');
+  }
+
+  .public-feature-icon--activity {
+    -webkit-mask-image: url('../shared/assets/icons/activity.svg');
+    mask-image: url('../shared/assets/icons/activity.svg');
+  }
+
+  .public-feature-icon--large {
+    width: 38px;
+    height: 38px;
+    color: #79E5DA;
+  }
+
+  .public-capability-card {
+    border: 1px solid rgba(178, 226, 220, 0.2);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.035));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .public-setup-number {
+    border: 1px solid rgba(135, 231, 218, 0.5);
+    background: linear-gradient(145deg, #327C76, #205E5C);
+    color: #A3F3E7;
+    box-shadow: 0 0 0 7px rgba(107, 222, 205, 0.045);
+  }
+
+  @media (min-width: 768px) {
+    .public-setup-steps::before {
+      content: '';
+      position: absolute;
+      top: 27px;
+      left: 16.66%;
+      right: 16.66%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(147, 219, 210, 0.38) 15%, rgba(147, 219, 210, 0.38) 85%, transparent);
+    }
+
+    .public-setup-steps {
+      position: relative;
+    }
   }
 
   .public-floating-nav {
@@ -204,6 +306,20 @@
     background: url('/images/taskforge-wave.webp') center 160% / auto 72% no-repeat;
     mix-blend-mode: screen;
     opacity: 0.9;
+  }
+
+  @media (max-width: 639px) {
+    .public-hero-art {
+      inset: auto;
+      top: 398px;
+      left: 0;
+      width: 100%;
+      height: 228px;
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: color-dodge;
+      opacity: 1;
+    }
   }
 
   @media (min-width: 640px) and (max-width: 1023px) {

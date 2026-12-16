@@ -12,9 +12,23 @@ const sampleColumns = [
 ];
 
 const features = [
-  { number: '01', title: 'A place for every project', description: 'Keep the brief, team, and work in one workspace.' },
-  { number: '02', title: 'Tasks with clear owners', description: 'See what is next, who owns it, and where it stands.' },
-  { number: '03', title: 'Work together in context', description: 'Updates and notifications stay close to the work.' },
+  { icon: 'projects', title: 'Projects with a clear home', description: 'Give the brief, the work, and the people responsible one place to live.' },
+  { icon: 'boards', title: 'A board that shows progress', description: 'Move tasks through each stage and see what needs attention next.' },
+  { icon: 'tasks', title: 'Ownership at every step', description: 'Assign work and due dates so the next move is never a guess.' },
+  { icon: 'activity', title: 'Updates close to the work', description: 'Follow task activity and notifications without losing the context.' },
+];
+
+const productAreas = [
+  { name: 'Projects', icon: 'projects' },
+  { name: 'Boards', icon: 'boards' },
+  { name: 'Tasks', icon: 'tasks' },
+  { name: 'Activity', icon: 'activity' },
+];
+
+const setupSteps = [
+  { number: '01', title: 'Create your workspace', description: 'Set up your account and give your team a place to work.' },
+  { number: '02', title: 'Shape a project', description: 'Add the work, set priorities, and make ownership clear.' },
+  { number: '03', title: 'Keep work moving', description: 'Move tasks across the board and follow every update.' },
 ];
 
 export default function HomePage() {
@@ -33,20 +47,20 @@ export default function HomePage() {
 
   return (
     <div className="public-home min-h-dvh bg-[linear-gradient(180deg,#0C111D_0%,#1E5D5C_1024px)] text-white">
-        <nav aria-label="Floating navigation" aria-hidden={!showFloatingNav} inert={!showFloatingNav} className={`public-floating-nav fixed inset-x-3 top-3 z-50 mx-auto flex min-h-14 w-[calc(100vw-24px)] items-center justify-between gap-2 rounded-full p-1.5 pl-4 text-white transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:top-5 sm:min-h-[72px] sm:w-[calc(100vw-48px)] sm:px-2 sm:pl-7 lg:w-[calc(100vw-96px)] lg:max-w-[1652px] ${showFloatingNav ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-[0.985] opacity-0'}`}>
-          <Link href="/" aria-label="TaskForge home" className="inline-flex min-h-10 shrink-0 items-center"><Wordmark inverse className="text-[17px] sm:text-[24px]" /></Link>
-          <div className="ml-auto flex items-center gap-2 sm:gap-7">
+        <nav aria-label="Floating navigation" aria-hidden={!showFloatingNav} inert={!showFloatingNav} className={`public-floating-nav fixed inset-x-0 top-0 z-50 mx-auto flex min-h-[76px] w-full items-center justify-between gap-2 rounded-none border-x-0 border-t-0 px-5 text-white transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:min-h-[90px] sm:px-9 md:inset-x-6 md:top-5 md:min-h-[72px] md:w-[calc(100vw-48px)] md:rounded-full md:border md:py-1.5 md:pl-7 md:pr-2 lg:w-[calc(100vw-96px)] lg:max-w-[1652px] ${showFloatingNav ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-[0.985] opacity-0'}`}>
+          <Link href="/" aria-label="TaskForge home" className="inline-flex min-h-11 shrink-0 items-center"><Wordmark inverse className="text-[22px] sm:text-[24px]" /></Link>
+          <div className="ml-auto hidden items-center gap-7 md:flex">
             <a href="#workspace" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]">Product</a>
             <a href="#why-taskforge" aria-label="How it works" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]"><span className="sm:hidden">How</span><span className="hidden sm:inline">How it works</span></a>
           </div>
-          <div className="flex items-center gap-4 sm:gap-6 lg:ml-8">
-            <Link href="/login" className="public-nav-link hidden min-h-10 shrink-0 items-center text-[14px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white md:inline-flex">Sign in</Link>
-            <Link href="/register" className="public-primary-button inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-3 text-[12px] font-semibold text-[#0C3038] sm:min-h-12 sm:px-6 sm:text-[14px]">Get started<span aria-hidden="true" className="public-arrow-icon ml-2 hidden sm:inline-block" /></Link>
+          <div className="flex items-center gap-3 sm:gap-5 md:gap-6 lg:ml-8">
+            <Link href="/login" className="public-nav-link hidden min-h-11 shrink-0 items-center text-[13px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:inline-flex md:text-[14px]">Sign in</Link>
+            <Link href="/register" className="public-primary-button inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-4 text-[12px] font-semibold text-[#0C3038] sm:px-5 sm:text-[13px] md:min-h-12 md:px-6 md:text-[14px]">Get started<span aria-hidden="true" className="public-arrow-icon ml-2" /></Link>
           </div>
         </nav>
       <main>
-        <section className="w-full lg:min-h-[1024px]" aria-labelledby="home-title">
-          <div className="relative w-full overflow-hidden lg:min-h-[1024px]">
+        <section className="min-h-[800px] w-full sm:min-h-[1024px]" aria-labelledby="home-title">
+          <div className="relative min-h-[800px] w-full overflow-hidden sm:min-h-[1024px]">
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <div className="public-hero-art" />
               <div className="absolute inset-0 bg-gradient-to-b from-[#0C111D]/30 via-transparent to-transparent" />
@@ -64,28 +78,71 @@ export default function HomePage() {
               </div>
             </header>
 
-            <div className="relative z-10 mx-auto flex min-h-[440px] max-w-[1024px] flex-col items-center px-6 pb-32 pt-16 text-center sm:min-h-[520px] sm:pb-36 sm:pt-20 lg:px-0 lg:pt-[145px]">
-              <h1 id="home-title" className="public-hero-heading w-full text-[clamp(2.25rem,10vw,4.5rem)]">
+            <div className="relative z-10 mx-auto flex max-w-[1024px] flex-col items-center px-6 pb-32 pt-[104px] text-center sm:min-h-[520px] sm:pb-36 sm:pt-20 lg:px-0 lg:pt-[145px]">
+              <h1 id="home-title" className="public-hero-heading w-full">
                 Make work visible.<br />Move it forward.
               </h1>
-              <p className="mt-6 max-w-[560px] text-[16px] leading-[1.7] text-[#B7CDD0] sm:text-[18px]">Projects, tasks, and the people responsible, together in one workspace.</p>
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <p className="public-hero-description mt-[26px] max-w-[310px] text-[12px] leading-[20px] text-[#B7CDD0] sm:mt-6 sm:max-w-[560px] sm:text-[18px] sm:leading-[1.7]"><span className="sm:hidden">Projects, tasks, and people in one workspace.</span><span className="hidden sm:inline">Projects, tasks, and the people responsible, together in one workspace.</span></p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:mt-9 sm:gap-3">
                 <Link href="/register" className="public-primary-button inline-flex min-h-[50px] items-center justify-center rounded-full px-7 text-[14px] font-semibold text-[#0C3038]">Create a workspace<span aria-hidden="true" className="public-arrow-icon ml-3" /></Link>
                 <Link href="/login" className="public-secondary-button inline-flex min-h-[50px] items-center justify-center rounded-full px-7 text-[14px] font-semibold text-white">Sign in</Link>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section id="why-taskforge" className="scroll-mt-24 px-3 sm:px-6 lg:px-10" aria-labelledby="why-title">
-          <div className="mx-auto max-w-[1480px] overflow-hidden border-t border-white/10 px-6 pb-14 pt-12 sm:px-10 lg:px-16 lg:pb-10 lg:pt-14">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#77D7CA]">How it works</p><h2 id="why-title" className="mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium tracking-[-0.06em]">A simpler way to keep moving.</h2></div><p className="max-w-[380px] text-[14px] leading-relaxed text-[#B8D1D1]">A focused set of tools for planning, ownership, and progress.</p></div>
-            <div className="mt-9 grid gap-3 md:grid-cols-3">
-              {features.map((feature) => <div key={feature.number} className="min-h-[210px] rounded-[17px] border border-white/15 bg-white/[0.075] px-7 py-7 shadow-[0_12px_35px_rgba(9,34,40,0.08)] sm:px-8 sm:py-8"><span className="text-[12px] font-semibold text-[#7DE0D3]">{feature.number} /</span><h3 className="mt-7 text-[21px] font-semibold tracking-[-0.045em] text-white">{feature.title}</h3><p className="mt-2 max-w-[315px] text-[14px] leading-[1.65] text-[#BED2D1]">{feature.description}</p></div>)}
+            <div className="absolute bottom-[46px] left-1/2 z-10 mx-auto flex w-full max-w-[650px] -translate-x-1/2 flex-col items-center px-4 text-center lg:w-[584px] lg:max-w-none lg:px-0">
+              <p className="public-hero-supporting text-[15px] leading-[30px] lg:text-[18px]">Everything in one workspace</p>
+              <ul className="mt-[25px] flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-[#C9D8D6] sm:gap-x-8">
+                {productAreas.map((area) => (
+                  <li key={area.name} className="inline-flex min-h-8 items-center gap-1.5 text-[12px] font-semibold tracking-[-0.025em] sm:gap-2 sm:text-[15px]">
+                    <span aria-hidden="true" className={`public-feature-icon public-feature-icon--${area.icon}`} />
+                    <span>{area.name}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
-        <section id="workspace" className="mx-auto grid max-w-[1380px] scroll-mt-24 items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-14" aria-labelledby="workspace-title">
+
+        <section id="why-taskforge" className="scroll-mt-24 px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12" aria-labelledby="why-title">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="text-center">
+              <h2 id="why-title" className="text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.2] tracking-[-0.045em] text-[#F5FAF8]">Everything in its place.</h2>
+              <p className="mx-auto mt-3 max-w-[560px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[18px]">Plan the work, make ownership clear, and follow progress as it happens.</p>
+            </div>
+            <div className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-7 xl:gap-x-12 xl:gap-y-8">
+              {features.map((feature) => (
+                <article key={feature.title} className="public-capability-card min-h-[192px] rounded-[20px] px-6 py-6 sm:px-8 sm:py-7">
+                  <span aria-hidden="true" className={`public-feature-icon public-feature-icon--large public-feature-icon--${feature.icon}`} />
+                  <h3 className="mt-5 text-[19px] font-semibold leading-[1.3] tracking-[-0.025em] text-white sm:text-[20px]">{feature.title}</h3>
+                  <p className="mt-2 max-w-[440px] text-[14px] leading-[1.65] text-[#C8DCDA] sm:text-[15px]">{feature.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="px-5 pb-8 pt-10 sm:px-8 sm:pb-16 sm:pt-16 lg:px-12" aria-labelledby="setup-title">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#82DED3]">Getting started</p>
+              <h2 id="setup-title" className="mt-3 text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.2] tracking-[-0.045em] text-[#F5FAF8]">A clear path from idea to done.</h2>
+              <p className="mx-auto mt-3 max-w-[540px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[18px]">Start small. Your workspace grows with the work.</p>
+            </div>
+            <ol className="public-setup-steps mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-10">
+              {setupSteps.map((step) => (
+                <li key={step.number} className="relative flex gap-5 md:block md:text-center">
+                  <span className="public-setup-number flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold md:mx-auto md:h-14 md:w-14">{step.number}</span>
+                  <div>
+                    <h3 className="mt-0.5 text-[18px] font-semibold tracking-[-0.025em] text-white md:mt-6 md:text-[20px]">{step.title}</h3>
+                    <p className="mt-1.5 max-w-[310px] text-[14px] leading-[1.65] text-[#BED5D3] md:mx-auto md:mt-3">{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-12 flex justify-center md:mt-14">
+              <Link href="/register" className="public-arrow-link inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#A5EEE1]">Create your workspace<span aria-hidden="true" className="public-arrow-icon" /></Link>
+            </div>
+          </div>
+        </section>
+        <section id="workspace" className="mx-auto grid max-w-[1380px] scroll-mt-24 items-center gap-12 px-6 pb-16 pt-8 sm:px-10 sm:pt-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-12 lg:py-14" aria-labelledby="workspace-title">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8AE0D4]">The workspace</p>
             <h2 id="workspace-title" className="mt-4 max-w-[480px] text-[clamp(2.35rem,4vw,3.85rem)] font-medium leading-[1.08] tracking-[-0.065em] text-white">The whole project, in view.</h2>
