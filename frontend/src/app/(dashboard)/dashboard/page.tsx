@@ -32,6 +32,7 @@ import { PageSkeleton } from '@/components/ui/page-skeleton';
 import { ErrorState } from '@/components/ui/error-state';
 import type { Task } from '@/types';
 import { IconActivity, IconCheckSquare } from '@/components/icons';
+import { DashboardReveal } from '@/features/dashboard/components/dashboard-reveal';
 
 export default function DashboardPage() {
   const { openTaskModal, openProjectModal, openInviteModal } = useDashboardModals();
@@ -170,7 +171,7 @@ export default function DashboardPage() {
           doneCount={doneCount}
         />
         <section className="grid gap-6 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
+          <DashboardReveal direction="left" className="min-w-0 lg:col-span-7">
             <WorkflowSummaryCard
               todoCount={todoCount}
               inProgressCount={inProgressCount}
@@ -178,15 +179,15 @@ export default function DashboardPage() {
               totalTasks={totalTasks}
               completionRate={completionRate}
             />
-          </div>
-          <div className="min-w-0 lg:col-span-5">
+          </DashboardReveal>
+          <DashboardReveal direction="right" delay={80} className="min-w-0 lg:col-span-5">
             <RecentActivityCard
               activities={activityItems}
               members={members}
               currentUserId={user?.id}
               onCreateTask={openTaskModal}
             />
-          </div>
+          </DashboardReveal>
         </section>
       </div>
     );
@@ -258,7 +259,7 @@ export default function DashboardPage() {
           />
 
           <section className="grid gap-4 xl:grid-cols-12">
-            <div className="xl:col-span-8">
+            <DashboardReveal direction="left" className="xl:col-span-8">
               <div className="overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-xs">
                 <div className="flex flex-col gap-1 border-b border-neutral-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
@@ -279,9 +280,9 @@ export default function DashboardPage() {
                   </span>
                 </div>
               </div>
-            </div>
+            </DashboardReveal>
 
-            <div className="min-w-0 xl:col-span-4">
+            <DashboardReveal direction="right" delay={80} className="min-w-0 xl:col-span-4">
               <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-xs">
                 <div className="border-b border-neutral-100 px-5 py-4">
                   <h2 className="text-base font-semibold text-neutral-900">Status mix</h2>
@@ -289,11 +290,11 @@ export default function DashboardPage() {
                 </div>
                 {statusBody}
               </div>
-            </div>
+            </DashboardReveal>
           </section>
 
           <section className="grid gap-6 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7">
+            <DashboardReveal direction="left" className="min-w-0 lg:col-span-7">
               <WorkflowSummaryCard
                 todoCount={todoCount}
                 inProgressCount={inProgressCount}
@@ -301,28 +302,28 @@ export default function DashboardPage() {
                 totalTasks={totalTasks}
                 completionRate={completionRate}
               />
-            </div>
-            <div className="min-w-0 lg:col-span-5">
+            </DashboardReveal>
+            <DashboardReveal direction="right" delay={80} className="min-w-0 lg:col-span-5">
               <RecentActivityCard
                 activities={activityItems}
                 members={members}
                 currentUserId={user?.id}
                 onCreateTask={openTaskModal}
               />
-            </div>
+            </DashboardReveal>
           </section>
 
           <section className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2" aria-label="Workspace details">
-            <PriorityMixCard tasks={allTasks} />
-            <WorkspaceHealthCard
+            <DashboardReveal direction="left"><PriorityMixCard tasks={allTasks} /></DashboardReveal>
+            <DashboardReveal direction="right" delay={80}><WorkspaceHealthCard
               totalMembers={totalMembers}
               totalProjects={totalProjects}
               activeTasks={activeTaskCount}
               completionRate={completionRate}
               pendingInviteCount={pendingInviteCount}
-            />
-            <UpcomingDeadlinesCard tasks={allTasks} />
-            <UpcomingWorkCard tasks={allTasks} currentUserId={user?.id} />
+            /></DashboardReveal>
+            <DashboardReveal direction="left"><UpcomingDeadlinesCard tasks={allTasks} /></DashboardReveal>
+            <DashboardReveal direction="right" delay={80}><UpcomingWorkCard tasks={allTasks} currentUserId={user?.id} /></DashboardReveal>
           </section>
         </>
       )}

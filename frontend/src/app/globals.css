@@ -1267,3 +1267,28 @@
 }
 .public-review-grid .public-review-card--hidden > :not(.public-review-side-select) { visibility: hidden; }
 .public-review-grid .public-review-card--hidden .public-review-side-select { display: none; }
+
+.dashboard-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1);
+}
+.dashboard-reveal--left { transform: translate3d(-24px, 12px, 0); }
+.dashboard-reveal--right { transform: translate3d(24px, 12px, 0); }
+.dashboard-reveal--visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.dashboard-reveal > section,
+.dashboard-reveal > div { transition: box-shadow 300ms ease, border-color 300ms ease; }
+@media (hover: hover) {
+  .dashboard-reveal > section:hover,
+  .dashboard-reveal > div:hover {
+    border-color: #bfddd7;
+    box-shadow: 0 18px 42px -30px rgba(14, 87, 81, .36);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-reveal,
+  .dashboard-reveal--left,
+  .dashboard-reveal--right { opacity: 1; transform: none; transition: none; }
+  .dashboard-reveal > section,
+  .dashboard-reveal > div { transition: none; }
+}
