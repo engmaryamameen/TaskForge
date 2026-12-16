@@ -1,5 +1,5 @@
 x-backend-env: &backend-env
-  NODE_ENV: development
+  NODE_ENV: production
   PORT: "3000"
   DB_HOST: postgres
   DB_PORT: "5432"
@@ -11,21 +11,31 @@ x-backend-env: &backend-env
   JWT_SECRET: docker-dev-secret-change-me-at-least-32-chars
   ACCESS_TOKEN_TTL: 15m
   REFRESH_TOKEN_TTL: 7d
-  STRIPE_SECRET_KEY: ""
-  STRIPE_WEBHOOK_SECRET: ""
-  STRIPE_PRICE_ID_PRO: ""
-  STRIPE_PRICE_ID_ENTERPRISE: ""
-  FRONTEND_URL: http://localhost:3000
+  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+  STRIPE_PRICE_ID_PRO: ${STRIPE_PRICE_ID_PRO:-}
+  STRIPE_PRICE_ID_ENTERPRISE: ${STRIPE_PRICE_ID_ENTERPRISE:-}
+  FRONTEND_URL: http://localhost:3001
+  INTEGRATIONS_ENCRYPTION_KEY: e37e2c2f35659ba5dc62f4f38e8eeaacfe2428833ff86b485b7a580933ae4a8f
+  GITHUB_APP_CLIENT_ID: ${GITHUB_APP_CLIENT_ID:-}
+  GITHUB_APP_CLIENT_SECRET: ${GITHUB_APP_CLIENT_SECRET:-}
+  GITHUB_APP_CALLBACK_URL: ${GITHUB_APP_CALLBACK_URL:-http://localhost:3000/api/v1/integrations/github/callback}
+  SMTP_ENABLED: "true"
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  SMTP_FROM: TaskForge <noreply@taskforge.local>
 
 services:
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
   postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: taskforge
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -36,8 +46,6 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -60,7 +68,7 @@ services:
       context: ./backend
     command: ["node", "dist/main"]
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       <<: *backend-env
     depends_on:
@@ -69,7 +77,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget --spider -q http://localhost:3000/api/v1/health || exit 1"]
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/api/v1/health || exit 1"]
       interval: 10s
       timeout: 3s
       retries: 5

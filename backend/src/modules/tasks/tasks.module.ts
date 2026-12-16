@@ -7,6 +7,7 @@ import { TasksController } from './controllers/tasks.controller';
 import { TasksService } from './services/tasks.service';
 import { TasksRepository } from './repositories/tasks.repository';
 import { Task } from './entities/task.entity';
+import { IntegrationsModule } from '../integrations/integrations.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { Task } from './entities/task.entity';
     ProjectsModule,
     OrganizationsModule,
     UsersModule,
+    IntegrationsModule,
   ],
   controllers: [TasksController],
   providers: [TasksService, TasksRepository],

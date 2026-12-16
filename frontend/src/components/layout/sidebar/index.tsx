@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useUIStore } from '@/store/ui.store';
 import { NavItem } from './nav-item';
@@ -12,9 +13,9 @@ import {
   IconUsers,
   IconActivity,
   IconSettings,
-  IconBolt,
   IconSearch,
 } from '@/components/icons';
+import { Wordmark } from '@/components/brand/wordmark';
 import { useCommandPalette } from '@/features/command/use-command-palette';
 import { matchTasksSubNav } from '@/features/tasks/lib/task-subnav-match';
 
@@ -22,7 +23,7 @@ const navigation = [
   {
     section: 'Main',
     items: [
-      { href: '/', label: 'Dashboard', icon: IconHome, exact: true },
+      { href: '/dashboard', label: 'Dashboard', icon: IconHome, exact: true },
       {
         href: '/projects',
         label: 'Projects',
@@ -80,6 +81,15 @@ export function Sidebar() {
   const { sidebarOpen, setSidebarOpen } = useUIStore();
   const { open: openPalette } = useCommandPalette();
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [sidebarOpen, setSidebarOpen]);
+
   function closeMobileSidebar() {
     setSidebarOpen(false);
   }
@@ -101,19 +111,17 @@ export function Sidebar() {
       >
         {/* Logo */}
         <div className="flex h-16 shrink-0 items-center gap-2.5 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 shadow-soft">
-            <IconBolt className="h-5 w-5 text-white" />
-          </div>
-          <Link href="/" className="text-[17px] font-bold tracking-tight text-neutral-900">
-            TaskForge
-          </Link>
+          <Link href="/dashboard" className="inline-flex min-h-11 items-center"><Wordmark className="text-[21px]" /></Link>
+          <button type="button" onClick={closeMobileSidebar} aria-label="Close navigation" className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 md:hidden">
+            <span aria-hidden>×</span>
+          </button>
         </div>
 
         {/* Search */}
         <div className="px-4 pb-3">
           <button
             onClick={() => { openPalette(); closeMobileSidebar(); }}
-            className="flex w-full items-center gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-3 py-2 text-[13px] text-neutral-400 transition-all hover:border-neutral-300 hover:bg-white hover:shadow-xs cursor-pointer"
+            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-3 py-2 text-[13px] text-neutral-400 transition-all hover:border-neutral-300 hover:bg-white hover:shadow-xs cursor-pointer"
           >
             <IconSearch className="h-4 w-4" />
             <span className="flex-1 text-left">Search...</span>
@@ -162,18 +170,6 @@ export function Sidebar() {
           ))}
         </nav>
 
-        {/* Footer */}
-        <div className="shrink-0 border-t border-neutral-100 p-4">
-          <div className="rounded-xl bg-gradient-to-br from-primary-50 to-primary-100/50 p-3.5 border border-primary-200/50">
-            <p className="text-xs font-semibold text-primary-800">TaskForge Pro</p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-primary-600/80">
-              Unlock advanced analytics, automations, and more.
-            </p>
-            <button className="mt-2.5 w-full rounded-lg bg-primary-600 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-primary-700 cursor-pointer">
-              Upgrade Now
-            </button>
-          </div>
-        </div>
       </aside>
     </>
   );

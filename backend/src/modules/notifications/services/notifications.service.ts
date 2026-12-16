@@ -53,24 +53,25 @@ export class NotificationsService {
     return notification;
   }
 
-  async findByUser(userId: string, page = 1, limit = 20) {
+  async findByUser(userId: string, organizationId: string, page = 1, limit = 20) {
     const [data, total] = await this.notificationsRepository.findByUser(
       userId,
+      organizationId,
       page,
       limit,
     );
     return { data, meta: { page, total } };
   }
 
-  async getUnreadCount(userId: string): Promise<number> {
-    return this.notificationsRepository.countUnread(userId);
+  async getUnreadCount(userId: string, organizationId: string): Promise<number> {
+    return this.notificationsRepository.countUnread(userId, organizationId);
   }
 
-  async markAsRead(id: string, userId: string): Promise<void> {
-    await this.notificationsRepository.markAsRead(id, userId);
+  async markAsRead(id: string, userId: string, organizationId: string): Promise<void> {
+    await this.notificationsRepository.markAsRead(id, userId, organizationId);
   }
 
-  async markAllAsRead(userId: string): Promise<void> {
-    await this.notificationsRepository.markAllAsRead(userId);
+  async markAllAsRead(userId: string, organizationId: string): Promise<void> {
+    await this.notificationsRepository.markAllAsRead(userId, organizationId);
   }
 }

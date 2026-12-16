@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { IconBolt, IconCheckSquare, IconFolder, IconUsers } from '@/components/icons';
 
 type AuthVisualPanelProps = {
@@ -11,7 +12,7 @@ export function AuthVisualPanel({ title, description }: AuthVisualPanelProps) {
       <div
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(165deg, #2563eb 0%, #1e3a8a 46%, #0f172a 100%)',
+          background: 'linear-gradient(165deg, #0C111D 0%, #143C42 50%, #1E5D5C 100%)',
         }}
       />
       <div
@@ -21,8 +22,8 @@ export function AuthVisualPanel({ title, description }: AuthVisualPanelProps) {
           backgroundSize: '20px 20px',
         }}
       />
-      <div className="absolute -right-10 top-[18%] h-56 w-56 rounded-full bg-sky-400/12 blur-3xl" />
-      <div className="absolute -left-12 bottom-[8%] h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl" />
+      <div className="absolute -right-10 top-[18%] h-56 w-56 rounded-full bg-teal-300/12 blur-3xl" />
+      <div className="absolute -left-12 bottom-[8%] h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
       <div className="absolute right-6 top-10 h-28 w-28 rounded-full border border-white/10 opacity-80" />
       <div className="absolute bottom-16 right-10 h-16 w-16 rotate-12 rounded-xl border border-white/5 bg-white/5" />
 
@@ -39,12 +40,12 @@ export function AuthVisualPanel({ title, description }: AuthVisualPanelProps) {
       </svg>
 
       <div className="relative z-10 flex h-full min-h-[520px] flex-col px-8 pb-9 pt-9 sm:px-9 sm:pb-10 sm:pt-10 lg:min-h-[600px] lg:px-10 lg:pb-10 lg:pt-10 xl:px-11 xl:pt-11">
-        <header className="flex shrink-0 items-center gap-3">
+        <Link href="/" aria-label="TaskForge home" className="flex shrink-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 backdrop-blur-md">
             <IconBolt className="h-5 w-5 text-white" />
           </div>
           <span className="text-lg font-bold tracking-tight text-white sm:text-xl">TaskForge</span>
-        </header>
+        </Link>
 
         <div className="mt-9 flex max-w-88 flex-col sm:mt-10 lg:mt-11 lg:max-w-96">
           <h2 className="text-[1.75rem] font-bold leading-[1.18] tracking-tight text-white sm:text-4xl xl:text-[2.35rem] xl:leading-[1.12]">

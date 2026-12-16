@@ -6,6 +6,7 @@ export interface Task {
   organizationId: string;
   title: string;
   description: string | null;
+  githubIssueUrl: string | null;
   status: TaskStatus;
   priority: TaskPriority;
   assignedTo: string | null;

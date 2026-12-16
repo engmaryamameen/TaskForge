@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { IconPlus, IconUserPlus } from '@/components/icons';
 
 const SUBTITLE =
-  'Track project health, task progress, and team activity from one place.';
+  'Your projects, tasks, and recent activity.';
 
 interface DashboardHeaderProps {
   actionsDisabled?: boolean;

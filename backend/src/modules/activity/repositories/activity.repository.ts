@@ -24,10 +24,12 @@ export class ActivityRepository {
     },
     page: number,
     limit: number,
+    visibleSince?: Date,
   ): Promise<[Activity[], number]> {
     const qb = this.repo
       .createQueryBuilder('activity')
       .where('activity.organizationId = :organizationId', { organizationId });
+    if (visibleSince) qb.andWhere('activity.createdAt >= :visibleSince', { visibleSince });
 
     if (filters.entityType) {
       qb.andWhere('activity.entityType = :entityType', {

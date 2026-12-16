@@ -1,8 +1,10 @@
 'use client';
 
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useNotificationStore } from '@/store/notification.store';
+import { useAuthStore } from '@/store/auth.store';
+import { notificationsApi } from '@/lib/api/notifications.api';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { IconBell, IconInbox } from '@/components/icons';
 import { formatRelative } from '@/lib/utils';
@@ -24,12 +26,48 @@ const TYPE_ICONS: Record<string, { bg: string; emoji: string }> = {
 
 export function NotificationDropdown() {
   const [isOpen, setIsOpen] = useState(false);
+  const [error, setError] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setIsOpen(false), []);
   useClickOutside(ref, close);
   const router = useRouter();
+  const organizationId = useAuthStore((state) => state.currentOrganizationId);
 
-  const { notifications, unreadCount, markAllRead } = useNotificationStore();
+  const { notifications, unreadCount, markAllRead, setNotifications, clearNotifications } = useNotificationStore();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, close]);
+
+  useEffect(() => {
+    if (!organizationId) { clearNotifications(); return; }
+    clearNotifications();
+    let active = true;
+    notificationsApi.list({ limit: 50 }).then(({ data }) => {
+      if (!active) return;
+      setNotifications(organizationId, (data.data || []).map((item) => ({
+        id: item.id, type: item.type, message: item.message || item.title,
+        entityId: item.entityId || undefined,
+        entityType: item.entityType as 'task' | 'project' | 'organization' | undefined,
+        actorId: item.actorId || undefined, createdAt: item.createdAt, read: item.read,
+      })));
+      setError(false);
+    }).catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [organizationId, clearNotifications, setNotifications]);
+
+  async function handleMarkAllRead() {
+    try {
+      await notificationsApi.markAllAsRead();
+      markAllRead();
+      setError(false);
+    } catch { setError(true); }
+  }
 
   function handleClick(entityType?: string, entityId?: string) {
     if (entityType && entityId) {
@@ -45,8 +83,9 @@ export function NotificationDropdown() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 transition-colors"
-        aria-label="Notifications"
+        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 transition-colors"
+        aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+        aria-expanded={isOpen}
       >
         <IconBell className="h-5 w-5" />
         {unreadCount > 0 && (
@@ -57,7 +96,7 @@ export function NotificationDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-96 rounded-xl border border-neutral-200 bg-white shadow-overlay animate-slide-down">
+        <div className="absolute right-0 z-50 mt-2 w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-neutral-200 bg-white shadow-overlay animate-slide-down">
           <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-3.5">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-semibold text-neutral-900">Notifications</h3>
@@ -69,8 +108,8 @@ export function NotificationDropdown() {
             </div>
             {unreadCount > 0 && (
               <button
-                onClick={markAllRead}
-                className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors"
+                onClick={handleMarkAllRead}
+                className="min-h-11 text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors"
               >
                 Mark all read
               </button>
@@ -78,6 +117,7 @@ export function NotificationDropdown() {
           </div>
 
           <div className="max-h-96 overflow-y-auto">
+            {error && <p role="alert" className="border-b border-danger-100 bg-danger-50 px-5 py-2 text-xs text-danger-700">Notifications could not be loaded or updated. Try again shortly.</p>}
             {notifications.length === 0 ? (
               <div className="flex flex-col items-center px-5 py-10 text-center">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-400">

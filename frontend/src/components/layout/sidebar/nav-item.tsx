@@ -58,7 +58,7 @@ export function NavItem({
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
+          className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
             isActive
               ? 'text-primary-700'
               : 'text-neutral-600 hover:text-neutral-900'
@@ -87,7 +87,7 @@ export function NavItem({
                   key={sub.href}
                   href={sub.href}
                   onClick={onClick}
-                  className={`flex items-center justify-between rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors duration-150 ${
+                  className={`flex min-h-11 items-center justify-between rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors duration-150 ${
                     subActive
                       ? 'font-semibold text-primary-600'
                       : 'font-normal text-neutral-500 hover:text-neutral-800'
@@ -112,7 +112,7 @@ export function NavItem({
     <Link
       href={href}
       onClick={onClick}
-      className={`flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
+      className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
         isActive ? 'font-semibold text-primary-700' : 'text-neutral-600 hover:text-neutral-900'
       }`}
     >

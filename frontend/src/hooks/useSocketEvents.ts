@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { getSocket } from '@/lib/socket';
+import { getSocketConnection, subscribeSocket } from '@/lib/socket';
 import { SocketEvents } from '@/lib/socket/events';
 import { useAuthStore } from '@/store/auth.store';
 import { useNotificationStore } from '@/store/notification.store';
@@ -28,9 +28,9 @@ import { orgKeys } from '@/features/organizations/hooks/useOrganizations';
 export function useSocketEvents() {
   const queryClient = useQueryClient();
   const hasConnectedBefore = useRef(false);
+  const socket = useSyncExternalStore(subscribeSocket, getSocketConnection, () => null);
 
   useEffect(() => {
-    const socket = getSocket();
     if (!socket) return;
 
     const seenEvents = new Set<string>();
@@ -57,8 +57,6 @@ export function useSocketEvents() {
         const entries = Array.from(seenEvents);
         entries.slice(0, 250).forEach((id) => seenEvents.delete(id));
       }
-
-      const currentUserId = useAuthStore.getState().user?.id;
 
       switch (event.type) {
         case SocketEvents.TASK_UPDATED:
@@ -123,25 +121,22 @@ export function useSocketEvents() {
       // Activity is a derived view of all domain events
       queryClient.invalidateQueries({ queryKey: ['activity'] });
 
-      // Create notification for other users' actions
-      if (event.actorId && event.actorId !== currentUserId) {
-        const message = getEventMessage(event);
-        if (message) {
-          useNotificationStore.getState().addNotification({
-            id: event.eventId,
-            type: event.type,
-            message,
-            entityId: event.entityId,
-            entityType: getEntityType(event.type),
-            actorId: event.actorId,
-            createdAt: event.timestamp,
-            read: false,
-          });
-        }
-      }
+    }
+
+    function handleNotification(event: RealtimeEvent) {
+      const organizationId = useAuthStore.getState().currentOrganizationId;
+      if (!organizationId || event.organizationId !== organizationId) return;
+      const data = event.data as { id: string; type: string; title: string; message?: string; entityId?: string; entityType?: 'task' | 'project' | 'organization'; actorId?: string; read: boolean; createdAt: string };
+      if (!data?.id) return;
+      useNotificationStore.getState().addNotification({
+        id: data.id, type: data.type, message: data.message || data.title,
+        entityId: data.entityId, entityType: data.entityType,
+        actorId: data.actorId, createdAt: data.createdAt, read: data.read,
+      });
     }
 
     socket.on('connect', handleConnect);
+    socket.on('notification', handleNotification);
     const eventTypes = Object.values(SocketEvents);
     eventTypes.forEach((eventType) => {
       socket.on(eventType, handleEvent);
@@ -149,39 +144,10 @@ export function useSocketEvents() {
 
     return () => {
       socket.off('connect', handleConnect);
+      socket.off('notification', handleNotification);
       eventTypes.forEach((eventType) => {
         socket.off(eventType, handleEvent);
       });
     };
-  }, [queryClient]);
-}
-
-function getEntityType(eventType: string): 'task' | 'project' | 'organization' | undefined {
-  if (eventType.startsWith('task.')) return 'task';
-  if (eventType.startsWith('project.')) return 'project';
-  if (eventType.startsWith('member.')) return 'organization';
-  return undefined;
-}
-
-function getEventMessage(event: RealtimeEvent): string | null {
-  switch (event.type) {
-    case SocketEvents.TASK_CREATED:
-      return 'New task created';
-    case SocketEvents.TASK_UPDATED:
-      return 'Task updated';
-    case SocketEvents.TASK_DELETED:
-      return 'Task deleted';
-    case SocketEvents.PROJECT_CREATED:
-      return 'New project created';
-    case SocketEvents.PROJECT_UPDATED:
-      return 'Project updated';
-    case SocketEvents.PROJECT_DELETED:
-      return 'Project deleted';
-    case SocketEvents.MEMBER_JOINED:
-      return 'New member joined';
-    case SocketEvents.MEMBER_INVITED:
-      return 'New member invited';
-    default:
-      return null;
-  }
+  }, [queryClient, socket]);
 }

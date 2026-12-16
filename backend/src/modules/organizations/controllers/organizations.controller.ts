@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Body, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Post, Get, Patch, Delete, Body, Param, ParseUUIDPipe } from '@nestjs/common';
 import { OrganizationsService } from '../services/organizations.service';
 import { InvitesService } from '../services/invites.service';
 import { MembershipsService } from '../services/memberships.service';
@@ -12,6 +12,7 @@ import { OrgScoped } from '../../../common/decorators/org-scoped.decorator';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { RequestContext } from '../../../shared/interfaces';
 import { Role } from '../../../shared/enums';
+import { UpdateMemberRoleDto } from '../dto/update-member-role.dto';
 
 @Controller('organizations')
 export class OrganizationsController {
@@ -56,6 +57,28 @@ export class OrganizationsController {
   @Get('members')
   async listMembers(@CurrentUser() user: RequestContext) {
     return this.membershipsService.listOrgMembers(user.organizationId!);
+  }
+
+  @OrgScoped()
+  @Roles(Role.ADMIN)
+  @Patch('members/:userId/role')
+  async changeMemberRole(
+    @CurrentUser() user: RequestContext,
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @Body() dto: UpdateMemberRoleDto,
+  ) {
+    return this.membershipsService.changeRole(userId, user.organizationId!, dto.role, user.userId);
+  }
+
+  @OrgScoped()
+  @Roles(Role.ADMIN)
+  @Delete('members/:userId')
+  async removeMember(
+    @CurrentUser() user: RequestContext,
+    @Param('userId', ParseUUIDPipe) userId: string,
+  ) {
+    await this.membershipsService.removeMember(userId, user.organizationId!, user.userId);
+    return { message: 'Member removed' };
   }
 
   @OrgScoped()

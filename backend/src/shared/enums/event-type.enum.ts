@@ -8,6 +8,8 @@ export enum EventType {
   // Members
   MEMBER_INVITED = 'member.invited',
   MEMBER_JOINED = 'member.joined',
+  MEMBER_ROLE_UPDATED = 'member.role_updated',
+  MEMBER_REMOVED = 'member.removed',
 
   // Invites
   INVITE_CREATED = 'invite.created',

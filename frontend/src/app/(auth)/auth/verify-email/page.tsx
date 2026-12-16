@@ -173,7 +173,7 @@ function VerifyEmailContent() {
               type="button"
               size="lg"
               className={AUTH_DESKTOP_SUBMIT}
-              onClick={() => router.push('/')}
+              onClick={() => router.push('/dashboard')}
             >
               Continue to dashboard
             </Button>
@@ -181,7 +181,7 @@ function VerifyEmailContent() {
 
           <div className={AUTH_MOBILE_PRIMARY_DOCK}>
             <div className={AUTH_MOBILE_DOCK_INNER}>
-              <Button type="button" size="lg" className="min-h-[48px] w-full text-[15px]" onClick={() => router.push('/')}>
+              <Button type="button" size="lg" className="min-h-[48px] w-full text-[15px]" onClick={() => router.push('/dashboard')}>
                 Continue to dashboard
               </Button>
             </div>

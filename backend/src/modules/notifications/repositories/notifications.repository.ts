@@ -17,11 +17,12 @@ export class NotificationsRepository {
 
   async findByUser(
     userId: string,
+    organizationId: string,
     page: number,
     limit: number,
   ): Promise<[Notification[], number]> {
     return this.repo.findAndCount({
-      where: { userId },
+      where: { userId, organizationId },
       relations: ['actor'],
       order: { createdAt: 'DESC' },
       skip: (page - 1) * limit,
@@ -29,17 +30,17 @@ export class NotificationsRepository {
     });
   }
 
-  async countUnread(userId: string): Promise<number> {
+  async countUnread(userId: string, organizationId: string): Promise<number> {
     return this.repo.count({
-      where: { userId, read: false },
+      where: { userId, organizationId, read: false },
     });
   }
 
-  async markAsRead(id: string, userId: string): Promise<void> {
-    await this.repo.update({ id, userId }, { read: true });
+  async markAsRead(id: string, userId: string, organizationId: string): Promise<void> {
+    await this.repo.update({ id, userId, organizationId }, { read: true });
   }
 
-  async markAllAsRead(userId: string): Promise<void> {
-    await this.repo.update({ userId, read: false }, { read: true });
+  async markAllAsRead(userId: string, organizationId: string): Promise<void> {
+    await this.repo.update({ userId, organizationId, read: false }, { read: true });
   }
 }

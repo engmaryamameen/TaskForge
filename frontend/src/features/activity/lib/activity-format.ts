@@ -85,6 +85,12 @@ export function formatActivityLine(
         ? 'You joined the workspace'
         : `${joiner} joined the workspace`;
     }
+    case EventType.MEMBER_ROLE_UPDATED:
+      return `${subject} changed a teammate’s role to ${p.role === 'admin' ? 'admin' : 'member'}`;
+    case EventType.MEMBER_REMOVED:
+      return `${subject} removed a teammate from the workspace`;
+    case EventType.ORGANIZATION_CREATED:
+      return `${subject} created the workspace`;
     case EventType.INVITE_CREATED:
       return `${subject} sent an invitation`;
     default:

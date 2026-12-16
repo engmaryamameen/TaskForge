@@ -27,7 +27,7 @@ export function useLogin(redirectTo?: string) {
         socket.on('connect', () => joinOrgRoom(user.currentOrganizationId!));
       }
 
-      router.push(redirectTo || '/');
+      router.push(redirectTo || '/dashboard');
     },
   });
 }
@@ -57,7 +57,7 @@ type VerifyEmailOptions = {
 export function useVerifyEmail(options?: VerifyEmailOptions) {
   const router = useRouter();
   const setAuth = useAuthStore((s) => s.setAuth);
-  const redirectTo = options?.redirectTo !== undefined ? options.redirectTo : '/';
+  const redirectTo = options?.redirectTo !== undefined ? options.redirectTo : '/dashboard';
 
   return useMutation({
     mutationFn: (token: string) => authApi.verifyEmail(token),

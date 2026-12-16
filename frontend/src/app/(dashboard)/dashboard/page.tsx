@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import Link from 'next/link';
 import { useDashboardModals } from '@/components/layout/dashboard-modals-context';
 import { useAuthStore } from '@/store/auth.store';
 import { useOrganizations } from '@/features/organizations/hooks/useOrganizations';
@@ -127,6 +128,68 @@ export default function DashboardPage() {
 
   if (dataError) {
     return <ErrorState onRetry={() => { refetchProjects(); refetchTasks(); }} />;
+  }
+
+  if (totalProjects > 0 && totalTasks === 0) {
+    return (
+      <div className="space-y-6">
+        {header}
+        <DashboardSetupBanner variant="projects_no_tasks" onPrimary={openTaskModal} />
+        <section className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs sm:p-6" aria-labelledby="dashboard-projects-title">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="dashboard-projects-title" className="text-base font-semibold text-neutral-900">Projects</h2>
+              <p className="mt-1 text-sm text-neutral-500">Choose a project to see its board and tasks.</p>
+            </div>
+            <Link href="/projects" className="inline-flex min-h-11 items-center text-sm font-medium text-primary-700 hover:underline">View all projects</Link>
+          </div>
+          <ul className="mt-4 divide-y divide-neutral-100 border-t border-neutral-100">
+            {(projectsData?.data ?? []).slice(0, 5).map((project) => (
+              <li key={project.id}>
+                <Link href={`/projects/${project.id}`} className="flex min-h-14 items-center justify-between gap-3 rounded-lg px-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-primary-600">
+                  <span className="truncate">{project.name}</span>
+                  <span aria-hidden="true" className="text-neutral-400">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    );
+  }
+
+  if (totalTasks < 5) {
+    return (
+      <div className="space-y-6">
+        {header}
+        <DashboardKpiRow
+          totalProjects={totalProjects}
+          totalTasks={totalTasks}
+          inProgressCount={inProgressCount}
+          completionRate={completionRate}
+          doneCount={doneCount}
+        />
+        <section className="grid gap-6 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
+            <WorkflowSummaryCard
+              todoCount={todoCount}
+              inProgressCount={inProgressCount}
+              doneCount={doneCount}
+              totalTasks={totalTasks}
+              completionRate={completionRate}
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-5">
+            <RecentActivityCard
+              activities={activityItems}
+              members={members}
+              currentUserId={user?.id}
+              onCreateTask={openTaskModal}
+            />
+          </div>
+        </section>
+      </div>
+    );
   }
 
   const taskFlowBody =

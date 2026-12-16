@@ -38,7 +38,9 @@ async function bootstrap() {
   app.useGlobalFilters(new AppExceptionFilter());
   app.useGlobalInterceptors(new ResponseTransformInterceptor());
 
-  app.enableCors();
+  app.enableCors({
+    origin: new URL(process.env.FRONTEND_URL || 'http://localhost:3001').origin,
+  });
 
   // Required so Socket.IO attaches to the same HTTP server as REST (fixes ws:// connection failures).
   app.useWebSocketAdapter(new IoAdapter(app));

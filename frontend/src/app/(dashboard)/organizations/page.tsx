@@ -9,6 +9,8 @@ import {
   useCurrentOrgRole,
   usePendingInvites,
   useResendInvite,
+  useChangeMemberRole,
+  useRemoveMember,
 } from '@/features/organizations/hooks/useOrganizations';
 import { useTasks } from '@/features/tasks/hooks/useTasks';
 import { useProjects } from '@/features/projects/hooks/useProjects';
@@ -43,6 +45,8 @@ export default function OrganizationsPage() {
   const switchOrg = useSwitchOrganization();
   const currentRole = useCurrentOrgRole();
   const resendInvite = useResendInvite();
+  const changeMemberRole = useChangeMemberRole();
+  const removeMember = useRemoveMember();
 
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
@@ -158,6 +162,12 @@ export default function OrganizationsPage() {
             </div>
           )}
 
+          {(changeMemberRole.error || removeMember.error) && (
+            <p role="alert" className="mb-4 rounded-lg border border-danger-200 bg-danger-50 p-3 text-sm text-danger-700">
+              {(changeMemberRole.error || removeMember.error)?.message}
+            </p>
+          )}
+
           {memberCount === 0 && pendingCount === 0 ? (
             <p className="text-sm text-neutral-500">No members or pending invites yet.</p>
           ) : (
@@ -245,13 +255,40 @@ export default function OrganizationsPage() {
                         </p>
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
                       <Badge variant="neutral" className="font-normal capitalize">
                         {member.user?.status ?? 'active'}
                       </Badge>
                       <Badge variant={member.role === Role.ADMIN ? 'admin' : 'member'}>
                         {member.role}
                       </Badge>
+                      {isAdmin && member.userId !== currentUserId && (
+                        <>
+                          <select
+                            aria-label={`Role for ${member.user?.firstName ?? 'member'}`}
+                            className="min-h-11 rounded-lg border border-neutral-200 bg-white px-2 text-sm text-neutral-800"
+                            value={member.role}
+                            disabled={changeMemberRole.isPending || removeMember.isPending}
+                            onChange={(event) => changeMemberRole.mutate({ userId: member.userId, role: event.target.value as Role })}
+                          >
+                            <option value={Role.MEMBER}>Member</option>
+                            <option value={Role.ADMIN}>Admin</option>
+                          </select>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="min-h-11 text-danger-600 hover:text-danger-700"
+                            disabled={changeMemberRole.isPending || removeMember.isPending}
+                            onClick={() => {
+                              if (window.confirm(`Remove ${member.user?.firstName ?? 'this member'} from this workspace?`)) {
+                                removeMember.mutate(member.userId);
+                              }
+                            }}
+                          >
+                            Remove
+                          </Button>
+                        </>
+                      )}
                     </div>
                   </div>
                 ))}

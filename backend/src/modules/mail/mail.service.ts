@@ -45,17 +45,21 @@ export class MailService {
     this.from = this.configService.get<string>('mail.from', 'TaskForge <noreply@taskforge.io>');
     this.frontendUrl = this.configService.get<string>('mail.frontendUrl', 'http://localhost:3001');
 
-    this.enabled = !!user && !!pass;
+    this.enabled = this.configService.get<boolean>('mail.enabled', false);
+
+    if (this.enabled && (!!user !== !!pass)) {
+      throw new Error('SMTP_USER and SMTP_PASS must both be set or both be empty');
+    }
 
     this.transporter = nodemailer.createTransport({
       host,
       port,
       secure,
-      ...(this.enabled ? { auth: { user, pass } } : {}),
+      ...(this.enabled && user ? { auth: { user, pass } } : {}),
     });
 
     if (!this.enabled) {
-      this.logger.warn('SMTP credentials not configured — emails will be logged but not sent');
+      this.logger.warn('SMTP delivery disabled — configure SMTP_ENABLED to send email');
     }
   }
 

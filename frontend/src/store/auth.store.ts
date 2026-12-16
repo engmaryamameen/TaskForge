@@ -14,7 +14,7 @@ export interface AuthState {
 
   setAuth: (user: User, accessToken: string, refreshToken: string) => void;
   setTokens: (accessToken: string, refreshToken: string) => void;
-  setCurrentOrganization: (orgId: string) => void;
+  setCurrentOrganization: (orgId: string | null) => void;
   setStatus: (status: AuthStatus) => void;
   setHasHydrated: (v: boolean) => void;
   logout: () => void;

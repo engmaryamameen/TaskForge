@@ -12,6 +12,7 @@ import { AppError } from '../../../shared/errors/app-error';
 import { ErrorCodes } from '../../../shared/errors/error-codes';
 import { EventType, Role } from '../../../shared/enums';
 import { DomainEvent } from '../../../shared/interfaces';
+import { GithubService } from '../../integrations/github.service';
 
 @Injectable()
 export class TasksService {
@@ -25,6 +26,7 @@ export class TasksService {
     private readonly usersService: UsersService,
     private readonly mailService: MailService,
     private readonly eventEmitter: EventEmitter2,
+    private readonly githubService: GithubService,
   ) {}
 
   async create(
@@ -57,10 +59,13 @@ export class TasksService {
         entityId: task.id,
         snapshot: {
           title: task.title,
+          description: task.description,
           status: task.status,
           priority: task.priority,
           projectId,
-          assignedTo: task.assignedTo || undefined,
+          assignedTo: task.assignedTo,
+          dueDate: task.dueDate,
+          githubIssueUrl: task.githubIssueUrl,
         },
       },
       occurredAt: new Date(),
@@ -127,6 +132,44 @@ export class TasksService {
     return task;
   }
 
+  async getGithubIssue(id: string, organizationId: string, userId: string) {
+    const task = await this.findOne(id, organizationId);
+    const match = task.githubIssueUrl?.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/issues\/([1-9][0-9]*)\/?$/);
+    if (!match) {
+      throw new AppError(ErrorCodes.TASK_NOT_FOUND, 'GitHub issue not linked', 404);
+    }
+
+    const [, owner, repo, number] = match;
+    try {
+      const issue = await this.githubService.issue(organizationId, userId, owner, repo, number);
+      if (issue.pull_request) return { available: false, url: task.githubIssueUrl };
+      return { available: true, url: task.githubIssueUrl, title: issue.title, state: issue.state, number: issue.number };
+    } catch {
+      // Public issues remain visible without a connected GitHub account.
+    }
+    let response: Response;
+    try {
+      response = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues/${number}`, {
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'TaskForge' },
+        signal: AbortSignal.timeout(5000),
+      });
+    } catch {
+      return { available: false, url: task.githubIssueUrl };
+    }
+    if (!response.ok) {
+      return { available: false, url: task.githubIssueUrl };
+    }
+    const issue = await response.json() as { title: string; state: string; number: number; pull_request?: unknown };
+    if (issue.pull_request) return { available: false, url: task.githubIssueUrl };
+    return {
+      available: true,
+      url: task.githubIssueUrl,
+      title: issue.title,
+      state: issue.state,
+      number: issue.number,
+    };
+  }
+
   async update(
     id: string,
     organizationId: string,
@@ -146,7 +189,11 @@ export class TasksService {
     if ('assignedTo' in dto && (dto.assignedTo === null || dto.assignedTo === '')) {
       updateData.assignedTo = null;
     }
+    if ('githubIssueUrl' in dto && dto.githubIssueUrl === null) {
+      updateData.githubIssueUrl = null;
+    }
     await this.tasksRepository.update(id, updateData);
+    const updatedTask = { ...task, ...updateData } as Task;
 
     this.logger.log(`Task updated: ${id}`);
 
@@ -156,19 +203,21 @@ export class TasksService {
         entityId: id,
         changes: dto,
         snapshot: {
-          title: task.title,
-          status: task.status,
+          title: updatedTask.title,
+          description: updatedTask.description,
+          status: updatedTask.status,
           statusBefore: task.status,
-          assignedTo: task.assignedTo ?? undefined,
-          projectId: task.projectId,
+          priority: updatedTask.priority,
+          assignedTo: updatedTask.assignedTo,
+          dueDate: updatedTask.dueDate,
+          githubIssueUrl: updatedTask.githubIssueUrl,
+          projectId: updatedTask.projectId,
         },
       },
       occurredAt: new Date(),
       organizationId,
       triggeredBy: userId,
     } satisfies DomainEvent);
-
-    const updatedTask = { ...task, ...updateData } as Task;
 
     // Send task-assigned email if assignee changed (fire-and-forget)
     if (dto.assignedTo && dto.assignedTo !== task.assignedTo) {

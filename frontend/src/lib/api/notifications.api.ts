@@ -1,5 +1,6 @@
 import { apiClient } from './client';
 import { normalizeError } from './errors';
+import type { ApiResponse } from '@/types';
 
 export interface Notification {
   id: string;
@@ -23,13 +24,13 @@ export interface Notification {
 export const notificationsApi = {
   list(params?: { page?: number; limit?: number }) {
     return apiClient
-      .get<{ data: Notification[]; meta: { page: number; total: number } }>('/notifications', { params })
+      .get<ApiResponse<Notification[]>>('/notifications', { params })
       .catch(normalizeError);
   },
 
   unreadCount() {
     return apiClient
-      .get<{ count: number }>('/notifications/unread-count')
+      .get<ApiResponse<{ count: number }>>('/notifications/unread-count')
       .catch(normalizeError);
   },
 

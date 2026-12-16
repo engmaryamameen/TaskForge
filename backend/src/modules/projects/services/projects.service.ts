@@ -99,7 +99,7 @@ export class ProjectsService {
 
     this.eventEmitter.emit(EventType.PROJECT_UPDATED, {
       type: EventType.PROJECT_UPDATED,
-      payload: { entityId: id, changes: dto, snapshot: { name: project.name } },
+      payload: { entityId: id, changes: dto, snapshot: { name: dto.name ?? project.name, description: dto.description !== undefined ? dto.description : project.description } },
       occurredAt: new Date(),
       organizationId,
       triggeredBy: userId,

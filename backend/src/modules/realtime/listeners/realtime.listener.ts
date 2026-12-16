@@ -24,6 +24,9 @@ export class RealtimeListener {
 
   @OnEvent('member.*')
   handleMemberEvent(event: DomainEvent) {
+    if (event.type === 'member.removed' && event.payload?.userId) {
+      this.realtimeService.revokeOrgAccess(event.payload.userId, event.organizationId);
+    }
     this.forwardIfAllowed(event);
   }
 
