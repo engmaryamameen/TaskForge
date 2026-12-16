@@ -314,16 +314,24 @@ export default function DashboardPage() {
           </section>
 
           <section className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2" aria-label="Workspace details">
-            <DashboardReveal direction="left"><PriorityMixCard tasks={allTasks} /></DashboardReveal>
-            <DashboardReveal direction="right" delay={80}><WorkspaceHealthCard
-              totalMembers={totalMembers}
-              totalProjects={totalProjects}
-              activeTasks={activeTaskCount}
-              completionRate={completionRate}
-              pendingInviteCount={pendingInviteCount}
-            /></DashboardReveal>
-            <DashboardReveal direction="left"><UpcomingDeadlinesCard tasks={allTasks} /></DashboardReveal>
-            <DashboardReveal direction="right" delay={80}><UpcomingWorkCard tasks={allTasks} currentUserId={user?.id} /></DashboardReveal>
+            <div className="flex min-w-0 flex-col gap-4">
+              <DashboardReveal direction="left"><PriorityMixCard tasks={allTasks} /></DashboardReveal>
+              <DashboardReveal direction="left"><UpcomingDeadlinesCard tasks={allTasks} /></DashboardReveal>
+            </div>
+            <div className="flex min-w-0 flex-col gap-4">
+              <DashboardReveal direction="right" delay={80}>
+                <WorkspaceHealthCard
+                  totalMembers={totalMembers}
+                  totalProjects={totalProjects}
+                  activeTasks={activeTaskCount}
+                  completionRate={completionRate}
+                  pendingInviteCount={pendingInviteCount}
+                />
+              </DashboardReveal>
+              <DashboardReveal direction="right" delay={80}>
+                <UpcomingWorkCard tasks={allTasks} currentUserId={user?.id} />
+              </DashboardReveal>
+            </div>
           </section>
         </>
       )}
