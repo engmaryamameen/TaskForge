@@ -8,6 +8,8 @@ The landing page's plans section reads the Free, Pro, and Enterprise catalog fro
 
 ## Demo status
 
+For a self-hosted production path, environment settings, migrations, frontend deployment, verification, backups, and common failures, see the [production deployment guide](docs/production-deployment.md). It documents a deployable topology; it does not claim that this revision is already live.
+
 The [existing public demo](https://task-forge-peach.vercel.app/) accepted the repository's documented sample account on 16 December 2026 and displayed a populated workspace. It is an older deployed build; changes in review branches are not present there. The previous `task-forge-demo.vercel.app` link returns `DEPLOYMENT_NOT_FOUND` and should not be used. Do not enter real customer information in the public sample workspace.
 
 ## Local setup
