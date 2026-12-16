@@ -13,10 +13,8 @@ import {
   IconUsers,
   IconActivity,
   IconSettings,
-  IconSearch,
 } from '@/components/icons';
 import { Wordmark } from '@/components/brand/wordmark';
-import { useCommandPalette } from '@/features/command/use-command-palette';
 import { matchTasksSubNav } from '@/features/tasks/lib/task-subnav-match';
 
 const navigation = [
@@ -75,7 +73,6 @@ export function Sidebar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { sidebarOpen, setSidebarOpen } = useUIStore();
-  const { open: openPalette } = useCommandPalette();
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -110,20 +107,6 @@ export function Sidebar() {
           <Link href="/dashboard" className="inline-flex min-h-11 items-center"><Wordmark className="text-[21px]" /></Link>
           <button type="button" onClick={closeMobileSidebar} aria-label="Close navigation" className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 md:hidden">
             <span aria-hidden>×</span>
-          </button>
-        </div>
-
-        {/* Search */}
-        <div className="px-4 pb-3">
-          <button
-            onClick={() => { openPalette(); closeMobileSidebar(); }}
-            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-3 py-2 text-[13px] text-neutral-400 transition-all hover:border-neutral-300 hover:bg-white hover:shadow-xs cursor-pointer"
-          >
-            <IconSearch className="h-4 w-4" />
-            <span className="flex-1 text-left">Search...</span>
-            <kbd className="hidden rounded border border-neutral-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-neutral-400 sm:inline-block">
-              &#8984;K
-            </kbd>
           </button>
         </div>
 
