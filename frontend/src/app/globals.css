@@ -612,17 +612,17 @@
   /* Shared TaskForge typeface for product and public pages. */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-  /* Primary — Professional blue */
-  --color-primary-50: #EEF4FF;
-  --color-primary-100: #D9E6FF;
-  --color-primary-200: #B3CCFF;
-  --color-primary-300: #6B9AFF;
-  --color-primary-400: #4080FF;
-  --color-primary-500: #1D6AE5;
-  --color-primary-600: #0C5FD9;
-  --color-primary-700: #0A4EB3;
-  --color-primary-800: #083D8C;
-  --color-primary-900: #0A2540;
+  /* Primary — the same deep teal and mint used across TaskForge's public pages. */
+  --color-primary-50: #ECF8F5;
+  --color-primary-100: #D7F1EB;
+  --color-primary-200: #AFE4D9;
+  --color-primary-300: #83D8CA;
+  --color-primary-400: #62C7B8;
+  --color-primary-500: #35A89A;
+  --color-primary-600: #168D82;
+  --color-primary-700: #13766E;
+  --color-primary-800: #1E5D5C;
+  --color-primary-900: #173A3B;
 
   /* Neutral — refined slate grays */
   --color-neutral-50: #F8FAFC;
@@ -694,7 +694,7 @@
   --shadow-medium: 0 4px 6px -1px rgba(15,23,42,0.07), 0 2px 4px -2px rgba(15,23,42,0.05);
   --shadow-large: 0 10px 15px -3px rgba(15,23,42,0.08), 0 4px 6px -4px rgba(15,23,42,0.04);
   --shadow-overlay: 0 20px 25px -5px rgba(15,23,42,0.10), 0 8px 10px -6px rgba(15,23,42,0.06);
-  --shadow-glow-primary: 0 0 0 3px rgba(13,95,217,0.12);
+  --shadow-glow-primary: 0 0 0 3px rgba(22,141,130,0.14);
 }
 
 @layer base {
