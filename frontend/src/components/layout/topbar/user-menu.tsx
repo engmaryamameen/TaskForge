@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/auth.store';
 import { useLogout } from '@/features/auth/hooks/useAuth';
@@ -14,6 +14,15 @@ export function UserMenu() {
   const close = useCallback(() => setIsOpen(false), []);
   useClickOutside(ref, close);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, [isOpen, close]);
+
   const user = useAuthStore((s) => s.user);
   const logout = useLogout();
 
@@ -22,19 +31,23 @@ export function UserMenu() {
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2.5 rounded-lg p-1.5 transition-all hover:bg-neutral-100"
+        aria-label={`Account menu for ${user.firstName} ${user.lastName}`}
+        aria-expanded={isOpen}
+        className="flex min-h-11 items-center gap-2.5 rounded-xl border border-transparent px-2 py-1.5 transition-colors hover:border-neutral-200 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-primary-600"
       >
         <Avatar firstName={user.firstName} lastName={user.lastName} size="sm" />
         <div className="hidden md:block text-left">
-          <p className="text-[13px] font-medium text-neutral-800 leading-tight">
+          <p className="text-[13px] font-semibold text-neutral-800 leading-tight">
             {user.firstName} {user.lastName}
           </p>
+          <p className="mt-0.5 text-[11px] leading-tight text-neutral-500">Account</p>
         </div>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-neutral-200 bg-white shadow-overlay animate-slide-down">
+        <div className="absolute right-0 z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-overlay animate-slide-down">
           <div className="border-b border-neutral-100 px-4 py-3.5">
             <div className="flex items-center gap-3">
               <Avatar firstName={user.firstName} lastName={user.lastName} size="lg" />
@@ -68,8 +81,9 @@ export function UserMenu() {
 
           <div className="border-t border-neutral-100 py-1.5">
             <button
+              type="button"
               onClick={() => { logout.mutate(); close(); }}
-              className="flex w-full items-center gap-3 px-4 py-2.5 text-[13px] text-neutral-700 hover:bg-neutral-50 transition-colors"
+              className="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-[13px] text-neutral-700 transition-colors hover:bg-neutral-50 focus-visible:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-primary-600"
             >
               <IconLogOut className="h-4 w-4 text-neutral-400" />
               Sign out

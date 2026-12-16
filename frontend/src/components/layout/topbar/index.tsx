@@ -32,7 +32,7 @@ export function Topbar() {
   const pageTitle = getPageTitle(pathname);
 
   return (
-    <header className="flex h-14 flex-shrink-0 items-center justify-between border-b border-neutral-200/80 bg-white px-4 md:px-6">
+    <header className="flex h-16 flex-shrink-0 items-center justify-between border-b border-neutral-200/80 bg-white px-4 md:px-6 lg:px-8">
       <div className="flex items-center gap-3">
         <button
           onClick={toggleSidebar}
@@ -43,11 +43,13 @@ export function Topbar() {
         </button>
 
         <div className="hidden md:block">
-          <h1 className="text-base font-semibold text-neutral-900">{pageTitle}</h1>
+          <span className="text-xs font-medium text-neutral-400">TaskForge</span>
+          <span className="mx-2 text-neutral-300" aria-hidden="true">/</span>
+          <span className="text-sm font-semibold text-neutral-800">{pageTitle}</span>
         </div>
 
         {!connected && (
-          <span className="rounded-full bg-warning-50 px-2.5 py-1 text-[11px] font-medium text-warning-700 ring-1 ring-warning-500/20 animate-pulse">
+          <span role="status" className="rounded-full bg-warning-50 px-2.5 py-1 text-[11px] font-medium text-warning-700 ring-1 ring-warning-500/20">
             Reconnecting...
           </span>
         )}

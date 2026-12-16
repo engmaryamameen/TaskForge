@@ -15,11 +15,12 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ actionsDisabled, onNewProject, onNewTask, onInvite }: DashboardHeaderProps) {
   return (
-    <header className="rounded-2xl border border-neutral-200/90 bg-white px-5 py-5 shadow-xs sm:px-6">
+    <header className="px-0 py-2 sm:py-3">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 max-w-2xl">
-          <h1 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">Dashboard</h1>
-          <p className="mt-1 text-sm leading-relaxed text-neutral-500">{SUBTITLE}</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary-700">Workspace overview</p>
+          <h1 className="text-3xl font-semibold tracking-[-0.04em] text-neutral-900 sm:text-4xl">A clear view of the work.</h1>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-600">{SUBTITLE}</p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button
