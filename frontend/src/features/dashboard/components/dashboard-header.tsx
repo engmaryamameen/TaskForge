@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { IconPlus, IconUserPlus } from '@/components/icons';
 import { ReviewDialog } from './review-dialog';
 
@@ -16,6 +16,24 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ actionsDisabled, onNewProject, onNewTask, onInvite }: DashboardHeaderProps) {
   const [reviewOpen, setReviewOpen] = useState(false);
+
+  useEffect(() => {
+    const syncReviewLink = () => {
+      setReviewOpen(window.location.hash === '#share-review');
+    };
+    syncReviewLink();
+    window.addEventListener('hashchange', syncReviewLink);
+    return () => window.removeEventListener('hashchange', syncReviewLink);
+  }, []);
+
+  const closeReview = () => {
+    setReviewOpen(false);
+    if (window.location.hash === '#share-review') {
+      window.history.replaceState(null, '', '/dashboard');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+  };
+
   return (
     <>
     <header className="px-1 pb-2 pt-1 sm:pb-3">
@@ -58,7 +76,7 @@ export function DashboardHeader({ actionsDisabled, onNewProject, onNewTask, onIn
         </div>
       </div>
     </header>
-    <ReviewDialog isOpen={reviewOpen} onClose={() => setReviewOpen(false)} />
+    <ReviewDialog isOpen={reviewOpen} onClose={closeReview} />
     </>
   );
 }

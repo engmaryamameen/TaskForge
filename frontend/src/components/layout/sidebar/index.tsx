@@ -50,7 +50,7 @@ const navigation = [
   {
     section: 'Account',
     items: [
-      { href: '/reviews#share-review', label: 'Write a review', icon: IconStar, exact: true },
+      { href: '/dashboard#share-review', label: 'Write a review', icon: IconStar, exact: true },
       { href: '/billing', label: 'Billing & plans', icon: IconCreditCard, exact: false },
       { href: '/settings#profile', label: 'Profile', icon: IconUserCircle, exact: true },
       { href: '/settings', label: 'Settings', icon: IconSettings, exact: false },
