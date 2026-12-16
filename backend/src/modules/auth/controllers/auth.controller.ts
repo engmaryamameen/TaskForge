@@ -37,6 +37,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Post('verify-email')
   async verifyEmail(@Body() dto: VerifyEmailDto, @Req() req: Request) {
     const device = req.headers['user-agent'];

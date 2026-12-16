@@ -52,7 +52,7 @@ async function verificationToken(email) {
     const message = messages.find((item) => item.To?.some((to) => to.Address === email));
     if (message) {
       const detail = await (await timedFetch(`${inbox}/api/v1/message/${message.ID}`)).json();
-      const token = detail.Text?.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
+      const token = detail.Text?.match(/verification code is (\d{10})/)?.[1];
       assert.ok(token, `Verification token missing for ${email}`);
       return token;
     }

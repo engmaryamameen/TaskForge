@@ -45,7 +45,7 @@ The repository has Stripe checkout, portal, and webhook code. Its test API key a
 
 ## Deployment and operations
 
-`docker-compose.yml` is the reproducible local stack. It binds the API and Mailpit only to localhost and keeps PostgreSQL and Redis off host ports. The existing public Vercel demo at `task-forge-peach.vercel.app` is an older build and is not evidence that these changes are live. Deployment of this revision needs a documented host, production database and Redis, secret storage, HTTPS webhook endpoints, migration job, worker health checks, and sample-data reset procedure.
+`docker-compose.yml` is the reproducible local stack. It binds the API and Mailpit only to localhost and keeps PostgreSQL and Redis off host ports. Mailpit is the default transport; an ignored `.env.smtp.local` can supply real SMTP settings for local delivery. Verification codes are generated with a cryptographic random source, stored only as hashes, expire after 24 hours, and are replaced on resend. The existing public Vercel demo at `task-forge-peach.vercel.app` is an older build and is not evidence that these changes are live. Deployment of this revision needs a documented host, production database and Redis, secret storage, HTTPS webhook endpoints, migration job, worker health checks, and sample-data reset procedure.
 
 Secrets must be set in the deployment environment. The Compose JWT and database values are disposable local defaults. Do not reuse them publicly.
 

@@ -83,10 +83,9 @@ export class MailService {
     firstName: string;
     token: string;
   }): Promise<void> {
-    const verifyUrl = `${this.frontendUrl}/auth/verify-email?token=${encodeURIComponent(data.token)}`;
     const { html, text } = verifyEmailTemplate({
       firstName: data.firstName,
-      verifyUrl,
+      code: data.token,
     });
     await this.send({
       to: data.to,

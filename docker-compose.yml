@@ -21,9 +21,12 @@ x-backend-env: &backend-env
   GITHUB_APP_CLIENT_SECRET: ${GITHUB_APP_CLIENT_SECRET:-}
   GITHUB_APP_CALLBACK_URL: ${GITHUB_APP_CALLBACK_URL:-http://localhost:3000/api/v1/integrations/github/callback}
   SMTP_ENABLED: "true"
-  SMTP_HOST: mailpit
-  SMTP_PORT: "1025"
-  SMTP_FROM: TaskForge <noreply@taskforge.local>
+  SMTP_HOST: ${TASKFORGE_SMTP_HOST:-mailpit}
+  SMTP_PORT: ${TASKFORGE_SMTP_PORT:-1025}
+  SMTP_SECURE: ${TASKFORGE_SMTP_SECURE:-false}
+  SMTP_USER: ${TASKFORGE_SMTP_USER:-}
+  SMTP_PASS: ${TASKFORGE_SMTP_PASS:-}
+  SMTP_FROM: ${TASKFORGE_SMTP_FROM:-TaskForge <noreply@taskforge.local>}
 
 services:
   mailpit:
