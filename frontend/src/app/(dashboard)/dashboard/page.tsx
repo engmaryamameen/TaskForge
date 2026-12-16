@@ -15,6 +15,7 @@ import {
   WorkspaceSelectionPrompt,
   DashboardHeader,
   DashboardSetupBanner,
+  DashboardKpiRow,
   WorkflowSummaryCard,
   RecentActivityCard,
 } from '@/features/dashboard/components';
@@ -149,6 +150,7 @@ export default function DashboardPage() {
     return (
       <div className="space-y-6">
         {header}
+        <DashboardReveal direction="left"><DashboardKpiRow totalProjects={totalProjects} totalTasks={totalTasks} inProgressCount={inProgressCount} completionRate={completionRate} doneCount={doneCount} /></DashboardReveal>
         <DashboardReveal direction="left"><FocusWork tasks={allTasks} currentUserId={user?.id} /></DashboardReveal>
         <section className="grid gap-6 lg:grid-cols-12">
           <DashboardReveal direction="left" className="min-w-0 lg:col-span-7">
@@ -179,6 +181,7 @@ export default function DashboardPage() {
       {maturity === 'no_projects' && <DashboardSetupBanner variant="no_projects" onPrimary={openProjectModal} />}
       {maturity !== 'no_projects' && (
         <>
+          <DashboardReveal direction="left"><DashboardKpiRow totalProjects={totalProjects} totalTasks={totalTasks} inProgressCount={inProgressCount} completionRate={completionRate} doneCount={doneCount} /></DashboardReveal>
           <DashboardReveal direction="left">
             <FocusWork tasks={allTasks} currentUserId={user?.id} />
           </DashboardReveal>
