@@ -1,11 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { ProgressBar } from '@/components/ui/progress';
-import { Button } from '@/components/ui/button';
-import { IconTarget, IconArrowRight } from '@/components/icons';
+import { IconArrowRight } from '@/components/icons';
 
 interface WorkflowSummaryCardProps {
   todoCount: number;
@@ -15,69 +11,48 @@ interface WorkflowSummaryCardProps {
   completionRate: number;
 }
 
-export function WorkflowSummaryCard({
-  todoCount,
-  inProgressCount,
-  doneCount,
-  totalTasks,
-  completionRate,
-}: WorkflowSummaryCardProps) {
-  const denom = totalTasks || 1;
+export function WorkflowSummaryCard({ todoCount, inProgressCount, doneCount, totalTasks, completionRate }: WorkflowSummaryCardProps) {
+  const stages = [
+    { label: 'To do', count: todoCount, color: 'bg-slate-400', text: 'text-slate-600' },
+    { label: 'In progress', count: inProgressCount, color: 'bg-amber-500', text: 'text-amber-700' },
+    { label: 'Done', count: doneCount, color: 'bg-teal-500', text: 'text-teal-700' },
+  ];
 
   return (
-    <Card className="h-full" padding="lg" hover>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-50 ring-1 ring-neutral-200/80">
-            <IconTarget className="h-4 w-4 text-neutral-600" />
-          </div>
-          <div>
-            <CardTitle>Workflow health</CardTitle>
-            <CardDescription>Track where work is currently sitting.</CardDescription>
-          </div>
+    <section aria-labelledby="workflow-health-title" className="h-full rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary-700">Workflow</p>
+          <h2 id="workflow-health-title" className="mt-1 text-lg font-semibold tracking-tight text-neutral-900">Where the work stands</h2>
+          <p className="mt-1 text-sm text-neutral-600">A live view of tasks across every project.</p>
         </div>
-        <Link href="/tasks">
-          <Button variant="ghost" size="xs" rightIcon={<IconArrowRight className="h-3 w-3" />}>
-            Open board
-          </Button>
-        </Link>
-      </CardHeader>
+        <Link href="/tasks" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-700 underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-primary-600">Open board <IconArrowRight className="h-4 w-4" /></Link>
+      </div>
 
-      <div className="space-y-5">
-        {[
-          { label: 'To do', count: todoCount, variant: 'todo' as const, color: 'primary' as const },
-          {
-            label: 'In progress',
-            count: inProgressCount,
-            variant: 'in-progress' as const,
-            color: 'warning' as const,
-          },
-          { label: 'Done', count: doneCount, variant: 'done' as const, color: 'success' as const },
-        ].map((item) => (
-          <div key={item.label}>
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <Badge variant={item.variant} dot>
-                {item.label}
-              </Badge>
-              <span className="text-sm font-semibold tabular-nums text-neutral-800">{item.count}</span>
-            </div>
-            <ProgressBar value={item.count} max={denom} color={item.color} />
-          </div>
+      <div className="mt-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-4xl font-semibold tabular-nums tracking-tight text-neutral-900">{totalTasks}</p>
+          <p className="mt-1 text-sm text-neutral-600">tasks in the workspace</p>
+        </div>
+        <div className="text-right">
+          <p className="text-2xl font-semibold tabular-nums tracking-tight text-primary-700">{completionRate}%</p>
+          <p className="mt-1 text-xs text-neutral-600">completed</p>
+        </div>
+      </div>
+
+      <div className="mt-5 flex h-3 overflow-hidden rounded-full bg-neutral-100" role="img" aria-label={`${todoCount} to do, ${inProgressCount} in progress, ${doneCount} done`}>
+        {stages.map((stage) => stage.count > 0 && (
+          <span key={stage.label} className={stage.color} style={{ width: `${(stage.count / totalTasks) * 100}%` }} />
         ))}
       </div>
-
-      <div className="mt-6 rounded-xl border border-neutral-100 bg-neutral-50/50 p-4">
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-xs font-medium text-neutral-600">Overall completion</span>
-          <span className="text-lg font-bold tabular-nums text-neutral-900">{completionRate}%</span>
-        </div>
-        <ProgressBar
-          value={completionRate}
-          max={100}
-          size="md"
-          color={completionRate >= 75 ? 'success' : completionRate >= 40 ? 'warning' : 'primary'}
-        />
-      </div>
-    </Card>
+      <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-neutral-100 pt-5">
+        {stages.map((stage) => (
+          <div key={stage.label} className="min-w-0">
+            <dt className="flex items-center gap-2 text-xs text-neutral-600"><span className={`h-2 w-2 shrink-0 rounded-full ${stage.color}`} />{stage.label}</dt>
+            <dd className={`mt-2 text-xl font-semibold tabular-nums ${stage.text}`}>{stage.count}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
