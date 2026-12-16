@@ -129,6 +129,30 @@ assert.ok(publicReviewsAfterSubmission.every((review) => review.headline !== rev
 
 const project = await request('POST', '/projects', { name: `Isolation ${suffix}` }, alice.token, alice.org, 201);
 const task = await request('POST', `/projects/${project.id}/tasks`, { title: 'Tenant boundary' }, alice.token, alice.org, 201);
+const form = new FormData();
+form.set('file', new Blob(['Attachment isolation check'], { type: 'text/plain' }), 'handoff.txt');
+const uploadResponse = await timedFetch(`${api}/tasks/${task.id}/attachments`, {
+  method: 'POST',
+  headers: { authorization: `Bearer ${alice.token}`, 'x-organization-id': alice.org },
+  body: form,
+});
+assert.equal(uploadResponse.status, 201, await uploadResponse.clone().text());
+const attachment = (await uploadResponse.json()).data;
+assert.equal(attachment.fileName, 'handoff.txt');
+assert.ok(!('storageKey' in attachment));
+assert.equal((await request('GET', `/tasks/${task.id}/attachments`, undefined, alice.token, alice.org)).length, 1);
+const downloadResponse = await timedFetch(`${api}/tasks/${task.id}/attachments/${attachment.id}/download`, {
+  headers: { authorization: `Bearer ${alice.token}`, 'x-organization-id': alice.org },
+});
+assert.equal(downloadResponse.status, 200);
+assert.equal(await downloadResponse.text(), 'Attachment isolation check');
+assert.match(downloadResponse.headers.get('content-disposition'), /attachment/);
+await request('GET', `/tasks/${task.id}/attachments`, undefined, bob.token, bob.org, 404);
+await request('DELETE', `/tasks/${task.id}/attachments/${attachment.id}`, undefined, bob.token, bob.org, 404);
+const crossDownload = await timedFetch(`${api}/tasks/${task.id}/attachments/${attachment.id}/download`, {
+  headers: { authorization: `Bearer ${bob.token}`, 'x-organization-id': bob.org },
+});
+assert.equal(crossDownload.status, 404);
 const linked = await request('PATCH', `/tasks/${task.id}`, {
   githubIssueUrl: 'https://github.com/engmaryamameen/TaskForge/issues/1',
 }, alice.token, alice.org);
@@ -184,6 +208,7 @@ await request('PUT', '/integrations/slack', { webhookUrl: 'https://hooks.slack.c
 await request('PATCH', `/projects/${project.id}`, { name: 'Member cannot change owner project' }, bob.token, alice.org, 403);
 await request('DELETE', `/projects/${project.id}`, undefined, bob.token, alice.org, 403);
 await request('DELETE', `/tasks/${task.id}`, undefined, bob.token, alice.org, 403);
+await request('DELETE', `/tasks/${task.id}/attachments/${attachment.id}`, undefined, bob.token, alice.org, 403);
 await request('POST', '/billing/checkout-session', { planId: 'pro' }, bob.token, alice.org, 403);
 await request('POST', '/billing/portal-session', undefined, bob.token, alice.org, 403);
 await request('POST', '/billing/checkout-session', { planId: 'invalid' }, alice.token, alice.org, 400);
@@ -249,5 +274,7 @@ socket.disconnect();
 await request('GET', '/projects', undefined, bob.token, alice.org, 403);
 await request('GET', '/notifications', undefined, bob.token, alice.org, 403);
 await request('PATCH', `/organizations/members/${alice.id}/role`, { role: 'admin' }, bob.token, bob.org, 404);
+await request('DELETE', `/tasks/${task.id}/attachments/${attachment.id}`, undefined, alice.token, alice.org);
+assert.deepEqual(await request('GET', `/tasks/${task.id}/attachments`, undefined, alice.token, alice.org), []);
 
-console.log('Smoke passed: auth rotation, billing scope, invitation, project, task, member, notification, and WebSocket tenant workflows');
+console.log('Smoke passed: auth rotation, billing scope, invitation, project, task, attachment, member, notification, and WebSocket tenant workflows');

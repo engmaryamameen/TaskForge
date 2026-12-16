@@ -26,6 +26,16 @@ export interface GithubIssueStatus {
   number?: number;
 }
 
+export interface TaskAttachment {
+  id: string;
+  taskId: string;
+  uploadedBy: string;
+  fileName: string;
+  contentType: string;
+  byteSize: number;
+  createdAt: string;
+}
+
 export const tasksApi = {
   create(projectId: string, payload: CreateTaskPayload) {
     return apiClient.post<ApiResponse<Task>>(
@@ -54,6 +64,27 @@ export const tasksApi = {
   getGithubIssue(id: string) {
     return apiClient.get<ApiResponse<GithubIssueStatus>>(`/tasks/${id}/github-issue`)
       .catch(normalizeError);
+  },
+
+  listAttachments(id: string) {
+    return apiClient.get<ApiResponse<TaskAttachment[]>>(`/tasks/${id}/attachments`).catch(normalizeError);
+  },
+
+  uploadAttachment(id: string, file: File) {
+    const form = new FormData();
+    form.append('file', file);
+    return apiClient.post<ApiResponse<TaskAttachment>>(`/tasks/${id}/attachments`, form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 30_000,
+    }).catch(normalizeError);
+  },
+
+  downloadAttachment(id: string, attachmentId: string) {
+    return apiClient.get<Blob>(`/tasks/${id}/attachments/${attachmentId}/download`, { responseType: 'blob' }).catch(normalizeError);
+  },
+
+  removeAttachment(id: string, attachmentId: string) {
+    return apiClient.delete(`/tasks/${id}/attachments/${attachmentId}`).catch(normalizeError);
   },
 
   update(id: string, payload: UpdateTaskPayload) {

@@ -53,6 +53,7 @@ To stop the stack without deleting local test data, run `docker compose down`. T
 | Accounts | Register, email verify, login, and refresh paths run locally | Broader recovery and session tests |
 | Workspaces | Create, switch, invite, and list members | Role change and removal branch awaiting review |
 | Work | Project and task creation, movement, filters, board and list views | More browser workflow and concurrency tests |
+| Attachments | Signed-in workspace members can add, list, and download task files; uploader or admin can remove them | Object storage and orphan cleanup for multi-host deployments |
 | Collaboration | Socket.IO room membership and asynchronous jobs | Multi-instance delivery and reconnect audit |
 | Notifications | Org-scoped API reads and updates | Persisted bell hydration and complete UI lifecycle |
 | Billing | Free workspaces start without Stripe keys; Stripe test API credentials were checked locally | Stripe webhook and checkout test, Safepay subscription flow |
