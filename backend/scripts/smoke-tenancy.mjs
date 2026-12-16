@@ -153,9 +153,11 @@ await request('PUT', '/integrations/slack', { webhookUrl: 'https://hooks.slack.c
 const socket = io(api.replace(/\/api\/v1$/, ''), {
   auth: { token: bob.token }, transports: ['websocket'], autoConnect: false,
 });
+console.log('Smoke: starting WebSocket tenant checks');
 await new Promise((resolve, reject) => {
-  socket.once('connect', resolve);
-  socket.once('connect_error', reject);
+  const timeout = setTimeout(() => reject(new Error('Socket did not connect within 5 seconds')), 5000);
+  socket.once('connect', () => { clearTimeout(timeout); resolve(); });
+  socket.once('connect_error', (error) => { clearTimeout(timeout); reject(error); });
   socket.connect();
 });
 const joined = await socket.timeout(3000).emitWithAck('join-org', { orgId: alice.org });
@@ -193,7 +195,10 @@ await request('PATCH', `/organizations/members/${bob.id}/role`, { role: 'admin' 
 await request('PATCH', `/organizations/members/${bob.id}/role`, { role: 'member' }, alice.token, alice.org);
 await request('PATCH', `/organizations/members/${alice.id}/role`, { role: 'member' }, alice.token, alice.org, 409);
 await request('DELETE', `/organizations/members/${alice.id}`, undefined, alice.token, alice.org, 409);
-const revoked = new Promise((resolve) => socket.once('org-access-revoked', resolve));
+const revoked = new Promise((resolve, reject) => {
+  const timeout = setTimeout(() => reject(new Error('Member revocation event missing after 5 seconds')), 5000);
+  socket.once('org-access-revoked', (event) => { clearTimeout(timeout); resolve(event); });
+});
 await request('DELETE', `/organizations/members/${bob.id}`, undefined, alice.token, alice.org);
 assert.equal((await revoked).organizationId, alice.org);
 assert.equal((await socket.timeout(3000).emitWithAck('join-org', { orgId: alice.org })).status, 'error');
