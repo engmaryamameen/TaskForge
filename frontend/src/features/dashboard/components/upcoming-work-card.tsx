@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { IconCalendar, IconArrowRight } from '@/components/icons';
+import { IconArrowRight } from '@/components/icons';
+import { AssignmentIcon } from '@/shared/assets/dashboard-icons';
 import type { Task } from '@/types';
 import { DashboardWidgetCardHeader } from './dashboard-widget-card-header';
 
@@ -23,7 +23,7 @@ interface UpcomingWorkCardProps {
 }
 
 export function UpcomingWorkCard({ tasks, currentUserId }: UpcomingWorkCardProps) {
-  const mine = currentUserId ? tasks.filter((t) => t.assignedTo === currentUserId) : [];
+  const mine = currentUserId ? tasks.filter((t) => t.assignedTo === currentUserId && t.status !== 'done') : [];
   const now = startOfDay(new Date());
 
   const withDue = mine.filter((t) => t.dueDate);
@@ -39,9 +39,9 @@ export function UpcomingWorkCard({ tasks, currentUserId }: UpcomingWorkCardProps
 
   if (!hasAny) {
     return (
-      <Card padding="lg" hover className="flex h-full min-w-0 flex-col">
+      <Card padding="lg" className="flex h-full min-w-0 flex-col shadow-xs">
         <DashboardWidgetCardHeader
-          icon={<IconCalendar className="h-4 w-4 text-neutral-600" />}
+          icon={<AssignmentIcon className="h-5 w-5" />}
           eyebrow="My work"
           title="Your assignments"
           subtitle="Nothing assigned yet"
@@ -60,34 +60,35 @@ export function UpcomingWorkCard({ tasks, currentUserId }: UpcomingWorkCardProps
   }
 
   return (
-    <Card padding="lg" hover className="flex h-full min-w-0 flex-col">
+    <Card padding="lg" className="flex h-full min-w-0 flex-col bg-gradient-to-br from-white via-white to-primary-50/60 shadow-xs">
       <DashboardWidgetCardHeader
-        icon={<IconCalendar className="h-4 w-4 text-neutral-600" />}
+        icon={<AssignmentIcon className="h-5 w-5" />}
         eyebrow="My work"
-        title={`${mine.length} assigned`}
-        subtitle="Buckets by due date"
+        title="Your assignments"
+        subtitle="Open work that belongs to you."
         action={
-          <Link href="/tasks" className="text-xs font-medium text-primary-600 hover:text-primary-700">
+          <Link href="/tasks" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-700 underline-offset-4 hover:underline">
             View all
           </Link>
         }
       />
-      <ul className="mt-5 flex-1 space-y-2.5 text-sm">
-        <li className="flex items-center justify-between gap-2">
-          <span className="text-neutral-600">Overdue</span>
-          <Badge variant={overdue.length ? 'danger' : 'todo'}>{overdue.length}</Badge>
+      <p className="mt-6 text-4xl font-semibold tabular-nums tracking-tight text-neutral-900">{mine.length}<span className="ml-2 text-sm font-normal tracking-normal text-neutral-600">open tasks</span></p>
+      <ul className="mt-6 grid flex-1 grid-cols-2 gap-x-6 gap-y-5 text-sm">
+        <li className="border-t border-neutral-200 pt-3">
+          <span className="block text-xs text-neutral-600">Overdue</span>
+          <span className={`mt-1 block text-xl font-semibold tabular-nums ${overdue.length ? 'text-rose-700' : 'text-neutral-900'}`}>{overdue.length}</span>
         </li>
-        <li className="flex items-center justify-between gap-2">
-          <span className="text-neutral-600">Due today</span>
-          <Badge variant={dueToday.length ? 'warning' : 'todo'}>{dueToday.length}</Badge>
+        <li className="border-t border-neutral-200 pt-3">
+          <span className="block text-xs text-neutral-600">Due today</span>
+          <span className="mt-1 block text-xl font-semibold tabular-nums text-neutral-900">{dueToday.length}</span>
         </li>
-        <li className="flex items-center justify-between gap-2">
-          <span className="text-neutral-600">Upcoming</span>
-          <span className="font-semibold tabular-nums text-neutral-900">{upcoming.length}</span>
+        <li className="border-t border-neutral-200 pt-3">
+          <span className="block text-xs text-neutral-600">Upcoming</span>
+          <span className="mt-1 block text-xl font-semibold tabular-nums text-neutral-900">{upcoming.length}</span>
         </li>
-        <li className="flex items-center justify-between gap-2">
-          <span className="text-neutral-600">No due date</span>
-          <span className="font-semibold tabular-nums text-neutral-900">{noDue.length}</span>
+        <li className="border-t border-neutral-200 pt-3">
+          <span className="block text-xs text-neutral-600">No due date</span>
+          <span className="mt-1 block text-xl font-semibold tabular-nums text-neutral-900">{noDue.length}</span>
         </li>
       </ul>
     </Card>
