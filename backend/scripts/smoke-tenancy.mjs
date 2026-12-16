@@ -9,6 +9,7 @@ const suffix = randomUUID().slice(0, 12);
 async function request(method, path, body, token, organizationId, expected = 200) {
   const response = await fetch(`${api}${path}`, {
     method,
+    signal: AbortSignal.timeout(10000),
     headers: {
       ...(body ? { 'content-type': 'application/json' } : {}),
       ...(token ? { authorization: `Bearer ${token}` } : {}),
@@ -24,7 +25,7 @@ async function request(method, path, body, token, organizationId, expected = 200
 async function waitForHealth() {
   for (let attempt = 0; attempt < 60; attempt++) {
     try {
-      const response = await fetch(`${api}/health`);
+      const response = await fetch(`${api}/health`, { signal: AbortSignal.timeout(3000) });
       if (response.ok) return;
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -34,12 +35,12 @@ async function waitForHealth() {
 
 async function verificationToken(email) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const response = await fetch(`${inbox}/api/v1/messages`);
+    const response = await fetch(`${inbox}/api/v1/messages`, { signal: AbortSignal.timeout(10000) });
     assert.equal(response.status, 200, 'Mailpit is unavailable');
     const messages = (await response.json()).messages ?? [];
     const message = messages.find((item) => item.To?.some((to) => to.Address === email));
     if (message) {
-      const detail = await (await fetch(`${inbox}/api/v1/message/${message.ID}`)).json();
+      const detail = await (await fetch(`${inbox}/api/v1/message/${message.ID}`, { signal: AbortSignal.timeout(10000) })).json();
       const token = detail.Text?.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
       assert.ok(token, `Verification token missing for ${email}`);
       return token;
@@ -51,12 +52,12 @@ async function verificationToken(email) {
 
 async function invitationToken(email) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const messages = (await (await fetch(`${inbox}/api/v1/messages`)).json()).messages ?? [];
+    const messages = (await (await fetch(`${inbox}/api/v1/messages`, { signal: AbortSignal.timeout(10000) })).json()).messages ?? [];
     const message = messages.find((item) =>
       item.To?.some((to) => to.Address === email) && item.Subject?.startsWith("You've been invited"),
     );
     if (message) {
-      const detail = await (await fetch(`${inbox}/api/v1/message/${message.ID}`)).json();
+      const detail = await (await fetch(`${inbox}/api/v1/message/${message.ID}`, { signal: AbortSignal.timeout(10000) })).json();
       const token = detail.Text?.match(/\/invite\/([a-f0-9]+)/)?.[1];
       assert.ok(token, `Invitation token missing for ${email}`);
       return token;
@@ -82,7 +83,9 @@ async function user(label) {
   return { token: verified.accessToken, id: verified.user.id, org: verified.user.currentOrganizationId, email };
 }
 
+console.log('Smoke: waiting for API health');
 await waitForHealth();
+console.log('Smoke: checking reviews and account setup');
 const publicReviews = await request('GET', '/showcase/reviews?page=1&pageSize=5');
 assert.ok(Array.isArray(publicReviews));
 assert.ok(publicReviews.every((review) => ['planning', 'collaboration', 'delivery'].includes(review.reviewType)));
@@ -93,6 +96,7 @@ await request('GET', '/showcase/reviews?page=1&pageSize=30', undefined, undefine
 assert.ok(publicReviews.every((review) => !('email' in review) && !('organizationId' in review)));
 const alice = await user('alice');
 const bob = await user('bob');
+console.log('Smoke: checking tenant boundaries');
 assert.notEqual(alice.org, bob.org);
 
 const reviewSubmission = { reviewType: 'planning', headline: 'A clearer weekly handoff', quote: 'The team can check the latest task owner and decision in one place before our weekly handoff.', reviewerTitle: 'Project lead', consentToPublish: true };
@@ -144,6 +148,7 @@ assert.deepEqual(await request('GET', `/activity?entityType=task&entityId=${task
 assert.equal(moved.status, 'in_progress');
 
 const invited = await request('POST', '/organizations/invites', { email: bob.email, role: 'member' }, alice.token, alice.org, 201);
+console.log('Smoke: checking invitations and WebSocket access');
 assert.equal(invited.emailSent, true);
 const invite = await invitationToken(bob.email);
 await request('POST', '/invitations/accept', { token: invite }, bob.token, bob.org, 201);
