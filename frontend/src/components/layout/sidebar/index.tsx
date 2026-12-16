@@ -40,11 +40,7 @@ const navigation = [
         exact: false,
         subLinks: [
           { href: '/tasks', label: 'Board view' },
-          { href: '/tasks?status=todo', label: 'To Do' },
-          { href: '/tasks?status=in-progress', label: 'In progress' },
-          { href: '/tasks?status=done', label: 'Done' },
           { href: '/tasks?assignee=me', label: 'My tasks' },
-          { href: '/tasks?due=soon', label: 'Due soon' },
         ],
       },
     ],
