@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Project } from '@/types';
-import { formatRelative, truncate } from '@/lib/utils';
+import { formatRelative } from '@/lib/utils';
 import { IconArrowRight, IconCalendar } from '@/components/icons';
 
 interface ProjectCardProps {
@@ -14,7 +14,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       href={`/projects/${project.id}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-large"
+      className="group relative flex min-h-40 flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-xs transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-large focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:min-h-44"
     >
       {/* Soft top highlight on hover — no side stripe */}
       <div
@@ -22,36 +22,39 @@ export function ProjectCard({ project }: ProjectCardProps) {
         aria-hidden
       />
 
-      <div className="flex flex-1 flex-col p-5 pt-6">
-        <div className="flex items-start gap-4">
+      <div className="flex flex-1 flex-col justify-between gap-6 p-5 sm:p-7">
+        <div className="flex items-start gap-4 sm:gap-5">
           <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary-50 to-primary-100/80 text-base font-bold tracking-tight text-primary-800 shadow-inner ring-1 ring-primary-100/80 transition-transform duration-300 group-hover:scale-[1.02] group-hover:from-primary-100 group-hover:to-primary-50"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-lg font-semibold tracking-tight text-primary-800 ring-1 ring-primary-100 transition-colors duration-300 group-hover:bg-primary-100 sm:h-14 sm:w-14"
             aria-hidden
           >
             {project.name.charAt(0).toUpperCase()}
           </div>
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <h3 className="text-[15px] font-semibold leading-snug tracking-tight text-neutral-900 transition-colors group-hover:text-primary-700">
+          <div className="min-w-0 flex-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-700">Project</span>
+            <h3 className="mt-1 text-lg font-semibold leading-snug tracking-tight text-neutral-900 transition-colors group-hover:text-primary-700 sm:text-xl">
               {project.name}
             </h3>
             {hasDescription ? (
-              <p className="text-[13px] leading-relaxed text-neutral-500 line-clamp-2">
-                {truncate(project.description!, 120)}
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600 line-clamp-2">
+                {project.description}
               </p>
             ) : (
-              <p className="text-[13px] italic text-neutral-400">No description yet</p>
+              <p className="mt-2 text-sm text-neutral-400">Add a description to give your team context.</p>
             )}
           </div>
+          <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 text-primary-700 transition-[background-color,transform] duration-300 group-hover:translate-x-1 group-hover:bg-primary-50 sm:inline-flex" aria-hidden>
+            <IconArrowRight className="h-4 w-4" />
+          </span>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-neutral-100 pt-4">
-          <div className="flex items-center gap-1.5 text-[12px] text-neutral-400">
-            <IconCalendar className="h-3.5 w-3.5 shrink-0 text-neutral-300" />
-            <span className="text-neutral-500">Updated {formatRelative(updatedAt)}</span>
+        <div className="flex items-center justify-between gap-3 pl-0 sm:pl-[4.5rem]">
+          <div className="flex items-center gap-1.5 text-xs text-neutral-500">
+            <IconCalendar className="h-3.5 w-3.5 shrink-0 text-neutral-400" />
+            <span>Updated {formatRelative(updatedAt)}</span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-primary-600 transition-transform duration-200 group-hover:translate-x-0.5">
-            Open
-            <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 sm:hidden">
+            Open project <IconArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>
