@@ -91,7 +91,7 @@ async function user(label) {
   }, undefined, undefined, 201);
   assert.ok(verified.accessToken);
   assert.ok(verified.user.currentOrganizationId);
-  return { token: verified.accessToken, id: verified.user.id, org: verified.user.currentOrganizationId, email };
+  return { token: verified.accessToken, refreshToken: verified.refreshToken, id: verified.user.id, org: verified.user.currentOrganizationId, email };
 }
 
 console.log('Smoke: waiting for API health');
@@ -109,6 +109,15 @@ const alice = await user('alice');
 const bob = await user('bob');
 console.log('Smoke: checking tenant boundaries');
 assert.notEqual(alice.org, bob.org);
+const rotated = await request('POST', '/auth/refresh', { refreshToken: alice.refreshToken }, undefined, undefined, 201);
+assert.ok(rotated.accessToken && rotated.refreshToken);
+assert.notEqual(rotated.refreshToken, alice.refreshToken);
+await request('POST', '/auth/refresh', { refreshToken: alice.refreshToken }, undefined, undefined, 401);
+await request('POST', '/auth/logout', { refreshToken: rotated.refreshToken }, rotated.accessToken, undefined, 201);
+await request('POST', '/auth/refresh', { refreshToken: rotated.refreshToken }, undefined, undefined, 401);
+await request('GET', '/projects', undefined, undefined, alice.org, 401);
+await request('POST', '/organizations/switch', { organizationId: alice.org }, bob.token, undefined, 403);
+assert.deepEqual((await request('GET', '/organizations', undefined, bob.token)).map((org) => org.id), [bob.org]);
 
 const reviewSubmission = { reviewType: 'planning', headline: 'A clearer weekly handoff', quote: 'The team can check the latest task owner and decision in one place before our weekly handoff.', reviewerTitle: 'Project lead', consentToPublish: true };
 const submittedReview = await request('POST', '/showcase/reviews', reviewSubmission, alice.token, alice.org, 201);
@@ -135,7 +144,9 @@ assert.equal((await request('GET', `/projects/${project.id}`, undefined, alice.t
 assert.equal((await request('GET', `/tasks/${task.id}`, undefined, alice.token, alice.org)).id, task.id);
 
 await request('GET', `/projects/${project.id}`, undefined, bob.token, bob.org, 404);
+await request('GET', `/projects/${project.id}/tasks`, undefined, bob.token, bob.org, 404);
 await request('PATCH', `/projects/${project.id}`, { name: 'Intrusion' }, bob.token, bob.org, 404);
+await request('DELETE', `/projects/${project.id}`, undefined, bob.token, bob.org, 404);
 await request('GET', `/tasks/${task.id}`, undefined, bob.token, bob.org, 404);
 await request('GET', `/tasks/${task.id}/github-issue`, undefined, bob.token, bob.org, 404);
 await request('GET', '/integrations/slack', undefined, bob.token, alice.org, 403);
@@ -145,6 +156,11 @@ await request('PATCH', `/tasks/${task.id}`, { status: 'done' }, bob.token, bob.o
 await request('DELETE', `/tasks/${task.id}`, undefined, bob.token, bob.org, 404);
 await request('POST', `/projects/${project.id}/tasks`, { title: 'Intrusion' }, bob.token, bob.org, 404);
 await request('GET', '/projects', undefined, bob.token, alice.org, 403);
+await request('GET', '/billing/subscription', undefined, bob.token, alice.org, 403);
+await request('GET', '/billing/entitlements', undefined, bob.token, alice.org, 403);
+await request('GET', '/billing/usage', undefined, bob.token, alice.org, 403);
+assert.ok(!(await request('GET', '/tasks', undefined, bob.token, bob.org)).some((item) => item.id === task.id));
+assert.ok(!(await request('GET', '/projects', undefined, bob.token, bob.org)).some((item) => item.id === project.id));
 await request('POST', `/projects/${project.id}/tasks`, { title: 'Bad assignee', assignedTo: bob.id }, alice.token, alice.org, 400);
 
 const moved = await request('PATCH', `/tasks/${task.id}`, { status: 'in_progress' }, alice.token, alice.org);
@@ -165,6 +181,14 @@ const invite = await invitationToken(bob.email);
 await request('POST', '/invitations/accept', { token: invite }, bob.token, bob.org, 201);
 await request('POST', '/organizations/invites', { email: `unauthorized-${suffix}@taskforge.local` }, bob.token, alice.org, 403);
 await request('PUT', '/integrations/slack', { webhookUrl: 'https://hooks.slack.com/services/a/b/c' }, bob.token, alice.org, 403);
+await request('PATCH', `/projects/${project.id}`, { name: 'Member cannot change owner project' }, bob.token, alice.org, 403);
+await request('DELETE', `/projects/${project.id}`, undefined, bob.token, alice.org, 403);
+await request('DELETE', `/tasks/${task.id}`, undefined, bob.token, alice.org, 403);
+await request('POST', '/billing/checkout-session', { planId: 'pro' }, bob.token, alice.org, 403);
+await request('POST', '/billing/portal-session', undefined, bob.token, alice.org, 403);
+await request('POST', '/billing/checkout-session', { planId: 'invalid' }, alice.token, alice.org, 400);
+assert.equal((await request('GET', '/billing/subscription', undefined, alice.token, alice.org)).organizationId, alice.org);
+assert.equal((await request('GET', '/billing/subscription', undefined, bob.token, bob.org)).organizationId, bob.org);
 
 const socket = io(api.replace(/\/api\/v1$/, ''), {
   auth: { token: bob.token }, transports: ['websocket'], autoConnect: false,
@@ -226,4 +250,4 @@ await request('GET', '/projects', undefined, bob.token, alice.org, 403);
 await request('GET', '/notifications', undefined, bob.token, alice.org, 403);
 await request('PATCH', `/organizations/members/${alice.id}/role`, { role: 'admin' }, bob.token, bob.org, 404);
 
-console.log('Smoke passed: account, invitation, task, member management, permission, and notification tenant workflows');
+console.log('Smoke passed: auth rotation, billing scope, invitation, project, task, member, notification, and WebSocket tenant workflows');
