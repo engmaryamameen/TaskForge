@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import * as argon2 from 'argon2';
-import { createHash, randomBytes } from 'crypto';
+import { createHash, randomBytes, randomInt } from 'crypto';
 import { UsersService } from '../../users/services/users.service';
 import { TokenService } from './token.service';
 import {
@@ -48,6 +48,10 @@ export class AuthService {
     return randomBytes(32).toString('hex');
   }
 
+  private newEmailVerificationCode(): string {
+    return randomInt(0, 10_000_000_000).toString().padStart(10, '0');
+  }
+
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
 
@@ -69,7 +73,7 @@ export class AuthService {
       lastName: dto.lastName.trim(),
     });
 
-    const rawToken = this.newOpaqueToken();
+    const rawToken = this.newEmailVerificationCode();
     const tokenHash = this.hashOpaqueToken(rawToken);
     const expiresAt = new Date(Date.now() + VERIFICATION_TOKEN_TTL_MS);
 
@@ -126,7 +130,7 @@ export class AuthService {
     if (!row) {
       throw new AppError(
         ErrorCodes.VERIFICATION_TOKEN_INVALID,
-        'Invalid verification link.',
+        'Invalid verification code or link.',
         400,
       );
     }
@@ -134,7 +138,7 @@ export class AuthService {
     if (row.expiresAt <= new Date()) {
       throw new AppError(
         ErrorCodes.VERIFICATION_TOKEN_EXPIRED,
-        'This verification link has expired. Request a new one.',
+        'This verification code or link has expired. Request a new one.',
         400,
       );
     }
@@ -143,7 +147,7 @@ export class AuthService {
     if (!user) {
       throw new AppError(
         ErrorCodes.VERIFICATION_TOKEN_INVALID,
-        'Invalid verification link.',
+        'Invalid verification code or link.',
         400,
       );
     }
@@ -209,7 +213,7 @@ export class AuthService {
       return generic;
     }
 
-    const rawToken = this.newOpaqueToken();
+    const rawToken = this.newEmailVerificationCode();
     const tokenHash = this.hashOpaqueToken(rawToken);
     const expiresAt = new Date(Date.now() + VERIFICATION_TOKEN_TTL_MS);
 

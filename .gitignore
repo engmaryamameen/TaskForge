@@ -9,6 +9,7 @@ nginx/certs/*.pem
 
 # Local development secrets
 .env.development
+.env.smtp.local
 frontend/.next-dev/
 UI
 /UI/

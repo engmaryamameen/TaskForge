@@ -26,7 +26,9 @@ npm ci
 npm run dev
 ```
 
-Open [TaskForge](http://localhost:3001) and register a new account. Verification mail appears in [Mailpit](http://localhost:8025). Follow its link to finish registration. The Compose database and inbox are local test services; their fixed development credentials must not be used for a public deployment.
+Open [TaskForge](http://localhost:3001) and register a new account. By default, the verification code appears in [Mailpit](http://localhost:8025). Enter the ten-digit code on the check-email screen. Already-issued verification links remain valid until they expire. The Compose database and inbox are local test services; their fixed development credentials must not be used for a public deployment.
+
+To send real mail locally, create a gitignored `.env.smtp.local` at the repository root with `TASKFORGE_SMTP_HOST`, `TASKFORGE_SMTP_PORT`, `TASKFORGE_SMTP_SECURE`, `TASKFORGE_SMTP_USER`, `TASKFORGE_SMTP_PASS`, and `TASKFORGE_SMTP_FROM` (for example, `TaskForge <verified-sender@example.com>`). Use `true` for port 465 and `false` for port 587. Then run `docker compose --env-file .env.smtp.local up -d --build api worker`. The default Compose command still uses Mailpit, which is required by the automated smoke test. Keep real credentials out of the repository and out of screenshots. Use a sender address accepted by the SMTP provider; otherwise delivery may be rejected or rewritten.
 
 To run the tenant workflow check after the stack starts:
 

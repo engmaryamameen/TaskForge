@@ -1,8 +1,9 @@
-import { IsString, IsNotEmpty, MinLength } from 'class-validator';
+import { IsString, IsNotEmpty, Matches } from 'class-validator';
 
 export class VerifyEmailDto {
   @IsString()
   @IsNotEmpty()
-  @MinLength(32)
+  // Accept existing 64-character links issued before email codes were introduced.
+  @Matches(/^(?:\d{10}|[a-f0-9]{64})$/)
   token: string;
 }
