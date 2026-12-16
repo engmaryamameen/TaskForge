@@ -6,10 +6,21 @@ const api = process.env.TASKFORGE_API_URL ?? 'http://127.0.0.1:3000/api/v1';
 const inbox = process.env.TASKFORGE_MAILPIT_URL ?? 'http://127.0.0.1:8025';
 const suffix = randomUUID().slice(0, 12);
 
+async function timedFetch(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  // A regular timer keeps Node alive while a stalled connection is pending.
+  // AbortSignal.timeout uses an unref timer, which can exit an ESM script with code 13.
+  const timeout = setTimeout(() => controller.abort(new Error(`Timed out after ${timeoutMs}ms: ${url}`)), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function request(method, path, body, token, organizationId, expected = 200) {
-  const response = await fetch(`${api}${path}`, {
+  const response = await timedFetch(`${api}${path}`, {
     method,
-    signal: AbortSignal.timeout(10000),
     headers: {
       ...(body ? { 'content-type': 'application/json' } : {}),
       ...(token ? { authorization: `Bearer ${token}` } : {}),
@@ -25,7 +36,7 @@ async function request(method, path, body, token, organizationId, expected = 200
 async function waitForHealth() {
   for (let attempt = 0; attempt < 60; attempt++) {
     try {
-      const response = await fetch(`${api}/health`, { signal: AbortSignal.timeout(3000) });
+      const response = await timedFetch(`${api}/health`, {}, 3000);
       if (response.ok) return;
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -35,12 +46,12 @@ async function waitForHealth() {
 
 async function verificationToken(email) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const response = await fetch(`${inbox}/api/v1/messages`, { signal: AbortSignal.timeout(10000) });
+    const response = await timedFetch(`${inbox}/api/v1/messages`);
     assert.equal(response.status, 200, 'Mailpit is unavailable');
     const messages = (await response.json()).messages ?? [];
     const message = messages.find((item) => item.To?.some((to) => to.Address === email));
     if (message) {
-      const detail = await (await fetch(`${inbox}/api/v1/message/${message.ID}`, { signal: AbortSignal.timeout(10000) })).json();
+      const detail = await (await timedFetch(`${inbox}/api/v1/message/${message.ID}`)).json();
       const token = detail.Text?.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
       assert.ok(token, `Verification token missing for ${email}`);
       return token;
@@ -52,12 +63,12 @@ async function verificationToken(email) {
 
 async function invitationToken(email) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const messages = (await (await fetch(`${inbox}/api/v1/messages`, { signal: AbortSignal.timeout(10000) })).json()).messages ?? [];
+    const messages = (await (await timedFetch(`${inbox}/api/v1/messages`)).json()).messages ?? [];
     const message = messages.find((item) =>
       item.To?.some((to) => to.Address === email) && item.Subject?.startsWith("You've been invited"),
     );
     if (message) {
-      const detail = await (await fetch(`${inbox}/api/v1/message/${message.ID}`, { signal: AbortSignal.timeout(10000) })).json();
+      const detail = await (await timedFetch(`${inbox}/api/v1/message/${message.ID}`)).json();
       const token = detail.Text?.match(/\/invite\/([a-f0-9]+)/)?.[1];
       assert.ok(token, `Invitation token missing for ${email}`);
       return token;
