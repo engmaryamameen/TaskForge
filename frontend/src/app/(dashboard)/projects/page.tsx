@@ -42,10 +42,8 @@ export default function ProjectsPage() {
   const totalPages = Math.ceil(total / limit);
   const hasProjects = projects && projects.length > 0;
   const isSearching = !!search;
-  const singleColumnComfort = hasProjects && projects!.length === 1;
-
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto w-full max-w-6xl">
       {/* Page header */}
       <header className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-linear-to-br from-white via-white to-primary-50/30 px-6 py-8 shadow-xs sm:px-8">
         <div
@@ -85,14 +83,14 @@ export default function ProjectsPage() {
       </header>
 
       {/* Toolbar */}
-      <div className="mt-8 flex flex-col gap-4 border-b border-neutral-200/70 pb-8 sm:flex-row sm:items-center sm:justify-between">
-        <ProjectFilters search={search} onSearchChange={handleSearchChange} className="sm:flex-1" />
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <ProjectFilters search={search} onSearchChange={handleSearchChange} className="w-full" />
       </div>
 
       {/* Loading */}
       {isLoading && (
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
+        <div className="mt-6 grid grid-cols-1 gap-4">
+          {Array.from({ length: 3 }).map((_, i) => (
             <ProjectCardSkeleton key={i} />
           ))}
         </div>
@@ -107,9 +105,7 @@ export default function ProjectsPage() {
       {/* Grid */}
       {!isLoading && !isError && hasProjects && (
         <>
-          <div
-            className={`mt-8 grid grid-cols-1 gap-5 ${singleColumnComfort ? 'mx-auto max-w-xl' : 'sm:grid-cols-2 xl:grid-cols-3'}`}
-          >
+          <div className="mt-6 grid grid-cols-1 gap-4">
             {projects!.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
