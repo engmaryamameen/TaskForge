@@ -16,6 +16,7 @@
     "lint": "eslint \"{src,test}/**/*.ts\" --fix",
     "lint:check": "eslint \"{src,test}/**/*.ts\"",
     "test": "node scripts/smoke-tenancy.mjs",
+    "demo:seed:local": "node scripts/seed-local-demo.mjs",
     "test:integrations": "node scripts/verify-integrations.cjs",
     "ci:local": "npm run lint:check && npm audit --audit-level=high && npm run test:integrations && npm test && npm run build && node scripts/verify-build.mjs",
     "test:watch": "jest --watch",
