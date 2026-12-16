@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useCreateTask, useUpdateTask } from '@/features/tasks/hooks/useTasks';
 import { useOrgMembers } from '@/features/organizations/hooks/useOrganizations';
 import { useProjects } from '@/features/projects/hooks/useProjects';
@@ -13,6 +14,8 @@ import { Select } from '@/components/ui/select';
 import { TaskStatus, TaskPriority } from '@/types';
 import type { Task } from '@/types';
 import { formatTaskStatus, formatTaskPriority } from '@/lib/utils';
+import { useOrgWorkspaceContext } from '@/features/organizations/hooks/useOrgWorkspaceContext';
+import { integrationsApi } from '@/lib/api/integrations.api';
 
 /** Sentinel value for project dropdown — closes task modal and opens create-project flow */
 export const TASK_MODAL_CREATE_PROJECT_VALUE = '__tf_create_project__';
@@ -32,6 +35,7 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
   const updateTask = useUpdateTask();
   const { data: members } = useOrgMembers();
   const { data: projectsData } = useProjects();
+  const { currentOrganizationId, hasValidOrgContext } = useOrgWorkspaceContext();
   const projects = projectsData?.data;
 
   const projectSelectOptions = useMemo(() => {
@@ -55,6 +59,29 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
   const [selectedProjectId, setSelectedProjectId] = useState(projectId || task?.projectId || '');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [githubIssueUrl, setGithubIssueUrl] = useState('');
+  const [githubRepository, setGithubRepository] = useState('');
+  const { data: githubStatus } = useQuery({
+    queryKey: ['integrations', 'github', currentOrganizationId],
+    queryFn: () => integrationsApi.githubStatus().then((response) => response.data.data!),
+    enabled: isOpen && hasValidOrgContext,
+    retry: false,
+  });
+  const { data: githubRepositories, isError: repositoriesError } = useQuery({
+    queryKey: ['integrations', 'github', 'repositories', currentOrganizationId],
+    queryFn: () => integrationsApi.githubRepositories().then((response) => response.data.data!),
+    enabled: isOpen && hasValidOrgContext && !!githubStatus?.connected,
+    retry: false,
+  });
+  const { data: githubIssues, isLoading: issuesLoading, isError: issuesError } = useQuery({
+    queryKey: ['integrations', 'github', 'issues', currentOrganizationId, githubRepository],
+    queryFn: () => {
+      const [owner, repo] = githubRepository.split('/');
+      return integrationsApi.githubIssues(owner, repo).then((response) => response.data.data!);
+    },
+    enabled: isOpen && !!githubStatus?.connected && !!githubRepository,
+    retry: false,
+  });
   const [status, setStatus] = useState<TaskStatus>(TaskStatus.TODO);
   const [priority, setPriority] = useState<TaskPriority>(TaskPriority.MEDIUM);
   const [assignedTo, setAssignedTo] = useState('');
@@ -65,6 +92,8 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
       setSelectedProjectId(projectId || task?.projectId || '');
       setTitle(task?.title || '');
       setDescription(task?.description || '');
+      setGithubIssueUrl(task?.githubIssueUrl || '');
+      setGithubRepository('');
       setStatus(task?.status || defaultStatus || TaskStatus.TODO);
       setPriority(task?.priority || TaskPriority.MEDIUM);
       setAssignedTo(task?.assignedTo || '');
@@ -84,6 +113,7 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
           payload: {
             title: trimmedTitle,
             description: description.trim() || undefined,
+            githubIssueUrl: githubIssueUrl.trim() || null,
             status,
             priority,
             assignedTo: assignedTo ? assignedTo : null,
@@ -100,6 +130,7 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
           payload: {
             title: trimmedTitle,
             description: description.trim() || undefined,
+            githubIssueUrl: githubIssueUrl.trim() || undefined,
             status,
             priority,
             assignedTo: assignedTo || undefined,
@@ -168,6 +199,39 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
+        />
+
+        {githubStatus?.connected && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Select
+              id="task-github-repository"
+              label="GitHub repository"
+              value={githubRepository}
+              onChange={(value) => { setGithubRepository(value); setGithubIssueUrl(''); }}
+              placeholder="Choose a repository"
+              options={(githubRepositories ?? []).map((repository) => ({ value: repository.fullName, label: repository.fullName }))}
+            />
+            <Select
+              id="task-github-picker"
+              label="Issue"
+              value={githubIssues?.find((issue) => issue.url === githubIssueUrl)?.url ?? ''}
+              onChange={setGithubIssueUrl}
+              disabled={!githubRepository || issuesLoading || issuesError}
+              placeholder={issuesLoading ? 'Loading issues…' : 'Choose an issue'}
+              options={(githubIssues ?? []).map((issue) => ({ value: issue.url, label: `#${issue.number} ${issue.title}` }))}
+            />
+            {repositoriesError && <p className="text-xs text-red-700 sm:col-span-2">Repositories could not be loaded. Reconnect GitHub in settings.</p>}
+            {issuesError && <p className="text-xs text-red-700 sm:col-span-2">Issues could not be loaded for this repository.</p>}
+          </div>
+        )}
+        <Input
+          id="task-github-issue"
+          label={githubStatus?.connected ? 'Or paste an issue URL' : 'Public GitHub issue URL (optional)'}
+          type="url"
+          value={githubIssueUrl}
+          onChange={(e) => setGithubIssueUrl(e.target.value)}
+          placeholder="https://github.com/owner/repo/issues/123"
+          pattern="https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/[1-9][0-9]*/?"
         />
 
         <div className="grid grid-cols-2 gap-4">

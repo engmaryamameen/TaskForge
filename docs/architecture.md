@@ -2,6 +2,10 @@
 
 This guide describes the checked-out application and its verified local behavior as of 16 December 2026. It does not certify the public deployment.
 
+The public landing page retrieves review previews from `showcase_reviews` through `GET /api/v1/showcase/reviews` with `page` and `pageSize` query parameters. The homepage rotates public reviews through five visible positions on desktop and `/reviews` pages through the rest. Fresh installs contain no reviews: schema migrations do not insert fictional feedback or accounts. Older local development databases may retain `is_sample=true` rows from prior testing; the API and UI label those as samples. A verified, signed-in user can submit one review with explicit publication consent through `POST /api/v1/showcase/reviews`; a unique submitter index enforces that limit. Submissions remain pending. Real reviews require both `approved_at` and `consent_recorded_at` before the public API returns them. This endpoint returns only curated display fields. A moderator interface and real customer feedback are not yet available.
+
+The plans section reads `GET /api/v1/billing/plans`, a public catalog of plan names, prices, and capacity limits from the `plans` table. Billing plans are product configuration seeded by the older billing migration, not demo accounts or testimonials. Paid upgrade checkout is not offered from the public page until the complete user flow is available. Projects and tasks remain accessible regardless of age. The organization-scoped activity API limits change history to 3 months on Free and 6 months on Pro; Enterprise has no time cutoff. The rows are retained so an upgrade can reveal older history. New project and task events include full current business-field snapshots; older events created before that change may have partial snapshots.
+
 ## Runtime map
 
 ```mermaid
@@ -37,7 +41,7 @@ BullMQ processes activity and notification work in a separate worker. Socket.IO 
 
 ## Billing boundary
 
-The repository currently has Stripe checkout, portal, and webhook code, but no verified sandbox transaction in this audit. Free workspaces can run without Stripe keys; paid checkout fails closed when Stripe is not configured. Safepay is requested but not yet implemented. A correct dual-provider design must persist provider identity and a pending checkout reference, verify each provider's webhook against its raw body, deduplicate events, and grant entitlements only after a verified payment event. A browser redirect is display feedback only.
+The repository has Stripe checkout, portal, and webhook code. Its test API key and one monthly Pro price were verified against the signed-in sandbox account, but no checkout or webhook transaction has been completed. Free workspaces run without Stripe keys; paid checkout fails closed when Stripe is not configured. Safepay's sandbox API key can mint a test auth token, but subscriptions, a public webhook endpoint, and a verified webhook secret are not yet configured. A correct dual-provider design must persist provider identity and a pending checkout reference, verify each provider's webhook against its raw body, deduplicate events, and grant entitlements only after a verified payment event. A browser redirect is display feedback only.
 
 ## Deployment and operations
 
@@ -53,3 +57,8 @@ Secrets must be set in the deployment environment. The Compose JWT and database 
 4. Verify provider webhooks in sandbox, including duplicates, bad signatures, delayed events, and cancellation.
 5. Deploy a preview, inspect logs for secret leakage, and verify safe sample data.
 6. Require passing CI and human PR review before merging into `main`.
+# External connections
+
+The GitHub App connection is scoped to one TaskForge user and organization. Its OAuth state and PKCE verifier live in Redis for ten minutes and are consumed once. The callback rechecks organization membership before encrypting access and refresh tokens in PostgreSQL. The repository picker uses the GitHub App installations visible to the connected user; issue fetches use that user's token. A validated public issue URL remains available as a fallback. GitHub App registration and live installation are still required before this flow is usable outside mock tests.
+
+Workspace admins may connect a Slack incoming webhook in Settings. The URL is restricted to `hooks.slack.com`, encrypted with `INTEGRATIONS_ENCRYPTION_KEY`, and never returned by the API. Task domain events enqueue small, organization-scoped jobs; the separate worker loads the matching organization’s connection and posts the task title and status. Queue attempts use exponential backoff. Slack delivery can be duplicated if Slack accepts a message but the worker loses its acknowledgment before marking the job complete; it is not an exactly-once protocol.

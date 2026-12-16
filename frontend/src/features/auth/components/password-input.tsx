@@ -1,7 +1,6 @@
 'use client';
 
 import { forwardRef, useId, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
 
 type PasswordInputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
@@ -66,11 +65,12 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           <button
             type="button"
             disabled={disabled}
-            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-neutral-500 transition hover:text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 disabled:opacity-50"
+            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-[#657A83] transition-colors hover:text-[#187E74] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#54BCAD] disabled:opacity-50"
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? 'Hide password' : toggleSrLabel}
+            aria-pressed={visible}
           >
-            {visible ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+            <span className={`auth-password-eye ${visible ? 'auth-password-eye--hidden' : ''}`} aria-hidden="true" />
           </button>
         </div>
         {(error || hint) && (

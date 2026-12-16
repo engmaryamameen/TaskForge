@@ -67,6 +67,15 @@ export class TasksController {
   }
 
   @OrgScoped()
+  @Get('tasks/:id/github-issue')
+  async getGithubIssue(
+    @CurrentUser() user: RequestContext,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.tasksService.getGithubIssue(id, user.organizationId!, user.userId);
+  }
+
+  @OrgScoped()
   @Patch('tasks/:id')
   async update(
     @CurrentUser() user: RequestContext,

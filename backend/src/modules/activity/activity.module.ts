@@ -5,9 +5,10 @@ import { ActivityService } from './services/activity.service';
 import { ActivityRepository } from './repositories/activity.repository';
 import { ActivityListener } from './listeners/activity.listener';
 import { Activity } from './entities/activity.entity';
+import { BillingModule } from '../billing/billing.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Activity])],
+  imports: [TypeOrmModule.forFeature([Activity]), BillingModule],
   controllers: [ActivityController],
   providers: [ActivityService, ActivityRepository, ActivityListener],
   exports: [ActivityService],

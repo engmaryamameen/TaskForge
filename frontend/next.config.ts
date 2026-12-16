@@ -8,6 +8,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Pin tracing to this app so Vercel/monorepo builds do not pick a parent lockfile as the workspace root.
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  // Keep the live preview independent from production builds. Next otherwise
+  // removes the dev server's CSS chunks while `next build` rewrites `.next`.
+  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
 };
 
 export default nextConfig;

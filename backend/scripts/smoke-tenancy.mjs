@@ -83,18 +83,49 @@ async function user(label) {
 }
 
 await waitForHealth();
+const publicReviews = await request('GET', '/showcase/reviews?page=1&pageSize=5');
+assert.ok(Array.isArray(publicReviews));
+assert.ok(publicReviews.every((review) => ['planning', 'collaboration', 'delivery'].includes(review.reviewType)));
+const reviewPage = await request('GET', '/showcase/reviews?page=2&pageSize=2');
+assert.ok(Array.isArray(reviewPage));
+await request('GET', '/showcase/reviews?page=0&pageSize=2', undefined, undefined, undefined, 400);
+await request('GET', '/showcase/reviews?page=1&pageSize=30', undefined, undefined, undefined, 400);
+assert.ok(publicReviews.every((review) => !('email' in review) && !('organizationId' in review)));
 const alice = await user('alice');
 const bob = await user('bob');
 assert.notEqual(alice.org, bob.org);
 
+const reviewSubmission = { reviewType: 'planning', headline: 'A clearer weekly handoff', quote: 'The team can check the latest task owner and decision in one place before our weekly handoff.', reviewerTitle: 'Project lead', consentToPublish: true };
+const submittedReview = await request('POST', '/showcase/reviews', reviewSubmission, alice.token, alice.org, 201);
+assert.equal(submittedReview.status, 'pending');
+await request('POST', '/showcase/reviews', reviewSubmission, alice.token, alice.org, 409);
+await request('POST', '/showcase/reviews', { ...reviewSubmission, consentToPublish: false }, bob.token, bob.org, 400);
+const publicReviewsAfterSubmission = await request('GET', '/showcase/reviews?page=1&pageSize=12');
+assert.ok(publicReviewsAfterSubmission.every((review) => review.headline !== reviewSubmission.headline));
+
 const project = await request('POST', '/projects', { name: `Isolation ${suffix}` }, alice.token, alice.org, 201);
 const task = await request('POST', `/projects/${project.id}/tasks`, { title: 'Tenant boundary' }, alice.token, alice.org, 201);
+const linked = await request('PATCH', `/tasks/${task.id}`, {
+  githubIssueUrl: 'https://github.com/engmaryamameen/TaskForge/issues/1',
+}, alice.token, alice.org);
+assert.equal(linked.githubIssueUrl, 'https://github.com/engmaryamameen/TaskForge/issues/1');
+await request('PATCH', `/tasks/${task.id}`, { githubIssueUrl: 'https://github.com.evil.example/owner/repo/issues/1' }, alice.token, alice.org, 400);
+assert.equal((await request('GET', '/integrations/slack', undefined, alice.token, alice.org)).connected, false);
+const githubConnection = await request('GET', '/integrations/github', undefined, alice.token, alice.org);
+assert.equal(githubConnection.connected, false);
+await request('GET', '/integrations/github/repositories', undefined, alice.token, alice.org, 400);
+if (!githubConnection.configured) await request('POST', '/integrations/github/start', undefined, alice.token, alice.org, 503);
+await request('PUT', '/integrations/slack', { webhookUrl: 'http://127.0.0.1/internal' }, alice.token, alice.org, 400);
 assert.equal((await request('GET', `/projects/${project.id}`, undefined, alice.token, alice.org)).id, project.id);
 assert.equal((await request('GET', `/tasks/${task.id}`, undefined, alice.token, alice.org)).id, task.id);
 
 await request('GET', `/projects/${project.id}`, undefined, bob.token, bob.org, 404);
 await request('PATCH', `/projects/${project.id}`, { name: 'Intrusion' }, bob.token, bob.org, 404);
 await request('GET', `/tasks/${task.id}`, undefined, bob.token, bob.org, 404);
+await request('GET', `/tasks/${task.id}/github-issue`, undefined, bob.token, bob.org, 404);
+await request('GET', '/integrations/slack', undefined, bob.token, alice.org, 403);
+await request('GET', '/integrations/github', undefined, bob.token, alice.org, 403);
+await request('POST', '/integrations/github/start', undefined, bob.token, alice.org, 403);
 await request('PATCH', `/tasks/${task.id}`, { status: 'done' }, bob.token, bob.org, 404);
 await request('DELETE', `/tasks/${task.id}`, undefined, bob.token, bob.org, 404);
 await request('POST', `/projects/${project.id}/tasks`, { title: 'Intrusion' }, bob.token, bob.org, 404);
@@ -102,6 +133,14 @@ await request('GET', '/projects', undefined, bob.token, alice.org, 403);
 await request('POST', `/projects/${project.id}/tasks`, { title: 'Bad assignee', assignedTo: bob.id }, alice.token, alice.org, 400);
 
 const moved = await request('PATCH', `/tasks/${task.id}`, { status: 'in_progress' }, alice.token, alice.org);
+let taskHistory = [];
+for (let attempt = 0; attempt < 12; attempt++) {
+  taskHistory = await request('GET', `/activity?entityType=task&entityId=${task.id}`, undefined, alice.token, alice.org);
+  if (taskHistory.some((entry) => entry.payload?.snapshot?.status === 'in_progress')) break;
+  await new Promise((resolve) => setTimeout(resolve, 100));
+}
+assert.ok(taskHistory.some((entry) => entry.payload?.snapshot?.status === 'in_progress'), 'task change history should store the new state');
+assert.deepEqual(await request('GET', `/activity?entityType=task&entityId=${task.id}`, undefined, bob.token, bob.org), [], 'another organization cannot read task history');
 assert.equal(moved.status, 'in_progress');
 
 const invited = await request('POST', '/organizations/invites', { email: bob.email, role: 'member' }, alice.token, alice.org, 201);
@@ -109,6 +148,7 @@ assert.equal(invited.emailSent, true);
 const invite = await invitationToken(bob.email);
 await request('POST', '/invitations/accept', { token: invite }, bob.token, bob.org, 201);
 await request('POST', '/organizations/invites', { email: `unauthorized-${suffix}@taskforge.local` }, bob.token, alice.org, 403);
+await request('PUT', '/integrations/slack', { webhookUrl: 'https://hooks.slack.com/services/a/b/c' }, bob.token, alice.org, 403);
 
 const socket = io(api.replace(/\/api\/v1$/, ''), {
   auth: { token: bob.token }, transports: ['websocket'], autoConnect: false,

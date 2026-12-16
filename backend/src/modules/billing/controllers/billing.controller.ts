@@ -9,6 +9,7 @@ import { OrgScoped } from '../../../common/decorators/org-scoped.decorator';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { RequestContext } from '../../../shared/interfaces';
 import { Role } from '../../../shared/enums';
+import { Public } from '../../../common/decorators/public.decorator';
 
 @Controller('billing')
 export class BillingController {
@@ -19,7 +20,7 @@ export class BillingController {
     private readonly planRepository: PlanRepository,
   ) {}
 
-  @OrgScoped()
+  @Public()
   @Get('plans')
   async listPlans() {
     return this.planRepository.findAll();

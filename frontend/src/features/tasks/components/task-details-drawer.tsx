@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { tasksApi } from '@/lib/api/tasks.api';
+import { useOrgWorkspaceContext } from '@/features/organizations/hooks/useOrgWorkspaceContext';
 import { useOrgMembers } from '@/features/organizations/hooks/useOrganizations';
 import { useProjects } from '@/features/projects/hooks/useProjects';
 import type { Task, Membership, Project } from '@/types';
@@ -63,7 +66,16 @@ export function TaskDetailsDrawer({
 }: TaskDetailsDrawerProps) {
   const { data: members } = useOrgMembers();
   const { data: projectsData } = useProjects();
+  const { currentOrganizationId, hasValidOrgContext } = useOrgWorkspaceContext();
   const projects = projectsData?.data;
+
+  const { data: githubIssue, isLoading: githubIssueLoading } = useQuery({
+    queryKey: ['github-issue', currentOrganizationId, task?.id, task?.githubIssueUrl],
+    queryFn: () => tasksApi.getGithubIssue(task!.id).then((response) => response.data.data!),
+    enabled: isOpen && hasValidOrgContext && !!task?.githubIssueUrl,
+    staleTime: 60_000,
+    retry: false,
+  });
 
   /** Keeps content mounted while exit animation runs after parent clears `task`. */
   const [panelTask, setPanelTask] = useState<Task | null>(null);
@@ -213,6 +225,23 @@ export function TaskDetailsDrawer({
                 </p>
               )}
             </section>
+
+            {panelTask.githubIssueUrl && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues\/[1-9][0-9]*\/?$/.test(panelTask.githubIssueUrl) && (
+              <section>
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">Linked issue</h3>
+                <a href={panelTask.githubIssueUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 max-w-full items-center rounded-xl border border-neutral-200 bg-white px-4 text-sm font-semibold text-primary-700 underline-offset-4 hover:underline focus-visible:underline">
+                  <span className="truncate">Open GitHub issue</span><span className="ml-2" aria-hidden="true">↗</span>
+                </a>
+                {githubIssueLoading && <p className="mt-2 text-xs text-neutral-500">Checking issue status…</p>}
+                {githubIssue?.available && (
+                  <p className="mt-2 text-sm text-neutral-600">
+                    <span className="font-semibold text-neutral-800">#{githubIssue.number} · {githubIssue.state}</span>
+                    <span className="block truncate">{githubIssue.title}</span>
+                  </p>
+                )}
+                {githubIssue && !githubIssue.available && <p className="mt-2 text-xs text-neutral-500">Status unavailable. The issue may be private.</p>}
+              </section>
+            )}
 
             {/* Metadata */}
             <section>

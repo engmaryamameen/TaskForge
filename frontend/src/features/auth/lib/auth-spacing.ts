@@ -8,7 +8,7 @@
 export const AUTH_PAGE_TITLE =
   'text-left text-[1.8rem] font-semibold leading-tight tracking-[-0.045em] text-[#112337] sm:text-[2rem]';
 
-export const AUTH_PAGE_SUBTITLE = 'mt-3 text-left text-[15px] leading-relaxed text-neutral-500';
+export const AUTH_PAGE_SUBTITLE = 'text-left text-[14px] leading-relaxed text-neutral-500';
 
 /** Wraps h1 + subtitle (+ optional banner). Space before form/errors. */
 export const AUTH_HEADER_SECTION = 'mb-7 text-left';
@@ -33,13 +33,13 @@ export const AUTH_PAGE_TITLE_SECONDARY =
 
 /** Keep all form guidance in normal document flow so it cannot sit behind the action. */
 export const AUTH_MOBILE_SCROLL_COLUMN =
-  'flex flex-col lg:flex-none';
+  'flex flex-1 flex-col lg:flex-none';
 
 /** Mobile primary action follows the content and scrolls with it. */
 export const AUTH_MOBILE_PRIMARY_DOCK =
-  'mt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden';
+  'mt-auto pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden';
 
-export const AUTH_MOBILE_DOCK_INNER = 'mx-auto w-full max-w-[430px]';
+export const AUTH_MOBILE_DOCK_INNER = 'w-full';
 
 /** Desktop-only primary submit (paired with dock duplicate on mobile) */
 export const AUTH_DESKTOP_SUBMIT =

@@ -37,6 +37,8 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { BillingModule } from './modules/billing/billing.module';
 import { MailModule } from './modules/mail/mail.module';
 import { HealthModule } from './modules/health/health.module';
+import { IntegrationsModule } from './modules/integrations/integrations.module';
+import { ShowcaseModule } from './modules/showcase/showcase.module';
 import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
 
 @Module({
@@ -103,6 +105,8 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
     ActivityModule,
     RealtimeModule,
     NotificationsModule,
+    IntegrationsModule,
+    ShowcaseModule,
     BillingModule,
     MailModule,
 
@@ -112,8 +116,8 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
   providers: [
     { provide: ThrottlerStorage, useClass: ThrottlerRedisStorage },
     // Global guards — execution order follows registration order
-    { provide: APP_GUARD, useClass: CustomThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: CustomThrottlerGuard },
     { provide: APP_GUARD, useClass: OrgMembershipGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],

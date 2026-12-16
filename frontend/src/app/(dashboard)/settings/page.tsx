@@ -8,6 +8,7 @@ import { ProfileSettingsForm } from '@/features/settings/components/profile-sett
 import { WorkspaceSettingsCard } from '@/features/settings/components/workspace-settings-card';
 import { SecuritySettingsCard } from '@/features/settings/components/security-settings-card';
 import { useCurrentOrgRole } from '@/features/organizations/hooks/useOrganizations';
+import { ConnectionsSettingsCard } from '@/features/settings/components/connections-settings-card';
 
 export default function SettingsPage() {
   const user = useAuthStore((s) => s.user);
@@ -35,6 +36,8 @@ export default function SettingsPage() {
           isActiveWorkspace
         />
       )}
+
+      {org && <div id="connections" className="scroll-mt-24"><ConnectionsSettingsCard currentRole={currentRole} /></div>}
 
       {user && <SecuritySettingsCard user={user} />}
     </div>

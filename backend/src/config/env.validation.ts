@@ -35,6 +35,10 @@ export const envValidationSchema = Joi.object({
   STRIPE_PRICE_ID_PRO: Joi.string().optional().allow(''),
   STRIPE_PRICE_ID_ENTERPRISE: Joi.string().optional().allow(''),
   FRONTEND_URL: Joi.string().default('http://localhost:3001'),
+  INTEGRATIONS_ENCRYPTION_KEY: Joi.string().pattern(/^[a-fA-F0-9]{64}$/).optional().allow(''),
+  GITHUB_APP_CLIENT_ID: Joi.string().optional().allow(''),
+  GITHUB_APP_CLIENT_SECRET: Joi.string().optional().allow(''),
+  GITHUB_APP_CALLBACK_URL: Joi.string().uri().optional().allow(''),
 
   // Email (SMTP) — env vars are strings; mail.config uses SMTP_SECURE === 'true'
   SMTP_ENABLED: Joi.string().valid('true', 'false').optional().default('false'),

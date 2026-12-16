@@ -2,7 +2,7 @@
 
 import { useMemo, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useActivity } from '@/features/activity/hooks/useActivity';
+import { useActivityHistory } from '@/features/activity/hooks/useActivity';
 import { useOrgMembers } from '@/features/organizations/hooks/useOrganizations';
 import { useAuthStore } from '@/store/auth.store';
 import {
@@ -61,7 +61,7 @@ export default function ActivityPage() {
     [router, searchParams],
   );
 
-  const { data, isLoading, isError, refetch } = useActivity({ limit: 100 });
+  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useActivityHistory();
 
   const nameByUserId = useMemo(() => {
     const m = new Map<string, string>();
@@ -79,7 +79,7 @@ export default function ActivityPage() {
     return m;
   }, [user, members]);
 
-  const activities = data?.data;
+  const activities = useMemo(() => data?.pages.flatMap((page) => page.data ?? []), [data]);
   const filtered = useMemo(() => {
     if (!activities || !user) return [];
     return filterActivities(activities, tab, user.id);
@@ -172,6 +172,7 @@ export default function ActivityPage() {
           ))}
         </div>
       )}
+      {hasNextPage && <div className="mt-8 flex justify-center"><button type="button" onClick={() => fetchNextPage()} disabled={isFetchingNextPage} className="min-h-11 cursor-pointer rounded-full border border-neutral-300 px-6 text-sm font-semibold text-neutral-800 transition-colors hover:border-teal-600 hover:text-teal-700 disabled:cursor-wait">{isFetchingNextPage ? 'Loading history…' : 'Load older history'}</button></div>}
     </div>
   );
 }

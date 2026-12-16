@@ -42,6 +42,9 @@ export class Task {
   @Column({ type: 'text', nullable: true })
   description: string | null;
 
+  @Column({ name: 'github_issue_url', type: 'varchar', length: 500, nullable: true })
+  githubIssueUrl: string | null;
+
   @Column({ default: 'todo' })
   status: string;
 
