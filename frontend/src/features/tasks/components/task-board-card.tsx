@@ -5,7 +5,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Task } from '@/types';
 import { TaskPriority, TaskStatus } from '@/types';
-import { formatTaskPriority } from '@/lib/utils';
+import { formatTaskPriority, formatTaskStatus } from '@/lib/utils';
 import { getTaskDueLabel } from '@/features/tasks/lib/due-date-label';
 import { assigneeSelectOptions } from '@/features/tasks/lib/assignee-select-options';
 import { useOrgMembers } from '@/features/organizations/hooks/useOrganizations';
@@ -13,6 +13,7 @@ import { useUpdateTask } from '@/features/tasks/hooks/useTasks';
 import { Badge } from '@/components/ui/badge';
 import { Select } from '@/components/ui/select';
 import { IconMenu } from '@/components/icons';
+import { useToast } from '@/components/toast/toast-provider';
 
 interface TaskBoardCardProps {
   task: Task;
@@ -29,6 +30,7 @@ const PRIORITY_CONFIG: Record<TaskPriority, { variant: 'urgent' | 'high' | 'medi
 
 export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProps) {
   const updateTask = useUpdateTask();
+  const toast = useToast();
   const { data: members } = useOrgMembers();
   const assigneeOptions = useMemo(() => assigneeSelectOptions(members), [members]);
 
@@ -62,6 +64,13 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
     updateTask.mutate({ id: task.id, payload: { assignedTo: next } });
   }
 
+  function handleStatusChange(status: string) {
+    if (status === task.status) return;
+    updateTask.mutate({ id: task.id, payload: { status: status as TaskStatus } }, {
+      onError: () => toast.error({ title: 'Could not move task', description: 'Check your connection and try again.' }),
+    });
+  }
+
   return (
     <div
       ref={setNodeRef}
@@ -75,7 +84,7 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
       <div className="flex gap-0">
         <button
           type="button"
-          className="shrink-0 cursor-grab touch-none rounded-l-lg border-r border-neutral-100 px-1.5 py-3 text-neutral-300 hover:bg-neutral-50 active:cursor-grabbing"
+          className="hidden shrink-0 cursor-grab touch-none rounded-l-lg border-r border-neutral-100 px-1.5 py-3 text-neutral-300 hover:bg-neutral-50 active:cursor-grabbing md:block"
           aria-label="Drag to move task"
           {...attributes}
           {...listeners}
@@ -108,22 +117,35 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
           </button>
 
           <div
-            className="border-t border-neutral-100 px-2 pb-2.5 pt-1"
+            className="grid grid-cols-2 gap-2 border-t border-neutral-100 px-2 pb-2.5 pt-2 md:block md:pt-1"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
-              Assignee
-            </p>
-            <Select
-              id={`board-${task.id}-assignee`}
-              value={task.assignedTo ?? ''}
-              onChange={handleAssigneeChange}
-              options={assigneeOptions}
-              size="sm"
-              placeholder="Unassigned"
-              triggerClassName="cursor-pointer w-full max-w-full border-neutral-200 bg-neutral-50/90 text-left text-[11px] font-semibold normal-case tracking-normal text-neutral-800"
-            />
+            <div className="md:hidden">
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-400">Move to</p>
+              <Select
+                id={`board-${task.id}-status`}
+                value={task.status}
+                onChange={handleStatusChange}
+                options={Object.values(TaskStatus).map((status) => ({ value: status, label: formatTaskStatus(status) }))}
+                size="sm"
+                triggerClassName="w-full min-h-11 cursor-pointer border-neutral-200 bg-neutral-50 text-left text-xs font-semibold text-neutral-800"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
+                Assignee
+              </p>
+              <Select
+                id={`board-${task.id}-assignee`}
+                value={task.assignedTo ?? ''}
+                onChange={handleAssigneeChange}
+                options={assigneeOptions}
+                size="sm"
+                placeholder="Unassigned"
+                triggerClassName="cursor-pointer w-full max-w-full border-neutral-200 bg-neutral-50/90 text-left text-[11px] font-semibold normal-case tracking-normal text-neutral-800"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -134,7 +156,7 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
           e.stopPropagation();
           onEdit(task);
         }}
-        className="w-full cursor-pointer rounded-b-lg border-t border-neutral-100 py-1.5 text-[11px] text-neutral-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-neutral-50 hover:text-neutral-700"
+        className="w-full cursor-pointer rounded-b-lg border-t border-neutral-100 py-2.5 text-xs font-medium text-primary-700 transition-colors hover:bg-neutral-50 md:py-1.5 md:text-[11px] md:text-neutral-400 md:opacity-0 md:transition-opacity md:group-hover:opacity-100 md:hover:text-neutral-700"
       >
         Edit task
       </button>
