@@ -40,6 +40,7 @@ type ShowcaseReview = {
 };
 
 type PublicPlan = { id: string; name: string; priceMonthly: number; maxMembers: number; maxProjects: number };
+type BillingAvailability = { stripe: boolean; safepay: boolean };
 
 function reviewPosition(index: number, active: number, total: number) {
   const distance = (index - active + total) % total;
@@ -59,6 +60,7 @@ export default function HomePage() {
   const [reviewsState, setReviewsState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   const [plans, setPlans] = useState<PublicPlan[]>([]);
   const [plansState, setPlansState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const [billingAvailability, setBillingAvailability] = useState<BillingAvailability | null>(null);
   const [activeReview, setActiveReview] = useState(0);
   const reviewTouchStart = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -76,6 +78,10 @@ export default function HomePage() {
       .then((response) => { if (!response.ok) throw new Error('Plans unavailable'); return response.json() as Promise<{ success: boolean; data: PublicPlan[] }>; })
       .then((payload) => { if (!Array.isArray(payload.data) || payload.data.length === 0) throw new Error('Invalid plan catalog'); setPlans(payload.data); setPlansState('ready'); })
       .catch((error: unknown) => { if (!(error instanceof DOMException && error.name === 'AbortError')) setPlansState('unavailable'); });
+    fetch(`${apiBase}/api/v1/billing/availability`, { signal: controller.signal })
+      .then((response) => { if (!response.ok) throw new Error('Billing availability unavailable'); return response.json() as Promise<{ data: BillingAvailability }>; })
+      .then((payload) => setBillingAvailability(payload.data))
+      .catch(() => setBillingAvailability(null));
     return () => controller.abort();
   }, []);
 
@@ -327,9 +333,9 @@ export default function HomePage() {
                 <div className="public-plan-mark" aria-hidden="true"><span className={`public-plan-mark-symbol public-plan-mark-symbol--${plan.id}`} /></div>
                 <h3 className="public-plan-name">{plan.name}</h3>
                 <p className="public-plan-price"><strong>${(plan.priceMonthly / 100).toFixed(0)}</strong><span> / month</span></p>
-                <p className="public-plan-billing">{plan.id === 'free' ? 'Free to start' : 'Paid plan · checkout coming soon'}</p>
+                <p className="public-plan-billing">{plan.id === 'free' ? 'Free to start' : billingAvailability?.stripe ? 'Secure checkout with Stripe' : 'Paid checkout is being prepared'}</p>
                 <ul className="public-plan-features"><li>Up to {plan.maxMembers} members</li><li>Up to {plan.maxProjects} projects</li><li>{plan.id === 'enterprise' ? 'Complete project and task change history' : `${plan.id === 'pro' ? '6' : '3'} months of project and task change history`}</li><li>Projects, boards, and notifications</li></ul>
-                <div className="public-plan-bottom">{plan.id === 'free' ? <Link href="/register" className="public-primary-button public-plan-button">Get started<span aria-hidden="true" className="public-arrow-icon" /></Link> : <span className="public-plan-unavailable">Checkout coming soon</span>}</div>
+                <div className="public-plan-bottom">{plan.id === 'free' ? <Link href="/register" className="public-primary-button public-plan-button">Get started<span aria-hidden="true" className="public-arrow-icon" /></Link> : billingAvailability?.stripe ? <Link href={`/login?redirect=${encodeURIComponent(`/billing?plan=${plan.id}`)}`} className="public-primary-button public-plan-button">Choose {plan.name}<span aria-hidden="true" className="public-arrow-icon" /></Link> : <span className="public-plan-unavailable">Checkout unavailable</span>}</div>
               </article>)}
             </div>}
           </div>
