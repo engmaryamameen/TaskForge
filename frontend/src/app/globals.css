@@ -1337,3 +1337,20 @@
   .dashboard-reveal > section,
   .dashboard-reveal > div { transition: none; }
 }
+
+.dashboard-project-progress { position: relative; overflow: hidden; }
+.dashboard-project-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .3) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: dashboard-project-shimmer 3.6s ease-in-out 1s infinite;
+}
+@keyframes dashboard-project-shimmer {
+  0%, 18% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-project-progress::after { animation: none; }
+}

@@ -379,7 +379,7 @@ export function OperationalDashboard({
                         </span>
                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`${p.name} completion`} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
                           <div
-                            className="h-full rounded-full bg-[#1F7A6E] transition-[width] duration-500"
+                            className={`h-full rounded-full bg-[#1F7A6E] transition-[width] duration-500 ${progress > 0 && progress < 100 ? "dashboard-project-progress" : ""}`}
                             style={{ width: `${progress}%` }}
                           />
                         </div>
