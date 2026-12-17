@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
-import { Manrope } from 'next/font/google';
+import { Roboto, Sora } from 'next/font/google';
 import { Providers } from './providers';
 import './globals.css';
 
-const manrope = Manrope({
+const roboto = Roboto({
   subsets: ['latin'],
-  variable: '--font-manrope',
+  variable: '--font-roboto',
+  display: 'swap',
+});
+
+const sora = Sora({
+  subsets: ['latin'],
+  variable: '--font-sora',
   display: 'swap',
 });
 
@@ -20,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${roboto.variable} ${sora.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         <Providers>{children}</Providers>
       </body>

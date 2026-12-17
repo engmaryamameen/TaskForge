@@ -3,7 +3,7 @@
 @layer components {
   .public-hero-heading {
     max-width: 1024px;
-    font-family: var(--font-manrope), Arial, sans-serif;
+    font-family: var(--font-roboto), Arial, sans-serif;
     font-weight: 500;
     font-size: clamp(36px, 10vw, 72px);
     letter-spacing: -0.02em;
@@ -15,7 +15,7 @@
   }
 
   .public-hero-supporting {
-    font-family: var(--font-manrope), Arial, sans-serif;
+    font-family: var(--font-roboto), Arial, sans-serif;
     background: linear-gradient(180deg, rgba(234, 234, 234, 0.66) 0%, rgba(234, 234, 234, 0.3) 321.67%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -30,7 +30,7 @@
     }
 
     .public-hero-description {
-      font-family: var(--font-manrope), Arial, sans-serif;
+      font-family: var(--font-roboto), Arial, sans-serif;
       background: linear-gradient(180deg, #EAEAEA 0%, rgba(234, 234, 234, 0) 321.67%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -610,7 +610,7 @@
 /* ─── TaskForge Premium Design System ─── */
 @theme {
   /* Shared TaskForge typeface for product and public pages. */
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
 
   /* Primary — the same deep teal and mint used across TaskForge's public pages. */
   --color-primary-50: #ECF8F5;

@@ -44,11 +44,11 @@ export function AuthVisualPanel({ title, description }: AuthVisualPanelProps) {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 backdrop-blur-md">
             <IconBolt className="h-5 w-5 text-white" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-white sm:text-xl">TaskForge</span>
+          <span className="font-[family-name:var(--font-sora)] text-lg font-bold tracking-[-0.055em] text-white sm:text-xl">TaskForge</span>
         </Link>
 
         <div className="mt-9 flex max-w-88 flex-col sm:mt-10 lg:mt-11 lg:max-w-96">
-          <h2 className="text-[1.75rem] font-bold leading-[1.18] tracking-tight text-white sm:text-4xl xl:text-[2.35rem] xl:leading-[1.12]">
+          <h2 className="font-[family-name:var(--font-sora)] text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.055em] text-white sm:text-4xl xl:text-[2.35rem] xl:leading-[1.12]">
             {title}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-white/70 lg:text-base">{description}</p>
