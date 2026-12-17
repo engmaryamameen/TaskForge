@@ -356,35 +356,34 @@ export function OperationalDashboard({
               <ul className="mt-4 divide-y divide-slate-100">
                 {projects.slice(0, 4).map((p) => {
                   const list = tasks.filter((t) => t.projectId === p.id);
+                  const completed = list.filter((t) => t.status === "done").length;
                   const progress = list.length
-                    ? Math.round(
-                        (list.filter((t) => t.status === "done").length /
-                          list.length) *
-                          100,
-                      )
+                    ? Math.round((completed / list.length) * 100)
                     : 0;
                   return (
                     <li key={p.id} className="py-3 first:pt-0">
-                      <Link
-                        href={`/projects/${p.id}`}
-                        className="block truncate text-sm font-semibold text-slate-900 hover:text-[#1F7A6E]"
-                      >
-                        {p.name}
-                      </Link>
-                      <div className="mt-2 flex items-center gap-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <Link
+                          href={`/projects/${p.id}`}
+                          className="min-w-0 text-sm font-semibold leading-5 text-slate-900 hover:text-[#1F7A6E]"
+                        >
+                          {p.name}
+                        </Link>
+                        <span className="shrink-0 text-[11px] tabular-nums text-slate-500">
+                          {completed} of {list.length} {list.length === 1 ? "task" : "tasks"}
+                        </span>
+                      </div>
+                      <div className="mt-2 flex items-center gap-2.5">
                         <span className="text-xs font-semibold tabular-nums text-[#1F7A6E]">
                           {progress}%
                         </span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`${p.name} completion`} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
                           <div
                             className="h-full rounded-full bg-[#1F7A6E] transition-[width] duration-500"
                             style={{ width: `${progress}%` }}
                           />
                         </div>
                       </div>
-                      <p className="mt-1 text-right text-[11px] text-slate-500">
-                        {list.length} tasks
-                      </p>
                     </li>
                   );
                 })}
