@@ -11,7 +11,7 @@ Audit date: 16 December 2026. This document records observed behavior and code i
 
 ## Incomplete or unverified
 
-- The previously advertised `task-forge-demo.vercel.app` link returns Vercel `DEPLOYMENT_NOT_FOUND`. A different, older deployment at `task-forge-peach.vercel.app` accepted the public demo account on 16 December 2026 and displayed sample data. It does not contain these review-branch fixes; deployment of this revision and demo-data safety still need verification.
+- The previously advertised demo link was unavailable. A different, older deployment accepted the public demo account on 16 December 2026 and displayed sample data, but it has been removed. Deployment of this revision and demo-data safety still need verification.
 - Member removal and role changes are implemented on a separate unmerged feature branch; the invitation acceptance and role-denial paths passed local smoke checks. A wider browser and concurrency audit remains.
 - The notification bell builds an in-memory event list; it does not hydrate persistent notifications on reload. WebSocket authorization after membership changes and multi-instance delivery need tests.
 - Stripe is optional for free workspaces in this branch, but paid checkout, portal, webhook lifecycle, and billing UI are not verified. Safepay support is requested and planned; it is not implemented. Do not advertise paid billing as complete.
