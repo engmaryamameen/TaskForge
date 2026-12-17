@@ -7,7 +7,9 @@ import {
   ArrowRight,
   Check,
   CircleCheck,
-  Folder,
+  Clock3,
+  FolderKanban,
+  ListTodo,
   PlusCircle,
   RefreshCw,
 } from "lucide-react";
@@ -58,18 +60,28 @@ function Kpi({
   detail,
   Icon,
   rate,
+  tone,
 }: {
   label: string;
   value: string | number;
   detail: string;
-  Icon: typeof Folder;
+  Icon: typeof FolderKanban;
   rate?: number;
+  tone: "violet" | "amber" | "blue" | "green";
 }) {
+  const tones = {
+    violet: "border-[#d9d5fa] bg-[#f0efff] text-[#5546d7]",
+    amber: "border-[#f8e5ad] bg-[#fff9e9] text-[#c47b10]",
+    blue: "border-[#cfdefa] bg-[#eff6ff] text-[#2864d6]",
+    green: "border-[#bce9d4] bg-[#ecfaf2] text-[#148b68]",
+  };
   return (
     <div className={panel}>
       <div className="flex items-center justify-between text-sm text-slate-600">
         <span>{label}</span>
-        <Icon size={18} strokeWidth={1.7} />
+        <span className={`flex h-11 w-11 items-center justify-center rounded-xl border ${tones[tone]}`}>
+          <Icon size={24} strokeWidth={1.9} aria-hidden="true" />
+        </span>
       </div>
       <div className="mt-3 flex items-center justify-between">
         <strong className="text-3xl font-bold tracking-[-.03em] tabular-nums text-slate-900">
@@ -185,25 +197,29 @@ export function OperationalDashboard({
           label="Projects"
           value={projects.length}
           detail="In this workspace"
-          Icon={Folder}
+          Icon={FolderKanban}
+          tone="violet"
         />
         <Kpi
           label="My open tasks"
           value={mine.length}
           detail={`${dueToday.length} due today · ${overdue.length} overdue`}
-          Icon={CircleCheck}
+          Icon={ListTodo}
+          tone="amber"
         />
         <Kpi
           label="In progress"
           value={tasks.filter((t) => t.status === "in_progress").length}
           detail="Across all projects"
-          Icon={ActivityIcon}
+          Icon={Clock3}
+          tone="blue"
         />
         <Kpi
           label="Finished"
           value={`${rate}%`}
           detail={`${done} of ${tasks.length} completed`}
           Icon={CircleCheck}
+          tone="green"
           rate={rate}
         />
       </section>
@@ -454,8 +470,8 @@ export function OperationalDashboard({
           </section>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <section className={`${panel} min-w-0 lg:col-span-8`} aria-labelledby="recent-heading">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <section className={`${panel} min-w-0 lg:col-span-8 lg:col-start-5 lg:row-start-1`} aria-labelledby="recent-heading">
         <div className="flex items-center justify-between">
           <h2
             id="recent-heading"
@@ -501,7 +517,7 @@ export function OperationalDashboard({
           </p>
         )}
       </section>
-      <section className={`${panel} flex min-w-0 flex-col justify-between lg:col-span-4`} aria-labelledby="workload-heading">
+      <section className={`${panel} flex min-w-0 flex-col justify-between lg:col-span-4 lg:col-start-1 lg:row-start-1`} aria-labelledby="workload-heading">
         <div>
           <div className="flex items-center justify-between gap-3">
             <h2 id="workload-heading" className="text-base font-bold tracking-[-.03em] text-slate-900">Team workload</h2>
