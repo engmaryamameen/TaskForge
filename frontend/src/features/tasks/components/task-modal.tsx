@@ -150,7 +150,7 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isEdit ? 'Edit Task' : 'Create Task'}
+      title={isEdit ? 'Edit task' : 'Create new task'}
       size="lg"
       footer={
         <>
@@ -161,7 +161,7 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
             loading={isPending}
             disabled={!canSubmit}
           >
-            {isEdit ? 'Save' : 'Create'}
+            {isEdit ? 'Save changes' : 'Create task'}
           </Button>
         </>
       }
@@ -173,6 +173,24 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
       )}
 
       <form id="task-form" onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          id="task-title"
+          label="Task title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="What needs to get done?"
+          autoFocus
+        />
+
+        <Textarea
+          id="task-desc"
+          label="Description"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          rows={4}
+          placeholder="Add the context your team needs to move this forward."
+        />
+
         {!isEdit && !projectId && (
           <Select
             id="task-project"
@@ -183,23 +201,6 @@ export function TaskModal({ isOpen, onClose, projectId, task, defaultStatus }: T
             options={projectSelectOptions}
           />
         )}
-
-        <Input
-          id="task-title"
-          label="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Task title"
-          autoFocus
-        />
-
-        <Textarea
-          id="task-desc"
-          label="Description (optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          rows={3}
-        />
 
         {githubStatus?.connected && (
           <div className="grid gap-3 sm:grid-cols-2">

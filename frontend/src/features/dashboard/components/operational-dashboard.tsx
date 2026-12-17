@@ -8,6 +8,8 @@ import {
   Check,
   CircleCheck,
   Folder,
+  PlusCircle,
+  RefreshCw,
 } from "lucide-react";
 import type { Activity, Membership, Project, Task } from "@/types";
 import { TaskStatus } from "@/types";
@@ -205,9 +207,9 @@ export function OperationalDashboard({
           rate={rate}
         />
       </section>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,1fr)]">
+      <div className="grid items-stretch gap-6 lg:grid-cols-12">
         <section
-          className={`${panel} flex min-w-0 flex-col lg:h-[34rem]`}
+          className={`${panel} flex min-w-0 flex-col lg:col-span-8 lg:h-full`}
           aria-labelledby="priority-heading"
         >
           <h2
@@ -356,7 +358,7 @@ export function OperationalDashboard({
             See all {mine.length} open tasks <ArrowRight size={15} />
           </Link>
         </section>
-        <div className="grid min-w-0 gap-5">
+        <div className="grid min-w-0 content-start gap-6 lg:col-span-4">
           <section
             className={`${panel} min-w-0`}
             aria-labelledby="projects-heading"
@@ -452,7 +454,8 @@ export function OperationalDashboard({
           </section>
         </div>
       </div>
-      <section className={panel} aria-labelledby="recent-heading">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section className={`${panel} min-w-0 lg:col-span-8`} aria-labelledby="recent-heading">
         <div className="flex items-center justify-between">
           <h2
             id="recent-heading"
@@ -469,13 +472,13 @@ export function OperationalDashboard({
         </div>
         {activities.length ? (
           <ol className="mt-4 divide-y divide-slate-100">
-            {activities.slice(0, 4).map((a) => (
-              <li key={a.id} className="flex items-start gap-3 py-2 text-sm">
-                <ActivityIcon
-                  size={16}
-                  className="mt-0.5 shrink-0 text-[#1F7A6E]"
-                />
-                <span className="min-w-0 flex-1 text-slate-700">
+            {activities.slice(0, 4).map((a) => {
+              const EventIcon = a.entityType === "project" ? PlusCircle : String(a.eventType).includes("status") ? RefreshCw : ActivityIcon;
+              return (
+              <li key={a.id} className="flex items-start justify-between gap-4 border-b border-slate-100 py-3.5 text-sm last:border-b-0">
+                <span className="flex min-w-0 items-start gap-3">
+                <EventIcon size={16} className="mt-0.5 shrink-0 text-[#1F7A6E]" aria-hidden="true" />
+                <span className="min-w-0 text-slate-700">
                   {formatActivityLine(
                     a,
                     resolveActorDisplayName(
@@ -485,11 +488,12 @@ export function OperationalDashboard({
                     ),
                   )}
                 </span>
+                </span>
                 <time className="shrink-0 text-[11px] text-slate-400">
                   {formatRelative(a.createdAt)}
                 </time>
               </li>
-            ))}
+            );})}
           </ol>
         ) : (
           <p className="py-8 text-sm text-slate-500">
@@ -497,6 +501,35 @@ export function OperationalDashboard({
           </p>
         )}
       </section>
+      <section className={`${panel} flex min-w-0 flex-col justify-between lg:col-span-4`} aria-labelledby="workload-heading">
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="workload-heading" className="text-base font-bold tracking-[-.03em] text-slate-900">Team workload</h2>
+            <Link href="/organizations" className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#1F7A6E] hover:underline">Members <ArrowRight size={14} aria-hidden="true" /></Link>
+          </div>
+          {members?.length ? (
+            <ul className="mt-3 divide-y divide-slate-100">
+              {[...members].sort((a,b) => open.filter(t => t.assignedTo === b.userId).length - open.filter(t => t.assignedTo === a.userId).length).slice(0,5).map(member => {
+                const count = open.filter(t => t.assignedTo === member.userId).length;
+                const name = names.get(member.userId) ?? "Member";
+                const initials = name.split(/\s+/).slice(0,2).map(part => part[0]?.toUpperCase()).join("");
+                return <li key={member.id} className="py-3.5 first:pt-1">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#112226] text-[11px] font-bold text-white" aria-hidden="true">{initials}</span>
+                      <span className="min-w-0"><span className="block truncate text-sm font-semibold text-slate-900">{name}</span><span className="block text-xs capitalize text-slate-500">{member.role.toLowerCase()}</span></span>
+                    </div>
+                    <span className="shrink-0 text-right"><span className={`block text-xs font-semibold tabular-nums ${count >= 8 ? "text-red-600" : "text-slate-700"}`}>{count} {count === 1 ? "task" : "tasks"}</span>{count >= 8 && <span className="mt-1 inline-block rounded-full border border-amber-200/80 bg-amber-50 px-2 py-0.5 text-[11px] text-amber-700">High load</span>}</span>
+                  </div>
+                  <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100" role="meter" aria-label={`${name} open tasks`} aria-valuemin={0} aria-valuemax={Math.max(8,count)} aria-valuenow={count}><div className={`h-full rounded-full ${count >= 8 ? "bg-amber-500" : "bg-[#1F7A6E]"}`} style={{width:`${Math.min(100,count/Math.max(8,count)*100)}%`}} /></div>
+                </li>;
+              })}
+            </ul>
+          ) : <p className="py-8 text-sm text-slate-500">Team members and their open tasks will appear here.</p>}
+        </div>
+        <div className="mt-4 border-t border-slate-100 pt-3.5 text-center"><Link href="/organizations" className="text-xs font-semibold text-[#1F7A6E] hover:underline">Invite teammates to distribute tasks <ArrowRight size={14} className="inline" aria-hidden="true" /></Link></div>
+      </section>
+      </div>
       <TaskDetailsDrawer
         task={detailsTask}
         isOpen={!!detailsTask}

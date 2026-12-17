@@ -18,15 +18,18 @@ import { useUpdateTask } from '@/features/tasks/hooks/useTasks';
 import { TaskBoardCard } from './task-board-card';
 import { TaskModal } from './task-modal';
 import { TaskDetailsDrawer } from './task-details-drawer';
-import type { Task } from '@/types';
+import type { Project, Task } from '@/types';
 import { TaskStatus } from '@/types';
 import { formatTaskStatus } from '@/lib/utils';
 import { IconPlus } from '@/components/icons';
 import { useToast } from '@/components/toast/toast-provider';
 import { Button } from '@/components/ui/button';
+import { Inbox } from 'lucide-react';
+import { useOrgMembers } from '@/features/organizations/hooks/useOrganizations';
 
 interface TaskBoardProps {
   tasks: Task[];
+  projects?: Project[];
   projectId?: string;
   /** When true, empty columns explain that tasks may exist but are hidden by URL/query filters. */
   hasActiveFilters?: boolean;
@@ -48,10 +51,10 @@ function DroppableColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`min-h-[220px] rounded-xl p-2 transition-[background-color,box-shadow] duration-200 ${
+      className={`min-h-[220px] rounded-xl p-3 transition-[background-color,box-shadow] duration-200 ${
         isOver
           ? 'bg-primary-50 ring-2 ring-primary-300 ring-inset'
-          : 'bg-neutral-100/65'
+          : 'bg-[#F1F5F9]/80'
       }`}
     >
       {children}
@@ -92,21 +95,23 @@ function EmptyColumnPlaceholder({
   }
 
   return (
-    <div className="rounded-lg border border-dashed border-neutral-200/80 bg-white/60 px-3 py-6 text-center">
+    <div className="rounded-lg border border-dashed border-slate-300/90 bg-white/40 px-3 py-7 text-center">
+      <Inbox size={19} strokeWidth={1.5} className="mx-auto mb-2 text-slate-400" aria-hidden="true" />
       <p className="text-[13px] font-medium text-neutral-700">No tasks here</p>
       <p className="mt-1 text-[11px] text-neutral-500">
-        Drop a task here or create one.
+        Drop a task here or add one.
       </p>
       <Button variant="outline" size="xs" className="mt-3 cursor-pointer" onClick={onCreate}>
-        Create task
+        Add task
       </Button>
     </div>
   );
 }
 
-export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBoardProps) {
+export function TaskBoard({ tasks, projects = [], projectId, hasActiveFilters = false }: TaskBoardProps) {
   const updateTask = useUpdateTask();
   const toast = useToast();
+  const { data: members } = useOrgMembers();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [detailsTask, setDetailsTask] = useState<Task | null>(null);
@@ -116,6 +121,12 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
   );
+
+  const projectNames = useMemo(() => new Map(projects.map((project) => [project.id, project.name])), [projects]);
+  const assigneeNames = useMemo(() => new Map((members ?? []).map((member) => [
+    member.userId,
+    member.user ? `${member.user.firstName} ${member.user.lastName}`.trim() : '',
+  ])), [members]);
 
   const grouped = useMemo(() => {
     const map: Record<TaskStatus, Task[]> = {
@@ -196,12 +207,12 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
             </button>
           ))}
         </div>
-        <div className="flex flex-col gap-5 pb-4 md:flex-row md:gap-4 md:overflow-x-auto">
+        <div className="flex flex-col items-start gap-5 pb-6 md:flex-row md:gap-4 md:overflow-x-auto">
           {COLUMNS.map((status) => (
-            <div key={status} className={`${mobileStatus === status ? 'block' : 'hidden'} w-full min-w-0 md:block md:min-w-[280px] md:flex-1`}>
+            <div key={status} className={`${mobileStatus === status ? 'block' : 'hidden'} w-full min-w-0 md:block md:w-[272px] md:min-w-[272px] md:shrink-0`}>
               <div className="mb-3 hidden items-center justify-between px-1 py-1.5 md:flex">
                 <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-600">
-                  <span aria-hidden="true" className={`h-2 w-2 rounded-full ${status === TaskStatus.DONE ? 'bg-emerald-500' : status === TaskStatus.IN_PROGRESS ? 'bg-amber-500' : 'bg-neutral-400'}`} />
+                  <span aria-hidden="true" className={`h-[7px] w-[7px] rounded-full ${status === TaskStatus.DONE ? 'bg-[#1F7A6E]' : status === TaskStatus.IN_PROGRESS ? 'bg-amber-500' : status === TaskStatus.READY_FOR_REVIEW ? 'bg-indigo-500' : status === TaskStatus.READY_FOR_QA || status === TaskStatus.IN_QA ? 'bg-sky-500' : 'bg-slate-500'}`} />
                   {formatTaskStatus(status)}
                 </span>
                 <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-semibold tabular-nums text-neutral-600 ring-1 ring-neutral-200">
@@ -226,8 +237,9 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
                       <TaskBoardCard
                         key={task.id}
                         task={task}
+                        projectName={projectNames.get(task.projectId) ?? 'Project'}
+                        assigneeName={assigneeNames.get(task.assignedTo ?? '') || undefined}
                         onOpenDetails={setDetailsTask}
-                        onEdit={setEditingTask}
                       />
                     ))}
                   </div>
@@ -239,7 +251,7 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
                   className="mt-1.5 flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] text-neutral-500 transition-colors hover:bg-neutral-200/80 hover:text-neutral-800"
                 >
                   <IconPlus className="h-4 w-4" />
-                  Create
+                  Add task
                 </button>
               </DroppableColumn>
             </div>

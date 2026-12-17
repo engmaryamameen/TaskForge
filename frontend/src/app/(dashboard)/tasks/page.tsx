@@ -88,7 +88,7 @@ export default function TasksPage() {
       {!isLoading && isError && <ErrorState onRetry={refetch} />}
 
       {!isLoading && !isError && hasTasks && (
-        <TaskBoard tasks={tasks} hasActiveFilters={hasActiveFilters} />
+        <TaskBoard tasks={tasks} projects={projectsData?.data ?? []} hasActiveFilters={hasActiveFilters} />
       )}
 
       {!isLoading && !isError && !hasTasks && (
