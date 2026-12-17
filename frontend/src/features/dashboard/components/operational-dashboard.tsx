@@ -471,7 +471,7 @@ export function OperationalDashboard({
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <section className={`${panel} min-w-0 lg:col-span-8 lg:col-start-5 lg:row-start-1`} aria-labelledby="recent-heading">
+      <section className={`${panel} min-w-0 lg:col-span-7 lg:col-start-6 lg:row-start-1`} aria-labelledby="recent-heading">
         <div className="flex items-center justify-between">
           <h2
             id="recent-heading"
@@ -517,7 +517,7 @@ export function OperationalDashboard({
           </p>
         )}
       </section>
-      <section className={`${panel} flex min-w-0 flex-col justify-between lg:col-span-4 lg:col-start-1 lg:row-start-1`} aria-labelledby="workload-heading">
+      <section className={`${panel} flex min-w-0 flex-col justify-between lg:col-span-5 lg:col-start-1 lg:row-start-1`} aria-labelledby="workload-heading">
         <div>
           <div className="flex items-center justify-between gap-3">
             <h2 id="workload-heading" className="text-base font-bold tracking-[-.03em] text-slate-900">Team workload</h2>
