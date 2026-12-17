@@ -6,10 +6,6 @@ import {
   Activity as ActivityIcon,
   ArrowRight,
   Check,
-  CircleCheck,
-  Clock3,
-  FolderKanban,
-  ListTodo,
   PlusCircle,
   RefreshCw,
 } from "lucide-react";
@@ -58,62 +54,18 @@ function Kpi({
   label,
   value,
   detail,
-  Icon,
-  rate,
-  tone,
 }: {
   label: string;
   value: string | number;
   detail: string;
-  Icon: typeof FolderKanban;
-  rate?: number;
-  tone: "violet" | "amber" | "blue" | "green";
 }) {
-  const tones = {
-    violet: "border-[#d9d5fa] bg-[#f0efff] text-[#5546d7]",
-    amber: "border-[#f8e5ad] bg-[#fff9e9] text-[#c47b10]",
-    blue: "border-[#cfdefa] bg-[#eff6ff] text-[#2864d6]",
-    green: "border-[#bce9d4] bg-[#ecfaf2] text-[#148b68]",
-  };
   return (
     <div className={panel}>
-      <div className="flex items-center justify-between text-sm text-slate-600">
-        <span>{label}</span>
-        <span className={`flex h-11 w-11 items-center justify-center rounded-xl border ${tones[tone]}`}>
-          <Icon size={24} strokeWidth={1.9} aria-hidden="true" />
-        </span>
-      </div>
-      <div className="mt-3 flex items-center justify-between">
+      <div className="text-sm text-slate-600">{label}</div>
+      <div className="mt-3">
         <strong className="text-3xl font-bold tracking-[-.03em] tabular-nums text-slate-900">
           {value}
         </strong>
-        {rate !== undefined && (
-          <svg
-            viewBox="0 0 44 44"
-            className="h-10 w-10 -rotate-90"
-            aria-hidden="true"
-          >
-            <circle
-              cx="22"
-              cy="22"
-              r="17"
-              fill="none"
-              stroke="#E2E8F0"
-              strokeWidth="5"
-            />
-            <circle
-              cx="22"
-              cy="22"
-              r="17"
-              fill="none"
-              stroke="#1F7A6E"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeDasharray={`${rate * 1.068} 107`}
-              className="transition-all duration-500"
-            />
-          </svg>
-        )}
       </div>
       <p className="mt-2 text-xs text-slate-500">{detail}</p>
     </div>
@@ -197,30 +149,21 @@ export function OperationalDashboard({
           label="Projects"
           value={projects.length}
           detail="In this workspace"
-          Icon={FolderKanban}
-          tone="violet"
         />
         <Kpi
           label="My open tasks"
           value={mine.length}
           detail={`${dueToday.length} due today · ${overdue.length} overdue`}
-          Icon={ListTodo}
-          tone="amber"
         />
         <Kpi
           label="In progress"
           value={tasks.filter((t) => t.status === "in_progress").length}
           detail="Across all projects"
-          Icon={Clock3}
-          tone="blue"
         />
         <Kpi
           label="Finished"
           value={`${rate}%`}
           detail={`${done} of ${tasks.length} completed`}
-          Icon={CircleCheck}
-          tone="green"
-          rate={rate}
         />
       </section>
       <div className="grid items-stretch gap-4 lg:grid-cols-12">
