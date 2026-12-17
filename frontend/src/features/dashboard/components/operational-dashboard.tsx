@@ -7,9 +7,7 @@ import {
   ArrowRight,
   Check,
   CircleCheck,
-  Clock3,
-  FolderKanban,
-  ListTodo,
+  Folder,
   PlusCircle,
   RefreshCw,
 } from "lucide-react";
@@ -60,28 +58,18 @@ function Kpi({
   detail,
   Icon,
   rate,
-  tone,
 }: {
   label: string;
   value: string | number;
   detail: string;
-  Icon: typeof FolderKanban;
+  Icon: typeof Folder;
   rate?: number;
-  tone: "violet" | "amber" | "blue" | "green";
 }) {
-  const tones = {
-    violet: "border-[#d9d5fa] bg-[#f0efff] text-[#5546d7]",
-    amber: "border-[#f8e5ad] bg-[#fff9e9] text-[#c47b10]",
-    blue: "border-[#cfdefa] bg-[#eff6ff] text-[#2864d6]",
-    green: "border-[#bce9d4] bg-[#ecfaf2] text-[#148b68]",
-  };
   return (
     <div className={panel}>
       <div className="flex items-center justify-between text-sm text-slate-600">
         <span>{label}</span>
-        <span className={`flex h-11 w-11 items-center justify-center rounded-xl border ${tones[tone]}`}>
-          <Icon size={24} strokeWidth={1.9} aria-hidden="true" />
-        </span>
+        <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
       </div>
       <div className="mt-3 flex items-center justify-between">
         <strong className="text-3xl font-bold tracking-[-.03em] tabular-nums text-slate-900">
@@ -197,29 +185,25 @@ export function OperationalDashboard({
           label="Projects"
           value={projects.length}
           detail="In this workspace"
-          Icon={FolderKanban}
-          tone="violet"
+          Icon={Folder}
         />
         <Kpi
           label="My open tasks"
           value={mine.length}
           detail={`${dueToday.length} due today · ${overdue.length} overdue`}
-          Icon={ListTodo}
-          tone="amber"
+          Icon={CircleCheck}
         />
         <Kpi
           label="In progress"
           value={tasks.filter((t) => t.status === "in_progress").length}
           detail="Across all projects"
-          Icon={Clock3}
-          tone="blue"
+          Icon={ActivityIcon}
         />
         <Kpi
           label="Finished"
           value={`${rate}%`}
           detail={`${done} of ${tasks.length} completed`}
           Icon={CircleCheck}
-          tone="green"
           rate={rate}
         />
       </section>
