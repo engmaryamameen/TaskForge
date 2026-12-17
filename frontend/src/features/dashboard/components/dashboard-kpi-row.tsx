@@ -28,6 +28,7 @@ export function DashboardKpiRow({
         accentClass="ring-primary-100"
         iconBgClass="bg-primary-50"
         iconColorClass="text-primary-600"
+        surfaceClass="bg-[#eef7f4]"
       />
       <DashboardKpiCard
         label="Total tasks"
@@ -37,6 +38,7 @@ export function DashboardKpiRow({
         accentClass="ring-primary-100"
         iconBgClass="bg-primary-50"
         iconColorClass="text-primary-700"
+        surfaceClass="bg-[#f1f6f8]"
       />
       <DashboardKpiCard
         label="In progress"
@@ -46,6 +48,7 @@ export function DashboardKpiRow({
         accentClass="ring-amber-100"
         iconBgClass="bg-amber-50"
         iconColorClass="text-amber-700"
+        surfaceClass="bg-[#fbf5ec]"
       />
       <DashboardKpiCard
         label="Completion"
@@ -55,6 +58,7 @@ export function DashboardKpiRow({
         accentClass="ring-emerald-100"
         iconBgClass="bg-emerald-50"
         iconColorClass="text-emerald-600"
+        surfaceClass="bg-[#eff7f1]"
       />
     </section>
   );

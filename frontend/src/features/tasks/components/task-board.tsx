@@ -111,6 +111,7 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [detailsTask, setDetailsTask] = useState<Task | null>(null);
   const [createInStatus, setCreateInStatus] = useState<TaskStatus | null>(null);
+  const [mobileStatus, setMobileStatus] = useState<TaskStatus>(TaskStatus.TODO);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -179,10 +180,23 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
       >
+        <div className="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-neutral-100 p-1 md:hidden" aria-label="Board status">
+          {COLUMNS.map((status) => (
+            <button
+              key={status}
+              type="button"
+              aria-pressed={mobileStatus === status}
+              onClick={() => setMobileStatus(status)}
+              className={`min-h-11 rounded-lg px-1.5 text-xs font-semibold transition-colors ${mobileStatus === status ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600'}`}
+            >
+              {formatTaskStatus(status)} <span className="ml-1 tabular-nums text-neutral-500">{grouped[status].length}</span>
+            </button>
+          ))}
+        </div>
         <div className="flex flex-col gap-5 pb-4 md:flex-row md:gap-4 md:overflow-x-auto">
           {COLUMNS.map((status) => (
-            <div key={status} className="w-full min-w-0 md:min-w-[280px] md:flex-1">
-              <div className="mb-3 flex items-center justify-between px-1 py-1.5">
+            <div key={status} className={`${mobileStatus === status ? 'block' : 'hidden'} w-full min-w-0 md:block md:min-w-[280px] md:flex-1`}>
+              <div className="mb-3 hidden items-center justify-between px-1 py-1.5 md:flex">
                 <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-600">
                   <span aria-hidden="true" className={`h-2 w-2 rounded-full ${status === TaskStatus.DONE ? 'bg-emerald-500' : status === TaskStatus.IN_PROGRESS ? 'bg-amber-500' : 'bg-neutral-400'}`} />
                   {formatTaskStatus(status)}

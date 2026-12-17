@@ -77,11 +77,14 @@ export class BillingService {
     organizationId: string,
     planId: string,
   ): Promise<{ url: string }> {
-    if (!this.stripeService.isConfigured()) {
+    if (!this.stripeService.isConfigured() || !this.configService.get<string>('billing.stripeWebhookSecret')) {
       throw new AppError(ErrorCodes.BILLING_NOT_CONFIGURED, 'Paid billing is unavailable', 503);
     }
     const priceId = this.getPriceId(planId);
     const sub = await this.subscriptionService.getSubscription(organizationId);
+    if (sub.stripeSubscriptionId && ['active', 'trialing', 'past_due', 'unpaid'].includes(sub.status)) {
+      throw new AppError(ErrorCodes.BILLING_NOT_CONFIGURED, 'Manage an existing subscription in the billing portal', 409);
+    }
     let customerId = sub.stripeCustomerId;
     if (!customerId) {
       const org = await this.organizationsService.findById(organizationId);
@@ -104,8 +107,8 @@ export class BillingService {
     const frontendUrl = this.configService.get<string>('billing.frontendUrl');
 
     return this.stripeService.createCheckoutSession(customerId, priceId, {
-      success: `${frontendUrl}/billing/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel: `${frontendUrl}/billing/cancel`,
+      success: `${frontendUrl}/billing?checkout=returned`,
+      cancel: `${frontendUrl}/billing?checkout=canceled`,
     });
   }
 

@@ -8,7 +8,9 @@ The landing page's plans section reads the Free, Pro, and Enterprise catalog fro
 
 ## Demo status
 
-The [existing public demo](https://task-forge-peach.vercel.app/) accepted the repository's documented sample account on 16 December 2026 and displayed a populated workspace. It is an older deployed build; changes in review branches are not present there. The previous `task-forge-demo.vercel.app` link returns `DEPLOYMENT_NOT_FOUND` and should not be used. Do not enter real customer information in the public sample workspace.
+For a self-hosted production path, environment settings, migrations, frontend deployment, verification, backups, and common failures, see the [production deployment guide](docs/production-deployment.md). It documents a deployable topology; it does not claim that this revision is already live.
+
+There is currently no hosted demo. The older public deployment has been removed. Use the local setup below to review the application until a new demo is deployed from a reviewed branch with safe sample data.
 
 ## Local setup
 
@@ -27,6 +29,8 @@ npm run dev
 ```
 
 Open [TaskForge](http://localhost:3001) and register a new account. By default, the verification code appears in [Mailpit](http://localhost:8025). Enter the ten-digit code on the check-email screen. Already-issued verification links remain valid until they expire. The Compose database and inbox are local test services; their fixed development credentials must not be used for a public deployment.
+
+To populate a separate, disposable demo workspace with two members, three projects, tasks across the board, assignment notifications, and dashboard metrics, run `npm run demo:seed:local` from `backend` after the API and Mailpit are healthy. The script prints random local sign-in credentials. It refuses non-local API or inbox URLs, and does not add sample accounts or content through migrations. Each run creates a new isolated workspace; remove its local database volume when you no longer need it. The content demonstrates product behavior and is not customer feedback.
 
 To send real mail locally, create a gitignored `.env.smtp.local` at the repository root with `TASKFORGE_SMTP_HOST`, `TASKFORGE_SMTP_PORT`, `TASKFORGE_SMTP_SECURE`, `TASKFORGE_SMTP_USER`, `TASKFORGE_SMTP_PASS`, and `TASKFORGE_SMTP_FROM` (for example, `TaskForge <verified-sender@example.com>`). Use `true` for port 465 and `false` for port 587. Then run `docker compose --env-file .env.smtp.local up -d --build api worker`. The default Compose command still uses Mailpit, which is required by the automated smoke test. Keep real credentials out of the repository and out of screenshots. Use a sender address accepted by the SMTP provider; otherwise delivery may be rejected or rewritten.
 
@@ -49,10 +53,11 @@ To stop the stack without deleting local test data, run `docker compose down`. T
 | Accounts | Register, email verify, login, and refresh paths run locally | Broader recovery and session tests |
 | Workspaces | Create, switch, invite, and list members | Role change and removal branch awaiting review |
 | Work | Project and task creation, movement, filters, board and list views | More browser workflow and concurrency tests |
+| Attachments | Signed-in workspace members can add, list, and download task files; uploader or admin can remove them | Object storage and orphan cleanup for multi-host deployments |
 | Collaboration | Socket.IO room membership and asynchronous jobs | Multi-instance delivery and reconnect audit |
 | Notifications | Org-scoped API reads and updates | Persisted bell hydration and complete UI lifecycle |
 | Billing | Free workspaces start without Stripe keys; Stripe test API credentials were checked locally | Stripe webhook and checkout test, Safepay subscription flow |
-| Deployment | Existing older public demo responds | Reproducible deployment of this revision and safe data reset |
+| Deployment | Local Docker Compose setup is documented | Reproducible hosted deployment of this revision and safe data reset |
 
 Paid billing is unavailable until provider keys, plans, webhooks, and sandbox tests are configured. Do not treat the existing code as a live payment integration.
 

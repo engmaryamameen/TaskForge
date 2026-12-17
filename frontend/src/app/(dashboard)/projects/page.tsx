@@ -43,19 +43,13 @@ export default function ProjectsPage() {
   const hasProjects = projects && projects.length > 0;
   const isSearching = !!search;
   return (
-    <div className="mx-auto w-full max-w-6xl">
+    <div className="mx-auto w-full max-w-5xl">
       {/* Page header */}
-      <header className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-linear-to-br from-white via-white to-primary-50/30 px-6 py-8 shadow-xs sm:px-8">
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary-100/40 blur-3xl"
-          aria-hidden
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl space-y-3">
+      <header className="py-2 sm:py-3">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-primary-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary-700 ring-1 ring-primary-100">
-                Workspace
-              </span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-700">Workspace</span>
               {!isLoading && !isError && total > 0 && (
                 <span className="text-[13px] font-medium tabular-nums text-neutral-500">
                   {total} project{total !== 1 ? 's' : ''}
@@ -63,10 +57,10 @@ export default function ProjectsPage() {
               )}
             </div>
             <div>
-              <h1 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-[2rem]">Projects</h1>
-              <p className="mt-2 text-[15px] leading-relaxed text-neutral-500">
+              <h1 className="text-3xl font-semibold tracking-[-0.04em] text-neutral-900 sm:text-4xl">Projects</h1>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-600">
                 {total > 0
-                  ? 'Plan, track, and ship work together — open a project to see tasks and activity.'
+                  ? 'Your team’s work, in one place.'
                   : 'Create a project to organize tasks, members, and delivery in one place.'}
               </p>
             </div>
@@ -74,8 +68,8 @@ export default function ProjectsPage() {
           <Button
             onClick={() => setShowCreateModal(true)}
             leftIcon={<IconPlus className="h-4 w-4" />}
-            className="shrink-0 shadow-md shadow-primary-600/15"
-            size="lg"
+            className="shrink-0"
+            size="md"
           >
             New Project
           </Button>
@@ -83,13 +77,13 @@ export default function ProjectsPage() {
       </header>
 
       {/* Toolbar */}
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-7">
         <ProjectFilters search={search} onSearchChange={handleSearchChange} className="w-full" />
       </div>
 
       {/* Loading */}
       {isLoading && (
-        <div className="mt-6 grid grid-cols-1 gap-4">
+        <div className="mt-5 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs">
           {Array.from({ length: 3 }).map((_, i) => (
             <ProjectCardSkeleton key={i} />
           ))}
@@ -105,7 +99,7 @@ export default function ProjectsPage() {
       {/* Grid */}
       {!isLoading && !isError && hasProjects && (
         <>
-          <div className="mt-6 grid grid-cols-1 gap-4">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs">
             {projects!.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

@@ -14,6 +14,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/organizations': 'Organizations',
   '/activity': 'Activity',
   '/settings': 'Settings',
+  '/billing': 'Billing',
 };
 
 function getPageTitle(pathname: string): string {

@@ -13,6 +13,8 @@ import { DatabaseModule } from './infrastructure/database/database.module';
 import { RedisModule } from './infrastructure/redis';
 import { QueueWorkerModule } from './infrastructure/queue';
 import { IntegrationsModule } from './modules/integrations/integrations.module';
+import { MailModule } from './modules/mail/mail.module';
+import { CacheModule } from './infrastructure/cache/cache.module';
 
 @Module({
   imports: [
@@ -41,6 +43,10 @@ import { IntegrationsModule } from './modules/integrations/integrations.module';
     }),
 
     RedisModule,
+
+    MailModule,
+
+    CacheModule,
 
     IntegrationsModule,
 

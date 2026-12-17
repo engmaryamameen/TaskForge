@@ -59,7 +59,7 @@ export default function TasksPage() {
               </Link>
             )}
           </div>
-          <p className="mt-1 text-sm text-neutral-500">{pageSubtitle}</p>
+          <p className="mt-1 hidden text-sm text-neutral-500 sm:block">{pageSubtitle}</p>
         </div>
         <Button
           onClick={() => setShowCreateModal(true)}
@@ -72,7 +72,7 @@ export default function TasksPage() {
       </div>
 
       {hasTasks && (
-        <div className="mb-6 flex flex-wrap gap-3">
+        <div className="mb-6 hidden flex-wrap gap-3 md:flex">
           <div className="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5">
             <span className="text-xs text-neutral-500">Showing</span>
             <span className="text-sm font-semibold text-neutral-900">{totalTasks}</span>
