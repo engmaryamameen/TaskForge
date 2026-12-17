@@ -1,11 +1,11 @@
 # Production deployment
 
-This is an operational guide for the **self-hosted Compose API and worker** plus a separately hosted Next.js frontend. It is not a record of a completed production launch. The existing Vercel demo is an older build; it must not be treated as verification of this revision.
+This is an operational guide for the **self-hosted Compose API and worker** plus a separately hosted Next.js frontend. It is not a record of a completed production launch. There is currently no supported hosted demo for this revision.
 
 ## Topology and prerequisites
 
 - A Linux host with Docker Engine and Compose, persistent storage, DNS, and an HTTPS reverse proxy or load balancer in front of the API. The supplied Nginx container listens on HTTP port 80 only; terminate TLS before traffic reaches it.
-- A separate Next.js deployment (for example, Vercel) with its root directory set to `frontend`. Build with Node.js 20 or newer. The browser must reach the API and Socket.IO through its public HTTPS hostname.
+- A separately hosted Next.js frontend with its root directory set to `frontend`. Build with Node.js 20 or newer. The browser must reach the API and Socket.IO through its public HTTPS hostname.
 - Access to the repository's GitHub Container Registry backend image. The CI workflow publishes `sha-<short commit>` tags only after a push to `main`. Keep the deployment pinned to a reviewed image tag.
 - A verified SMTP sender. Account verification and password recovery require actual email delivery. Do not use Mailpit or a disposable sender for a public deployment.
 

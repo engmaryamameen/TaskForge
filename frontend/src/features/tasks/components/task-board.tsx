@@ -48,10 +48,10 @@ function DroppableColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`min-h-[220px] rounded-xl p-1.5 transition-all duration-200 ${
+      className={`min-h-[220px] rounded-xl p-2 transition-[background-color,box-shadow] duration-200 ${
         isOver
           ? 'bg-primary-50 ring-2 ring-primary-300 ring-inset'
-          : 'bg-neutral-100/90'
+          : 'bg-neutral-100/65'
       }`}
     >
       {children}
@@ -193,14 +193,15 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
             </button>
           ))}
         </div>
-        <div className="flex flex-col gap-4 pb-4 md:flex-row md:gap-3 md:overflow-x-auto">
+        <div className="flex flex-col gap-5 pb-4 md:flex-row md:gap-4 md:overflow-x-auto">
           {COLUMNS.map((status) => (
             <div key={status} className={`${mobileStatus === status ? 'block' : 'hidden'} w-full min-w-0 md:block md:min-w-[280px] md:flex-1`}>
-              <div className="mb-2 hidden items-center justify-between px-2 py-1.5 md:flex">
-                <span className="text-xs font-bold uppercase tracking-wide text-neutral-500">
+              <div className="mb-3 hidden items-center justify-between px-1 py-1.5 md:flex">
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-600">
+                  <span aria-hidden="true" className={`h-2 w-2 rounded-full ${status === TaskStatus.DONE ? 'bg-emerald-500' : status === TaskStatus.IN_PROGRESS ? 'bg-amber-500' : 'bg-neutral-400'}`} />
                   {formatTaskStatus(status)}
                 </span>
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-neutral-200/90 px-1 text-[10px] font-bold text-neutral-600">
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-semibold tabular-nums text-neutral-600 ring-1 ring-neutral-200">
                   {grouped[status].length}
                 </span>
               </div>
@@ -211,7 +212,7 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
                   items={grouped[status].map((t) => t.id)}
                   strategy={verticalListSortingStrategy}
                 >
-                  <div className="space-y-1.5">
+                  <div className="space-y-2.5">
                     {grouped[status].length === 0 && (
                       <EmptyColumnPlaceholder
                         hasActiveFilters={hasActiveFilters}
