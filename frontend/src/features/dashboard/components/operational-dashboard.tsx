@@ -207,9 +207,9 @@ export function OperationalDashboard({
           rate={rate}
         />
       </section>
-      <div className="grid items-stretch gap-6 lg:grid-cols-12">
+      <div className="grid items-stretch gap-4 lg:grid-cols-12">
         <section
-          className={`${panel} flex min-w-0 flex-col lg:col-span-8 lg:h-full`}
+          className={`${panel} flex min-h-0 min-w-0 flex-col overflow-hidden lg:col-span-8 lg:h-0 lg:min-h-full`}
           aria-labelledby="priority-heading"
         >
           <h2
@@ -263,7 +263,7 @@ export function OperationalDashboard({
             ))}
           </div>
           {visible.length ? (
-            <ul className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto px-1.5 [scrollbar-color:#a8cbc7_transparent]">
+            <ul className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain px-1.5 [scrollbar-color:#a8cbc7_transparent]">
               {visible.map((t) => (
                 <li
                   key={t.id}
@@ -358,7 +358,7 @@ export function OperationalDashboard({
             See all {mine.length} open tasks <ArrowRight size={15} />
           </Link>
         </section>
-        <div className="grid min-w-0 content-start gap-6 lg:col-span-4">
+        <div className="grid min-w-0 content-start gap-4 lg:col-span-4">
           <section
             className={`${panel} min-w-0`}
             aria-labelledby="projects-heading"
