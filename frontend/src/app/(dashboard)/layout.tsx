@@ -3,6 +3,7 @@
 import { useSessionGuard } from '@/features/auth/hooks/useSessionGuard';
 import { useSocketEvents } from '@/hooks/useSocketEvents';
 import { DashboardShell } from '@/components/layout/dashboard-shell';
+import { WorkspaceShellSkeleton } from '@/components/ui/workspace-shell-skeleton';
 
 export default function DashboardLayout({
   children,
@@ -14,11 +15,7 @@ export default function DashboardLayout({
   useSocketEvents();
 
   if (status !== 'authenticated') {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary-600 border-t-transparent" />
-      </div>
-    );
+    return <WorkspaceShellSkeleton />;
   }
 
   return <DashboardShell>{children}</DashboardShell>;

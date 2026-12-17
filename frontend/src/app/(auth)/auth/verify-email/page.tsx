@@ -1,5 +1,7 @@
 'use client';
 
+import { AuthPageSkeleton } from '@/components/ui/auth-page-skeleton';
+
 import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CircleCheck, Loader2 } from 'lucide-react';
@@ -241,11 +243,7 @@ function VerifyEmailContent() {
 export default function VerifyEmailPage() {
   return (
     <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-neutral-500">
-          Loading…
-        </div>
-      }
+      fallback={<AuthPageSkeleton />}
     >
       <VerifyEmailContent />
     </Suspense>

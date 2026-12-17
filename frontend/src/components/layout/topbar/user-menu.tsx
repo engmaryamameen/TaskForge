@@ -6,7 +6,7 @@ import { useAuthStore } from '@/store/auth.store';
 import { useLogout } from '@/features/auth/hooks/useAuth';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { Avatar } from '@/components/ui/avatar';
-import { IconSettings, IconLogOut, IconUsers } from '@/components/icons';
+import { IconSettings, IconLogOut, IconUsers, IconUserCircle } from '@/components/icons';
 
 export function UserMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,6 +22,9 @@ export function UserMenu() {
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
+        aria-label="Account menu"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex items-center gap-2.5 rounded-lg p-1.5 transition-all hover:bg-neutral-100"
       >
@@ -48,6 +51,7 @@ export function UserMenu() {
           </div>
 
           <div className="py-1.5">
+            <Link href="/settings#profile" onClick={close} className="flex items-center gap-3 px-4 py-2.5 text-[13px] text-neutral-700 hover:bg-neutral-50 transition-colors"><IconUserCircle className="h-4 w-4 text-neutral-400" />Profile</Link>
             <Link
               href="/organizations"
               onClick={close}

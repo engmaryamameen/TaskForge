@@ -284,6 +284,13 @@ export function IconStar({ className = 'h-5 w-5' }: IconProps) {
   );
 }
 
+export function IconCreditCard({ className = 'h-5 w-5' }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+    <path d="M2.5 9.5h19M6.5 15h4" />
+  </svg>;
+}
+
 export function IconFilter({ className = 'h-5 w-5' }: IconProps) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -4,6 +4,9 @@ export function formatTaskStatus(status: TaskStatus): string {
   const labels: Record<TaskStatus, string> = {
     [TaskStatus.TODO]: 'To Do',
     [TaskStatus.IN_PROGRESS]: 'In Progress',
+    [TaskStatus.READY_FOR_REVIEW]: 'Ready for review',
+    [TaskStatus.READY_FOR_QA]: 'Ready for QA',
+    [TaskStatus.IN_QA]: 'In QA',
     [TaskStatus.DONE]: 'Done',
   };
   return labels[status];

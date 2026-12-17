@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   useOrganizations,
   useCurrentOrganization,
@@ -50,6 +50,12 @@ export default function OrganizationsPage() {
 
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
+
+  useEffect(() => {
+    if (currentOrg && window.location.hash === '#members') {
+      document.getElementById('members')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [currentOrg]);
 
   const isAdmin = currentRole === Role.ADMIN;
   const memberCount = members?.length ?? 0;
@@ -114,7 +120,7 @@ export default function OrganizationsPage() {
       )}
 
       {currentOrg && (
-        <div className="mt-12">
+        <section id="members" className="mt-12 scroll-mt-8">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold text-neutral-900">Team members</h2>
@@ -294,7 +300,7 @@ export default function OrganizationsPage() {
                 ))}
             </Card>
           )}
-        </div>
+        </section>
       )}
 
       <CreateOrgModal isOpen={showCreateModal} onClose={() => setShowCreateModal(false)} />

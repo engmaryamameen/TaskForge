@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { IconBolt, IconCheckSquare, IconFolder, IconUsers } from '@/components/icons';
+import { IconCheckSquare, IconFolder, IconUsers } from '@/components/icons';
+import { TaskForgeLogo } from '@/components/brand/taskforge-logo';
 
 type AuthVisualPanelProps = {
   title: React.ReactNode;
@@ -12,7 +13,7 @@ export function AuthVisualPanel({ title, description }: AuthVisualPanelProps) {
       <div
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(165deg, #0C111D 0%, #143C42 50%, #1E5D5C 100%)',
+          background: 'linear-gradient(165deg, #112226 0%, #182E34 58%, #203B42 100%)',
         }}
       />
       <div
@@ -41,14 +42,11 @@ export function AuthVisualPanel({ title, description }: AuthVisualPanelProps) {
 
       <div className="relative z-10 flex h-full min-h-[520px] flex-col px-8 pb-9 pt-9 sm:px-9 sm:pb-10 sm:pt-10 lg:min-h-[600px] lg:px-10 lg:pb-10 lg:pt-10 xl:px-11 xl:pt-11">
         <Link href="/" aria-label="TaskForge home" className="flex shrink-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20 backdrop-blur-md">
-            <IconBolt className="h-5 w-5 text-white" />
-          </div>
-          <span className="font-[family-name:var(--font-sora)] text-lg font-bold tracking-[-0.055em] text-white sm:text-xl">TaskForge</span>
+          <TaskForgeLogo className="text-lg sm:text-xl" size={29} />
         </Link>
 
         <div className="mt-9 flex max-w-88 flex-col sm:mt-10 lg:mt-11 lg:max-w-96">
-          <h2 className="font-[family-name:var(--font-sora)] text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.055em] text-white sm:text-4xl xl:text-[2.35rem] xl:leading-[1.12]">
+          <h2 className="text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.03em] text-white sm:text-4xl xl:text-[2.35rem] xl:leading-[1.12]">
             {title}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-white/70 lg:text-base">{description}</p>

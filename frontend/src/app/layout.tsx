@@ -1,23 +1,20 @@
 import type { Metadata } from 'next';
-import { Roboto, Sora } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import { Providers } from './providers';
 import './globals.css';
 
-const roboto = Roboto({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-roboto',
-  display: 'swap',
-});
-
-const sora = Sora({
-  subsets: ['latin'],
-  variable: '--font-sora',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'TaskForge — Make work visible',
+  title: 'TaskForge — Project Management',
   description: 'Plan projects, assign tasks, and keep your team aligned in one shared workspace.',
+  applicationName: 'TaskForge',
+  icons: { icon: '/icon.svg', apple: '/icon.svg' },
 };
 
 export default function RootLayout({
@@ -26,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${roboto.variable} ${sora.variable}`}>
+    <html lang="en" className={jakarta.variable}>
       <body className="min-h-screen font-sans antialiased">
         <Providers>{children}</Providers>
       </body>

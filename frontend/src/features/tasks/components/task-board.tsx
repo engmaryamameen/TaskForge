@@ -32,7 +32,7 @@ interface TaskBoardProps {
   hasActiveFilters?: boolean;
 }
 
-const COLUMNS: TaskStatus[] = [TaskStatus.TODO, TaskStatus.IN_PROGRESS, TaskStatus.DONE];
+const COLUMNS: TaskStatus[] = [TaskStatus.TODO, TaskStatus.IN_PROGRESS, TaskStatus.READY_FOR_REVIEW, TaskStatus.READY_FOR_QA, TaskStatus.IN_QA, TaskStatus.DONE];
 
 /** Droppable column wrapper — ensures empty columns accept drops */
 function DroppableColumn({
@@ -121,6 +121,9 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
     const map: Record<TaskStatus, Task[]> = {
       [TaskStatus.TODO]: [],
       [TaskStatus.IN_PROGRESS]: [],
+      [TaskStatus.READY_FOR_REVIEW]: [],
+      [TaskStatus.READY_FOR_QA]: [],
+      [TaskStatus.IN_QA]: [],
       [TaskStatus.DONE]: [],
     };
     for (const task of tasks) {
@@ -180,14 +183,14 @@ export function TaskBoard({ tasks, projectId, hasActiveFilters = false }: TaskBo
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
       >
-        <div className="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-neutral-100 p-1 md:hidden" aria-label="Board status">
+        <div className="mb-4 flex gap-1 overflow-x-auto rounded-xl bg-neutral-100 p-1 md:hidden" aria-label="Board status">
           {COLUMNS.map((status) => (
             <button
               key={status}
               type="button"
               aria-pressed={mobileStatus === status}
               onClick={() => setMobileStatus(status)}
-              className={`min-h-11 rounded-lg px-1.5 text-xs font-semibold transition-colors ${mobileStatus === status ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600'}`}
+              className={`min-h-11 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors ${mobileStatus === status ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600'}`}
             >
               {formatTaskStatus(status)} <span className="ml-1 tabular-nums text-neutral-500">{grouped[status].length}</span>
             </button>

@@ -1,9 +1,31 @@
 @import 'tailwindcss';
 
+.taskforge-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: var(--font-jakarta), Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.taskforge-logo svg { flex: none; }
+.taskforge-logo__word strong { color: #76D7C4; font-weight: 800; }
+
+.taskforge-app { color: #0F172A; background: #F8FAFC; }
+.taskforge-app :is(a, button):focus-visible { outline-color: #1F7A6E; }
+.taskforge-app .taskforge-logo { color: #FFFFFF; }
+
+.public-review-directory-header { max-width: none !important; background: #112226; }
+.public-review-directory-header .public-review-directory-nav-link { color: #FFFFFF; }
+.public-review-directory-header .public-review-directory-nav-link:hover { color: #8EE5D4; }
+
 @layer components {
   .public-hero-heading {
     max-width: 1024px;
-    font-family: var(--font-roboto), Arial, sans-serif;
+    font-family: var(--font-jakarta), Arial, sans-serif;
     font-weight: 700;
     font-size: clamp(36px, 10vw, 72px);
     letter-spacing: -0.03em;
@@ -15,7 +37,7 @@
   }
 
   .public-hero-supporting {
-    font-family: var(--font-roboto), Arial, sans-serif;
+    font-family: var(--font-jakarta), Arial, sans-serif;
     background: linear-gradient(180deg, rgba(234, 234, 234, 0.66) 0%, rgba(234, 234, 234, 0.3) 321.67%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -32,7 +54,7 @@
     }
 
     .public-hero-description {
-      font-family: var(--font-roboto), Arial, sans-serif;
+      font-family: var(--font-jakarta), Arial, sans-serif;
       background: linear-gradient(180deg, #EAEAEA 0%, rgba(234, 234, 234, 0) 321.67%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -612,7 +634,16 @@
 /* ─── TaskForge Premium Design System ─── */
 @theme {
   /* Shared TaskForge typeface for product and public pages. */
-  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-background: #F8FAFC;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-elevated: #F1F5F9;
+  --color-brand-accent: #76D7C4;
+  --color-brand-accent-bright: #8EE5D4;
+  --color-brand-text: #FFFFFF;
+  --color-brand-muted: #9FB3B7;
+  --color-brand-border: rgba(118, 215, 196, 0.16);
 
   /* Primary — the same deep teal and mint used across TaskForge's public pages. */
   --color-primary-50: #ECF8F5;
@@ -620,10 +651,10 @@
   --color-primary-200: #AFE4D9;
   --color-primary-300: #83D8CA;
   --color-primary-400: #62C7B8;
-  --color-primary-500: #35A89A;
-  --color-primary-600: #168D82;
-  --color-primary-700: #13766E;
-  --color-primary-800: #1E5D5C;
+  --color-primary-500: #1F7A6E;
+  --color-primary-600: #1F7A6E;
+  --color-primary-700: #175F56;
+  --color-primary-800: #358F84;
   --color-primary-900: #173A3B;
 
   /* Neutral — refined slate grays */
@@ -767,7 +798,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--color-brand-accent);
     outline-offset: 2px;
   }
 
@@ -858,6 +889,18 @@
   .animate-scale-in {
     animation: scaleIn 0.15s ease-out;
   }
+}
+
+@keyframes empty-deadline-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-deadline-enter { animation: empty-deadline-enter 360ms cubic-bezier(.22, 1, .36, 1) both; }
+.empty-deadline-orbit { transform-origin: 146px 84px; animation: empty-deadline-enter 480ms cubic-bezier(.22, 1, .36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-deadline-enter, .empty-deadline-orbit { animation: none; }
 }
 
 @keyframes toast-progress-fill {

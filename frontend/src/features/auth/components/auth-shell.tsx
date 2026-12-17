@@ -45,7 +45,7 @@ export function AuthShell({
           </div>
 
           {/* Mobile brand strip */}
-          <div className="flex h-[68px] shrink-0 items-center border-b border-neutral-100 bg-white px-6 lg:hidden">
+          <div className="flex h-[68px] shrink-0 items-center border-b border-[#76D7C4]/15 bg-[#112226] px-6 lg:hidden">
             <Link href="/" aria-label="TaskForge home" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#258E84]">
               <Wordmark className="text-[22px]" />
             </Link>

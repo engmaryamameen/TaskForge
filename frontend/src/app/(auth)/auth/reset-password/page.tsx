@@ -1,5 +1,7 @@
 'use client';
 
+import { AuthPageSkeleton } from '@/components/ui/auth-page-skeleton';
+
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -195,11 +197,7 @@ function ResetPasswordForm() {
 export default function ResetPasswordPage() {
   return (
     <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-neutral-500">
-          Loading…
-        </div>
-      }
+      fallback={<AuthPageSkeleton />}
     >
       <ResetPasswordForm />
     </Suspense>

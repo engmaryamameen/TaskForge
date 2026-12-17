@@ -40,12 +40,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <DashboardModalsContext.Provider value={{ openTaskModal, openProjectModal, openInviteModal }}>
       <>
-        <div className="flex h-screen bg-surface">
+        <div className="taskforge-app flex h-screen bg-brand-background">
           <Sidebar />
           <div className="flex flex-1 flex-col overflow-hidden">
             <Topbar />
-            <main className="flex-1 overflow-auto">
-              <div className="mx-auto px-4 py-6 md:px-6 lg:px-8">
+            <main className="flex-1 overflow-auto bg-brand-background">
+              <div className="mx-auto max-w-[1440px] px-4 py-6 md:px-6 lg:px-8">
                 {children}
               </div>
             </main>
