@@ -4,7 +4,7 @@
 
 ## Problem and starting point
 
-TaskForge already had a broad feature set and attractive screens, but the public README claimed production readiness without an executable verification path. The advertised demo link returned Vercel `DEPLOYMENT_NOT_FOUND`. Local Compose startup failed, automated backend tests passed with no tests, and the phone registration action could cover password guidance. The working public demo at [task-forge-peach.vercel.app](https://task-forge-peach.vercel.app/) is an older build that accepted the repository's public sample account during this audit. Its behavior does not verify the fixes described here.
+TaskForge already had a broad feature set and attractive screens, but the public README claimed production readiness without an executable verification path. The advertised demo link was unavailable. Local Compose startup failed, automated backend tests passed with no tests, and the phone registration action could cover password guidance. An older public deployment accepted the repository's sample account during this audit, but it has been removed and did not verify the fixes described here.
 
 ## What was changed and checked locally
 

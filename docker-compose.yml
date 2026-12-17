@@ -70,6 +70,8 @@ services:
     build:
       context: ./backend
     command: ["node", "dist/main"]
+    volumes:
+      - uploads:/app/uploads
     ports:
       - "127.0.0.1:3000:3000"
     environment:
@@ -100,3 +102,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

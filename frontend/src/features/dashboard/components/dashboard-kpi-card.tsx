@@ -8,6 +8,7 @@ interface DashboardKpiCardProps {
   accentClass?: string;
   iconBgClass?: string;
   iconColorClass?: string;
+  surfaceClass?: string;
 }
 
 export function DashboardKpiCard({
@@ -18,21 +19,22 @@ export function DashboardKpiCard({
   accentClass = 'ring-primary-100',
   iconBgClass = 'bg-primary-50',
   iconColorClass = 'text-primary-600',
+  surfaceClass = 'bg-primary-50/45',
 }: DashboardKpiCardProps) {
   return (
-    <div className="flex h-full min-h-[124px] flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-xs transition-shadow hover:shadow-medium">
+    <div className={`group relative flex h-full min-h-[150px] flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200/70 p-5 shadow-xs transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-medium ${surfaceClass}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">{label}</p>
-          <p className="mt-2 text-3xl font-bold tabular-nums tracking-tight text-neutral-900">{value}</p>
-          <p className="mt-1 text-[13px] leading-snug text-neutral-500">{hint}</p>
+          <p className="text-[12px] font-bold tracking-tight text-neutral-700">{label}</p>
+          <p className="mt-4 text-[2.35rem] font-bold leading-none tabular-nums tracking-[-0.045em] text-neutral-900">{value}</p>
         </div>
         <div
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconBgClass} ring-1 ${accentClass}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/75 ${iconBgClass} ring-1 ${accentClass} transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105`}
         >
           <span className={iconColorClass}>{icon}</span>
         </div>
       </div>
+      <p className="mt-3 text-[13px] font-medium leading-snug text-neutral-600">{hint}</p>
     </div>
   );
 }
