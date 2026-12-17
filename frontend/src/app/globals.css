@@ -1243,16 +1243,16 @@
 }
 @media (max-width: 640px) {
   .public-reviews { padding-block: 64px 46px; }
-  .public-review-grid { height: 326px; }
-  .public-review-grid .public-review-card { top: 0; width: calc(100% - 54px); height: 310px; padding: 22px; border-radius: 16px; }
+  .public-review-grid { height: 408px; }
+  .public-review-grid .public-review-card { top: 0; width: calc(100% - 104px); height: 392px; padding: 24px; border-radius: 16px; }
   .public-review-quote-mark { top: 38px; right: 17px; font-size: 92px; }
   .public-review-copy { padding-block: 15px; }
   .public-review-headline { font-size: 25px; line-height: 1.15; }
   .public-review-body { margin-top: 13px; font-size: 14px; line-height: 1.58; }
   .public-review-read-more { min-height: 30px; margin-top: 5px; font-size: 12px; }
   .public-review-byline { font-size: 12px; }
-  .public-reveal--visible .public-review-grid .public-review-card--next { transform: translateX(calc(-50% + 35px)) rotate(2deg) scale(.94); }
-  .public-reveal--visible .public-review-grid .public-review-card--previous { transform: translateX(calc(-50% - 35px)) rotate(-2deg) scale(.9); }
+  .public-reveal--visible .public-review-grid .public-review-card--next { transform: translateX(calc(-50% + 58px)) rotate(2deg) scale(.94); }
+  .public-reveal--visible .public-review-grid .public-review-card--previous { transform: translateX(calc(-50% - 58px)) rotate(-2deg) scale(.9); }
 }
 @media (prefers-reduced-motion: reduce) {
   .public-review-grid .public-review-card,
