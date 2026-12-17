@@ -10,7 +10,7 @@ The landing page's plans section reads the Free, Pro, and Enterprise catalog fro
 
 For a self-hosted production path, environment settings, migrations, frontend deployment, verification, backups, and common failures, see the [production deployment guide](docs/production-deployment.md). It documents a deployable topology; it does not claim that this revision is already live.
 
-The [existing public demo](https://task-forge-peach.vercel.app/) accepted the repository's documented sample account on 16 December 2026 and displayed a populated workspace. It is an older deployed build; changes in review branches are not present there. The previous `task-forge-demo.vercel.app` link returns `DEPLOYMENT_NOT_FOUND` and should not be used. Do not enter real customer information in the public sample workspace.
+There is currently no hosted demo. The older public deployment has been removed. Use the local setup below to review the application until a new demo is deployed from a reviewed branch with safe sample data.
 
 ## Local setup
 
@@ -57,7 +57,7 @@ To stop the stack without deleting local test data, run `docker compose down`. T
 | Collaboration | Socket.IO room membership and asynchronous jobs | Multi-instance delivery and reconnect audit |
 | Notifications | Org-scoped API reads and updates | Persisted bell hydration and complete UI lifecycle |
 | Billing | Free workspaces start without Stripe keys; Stripe test API credentials were checked locally | Stripe webhook and checkout test, Safepay subscription flow |
-| Deployment | Existing older public demo responds | Reproducible deployment of this revision and safe data reset |
+| Deployment | Local Docker Compose setup is documented | Reproducible hosted deployment of this revision and safe data reset |
 
 Paid billing is unavailable until provider keys, plans, webhooks, and sandbox tests are configured. Do not treat the existing code as a live payment integration.
 

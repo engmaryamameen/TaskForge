@@ -1,5 +1,0 @@
-{
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build",
-  "ignoreCommand": "sh scripts/vercel-ignore-build.sh"
-}
