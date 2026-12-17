@@ -163,14 +163,14 @@ export default function HomePage() {
     <div className="public-home min-h-dvh bg-[linear-gradient(180deg,#0C111D_0%,#1E5D5C_1024px)] text-white">
         <nav aria-label="Floating navigation" aria-hidden={!showFloatingNav} inert={!showFloatingNav} className={`public-floating-nav fixed inset-x-0 top-0 z-50 mx-auto flex min-h-[76px] w-full items-center justify-between gap-2 rounded-none border-x-0 border-t-0 px-5 text-white transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:min-h-[90px] sm:px-9 md:inset-x-6 md:top-5 md:min-h-[72px] md:w-[calc(100vw-48px)] md:rounded-full md:border md:py-1.5 md:pl-7 md:pr-2 lg:w-[calc(100vw-96px)] lg:max-w-[1652px] ${showFloatingNav ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-3 scale-[0.985] opacity-0'}`}>
           <Link href="/" aria-label="TaskForge home" className="inline-flex min-h-11 shrink-0 items-center"><Wordmark inverse className="text-[22px] sm:text-[24px]" /></Link>
-          <div className="ml-auto hidden items-center gap-7 md:flex">
-            <a href="#why-taskforge" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]">Product</a>
-            <a href="#why-taskforge" aria-label="How it works" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]"><span className="sm:hidden">How</span><span className="hidden sm:inline">How it works</span></a>
-            <a href="#reviews" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]">Reviews</a>
-            <a href="#plans" className="public-nav-link inline-flex min-h-10 shrink-0 items-center text-[12px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:text-[14px]">Plans</a>
+          <div className="ml-auto hidden items-center gap-6 md:flex lg:gap-8">
+            <a href="#why-taskforge" className="public-nav-link inline-flex min-h-12 shrink-0 items-center text-[16px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white">Product</a>
+            <a href="#why-taskforge" className="public-nav-link inline-flex min-h-12 shrink-0 items-center text-[16px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white">How it works</a>
+            <a href="#reviews" className="public-nav-link inline-flex min-h-12 shrink-0 items-center text-[16px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white">Reviews</a>
+            <a href="#plans" className="public-nav-link inline-flex min-h-12 shrink-0 items-center text-[16px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white">Plans</a>
           </div>
           <div className="flex items-center gap-3 sm:gap-5 md:gap-6 lg:ml-8">
-            <Link href="/login" className="public-nav-link hidden min-h-11 shrink-0 items-center text-[13px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:inline-flex md:text-[14px]">Sign in</Link>
+            <Link href="/login" className="public-nav-link hidden min-h-12 shrink-0 items-center text-[13px] font-medium text-[#D2E4E3] transition-colors duration-300 hover:text-white sm:inline-flex md:text-[16px]">Sign in</Link>
             <Link href="/register" className="public-primary-button inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-4 text-[12px] font-semibold text-[#0C3038] sm:px-5 sm:text-[13px] md:min-h-12 md:px-6 md:text-[14px]">Get started<span aria-hidden="true" className="public-arrow-icon ml-2" /></Link>
           </div>
         </nav>
@@ -184,14 +184,14 @@ export default function HomePage() {
 
             <header ref={headerRef} className="relative z-10 mx-auto flex h-[76px] max-w-[1440px] items-center gap-5 px-5 sm:h-[90px] sm:px-9 lg:px-12">
               <Link href="/" aria-label="TaskForge home" className="shrink-0"><Wordmark inverse className="text-[22px] sm:text-[24px]" /></Link>
-              <nav className="ml-auto hidden items-center gap-8 text-[13px] font-medium text-[#C2D6D7] md:flex" aria-label="Main navigation">
-                <a href="#why-taskforge" className="public-nav-link inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white">Product</a>
-                <a href="#why-taskforge" className="public-nav-link inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white">How it works</a>
-                <a href="#reviews" className="public-nav-link inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white">Reviews</a>
-                <a href="#plans" className="public-nav-link inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white">Plans</a>
+              <nav className="ml-auto hidden items-center gap-6 text-[16px] font-medium text-[#C2D6D7] md:flex lg:gap-8" aria-label="Main navigation">
+                <a href="#why-taskforge" className="public-nav-link inline-flex min-h-12 items-center transition-colors duration-300 hover:text-white">Product</a>
+                <a href="#why-taskforge" className="public-nav-link inline-flex min-h-12 items-center transition-colors duration-300 hover:text-white">How it works</a>
+                <a href="#reviews" className="public-nav-link inline-flex min-h-12 items-center transition-colors duration-300 hover:text-white">Reviews</a>
+                <a href="#plans" className="public-nav-link inline-flex min-h-12 items-center transition-colors duration-300 hover:text-white">Plans</a>
               </nav>
               <div className="ml-auto flex items-center justify-end gap-3 sm:gap-5 md:ml-3 lg:ml-8">
-                <Link href="/login" className="public-nav-link hidden min-h-11 items-center text-[13px] font-semibold text-[#C2D6D7] transition-colors duration-300 hover:text-white sm:inline-flex">Sign in</Link>
+                <Link href="/login" className="public-nav-link hidden min-h-12 items-center text-[13px] font-semibold text-[#C2D6D7] transition-colors duration-300 hover:text-white sm:inline-flex md:text-[16px]">Sign in</Link>
                 <Link href="/register" className="public-primary-button inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-4 text-[12px] font-semibold text-[#0C3038] sm:px-5 sm:text-[13px]">Get started<span aria-hidden="true" className="public-arrow-icon ml-2" /></Link>
               </div>
             </header>
