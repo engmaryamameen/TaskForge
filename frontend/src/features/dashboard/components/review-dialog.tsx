@@ -68,14 +68,17 @@ export function ReviewDialog({ isOpen, onClose }: ReviewDialogProps) {
       ) : (
         <form id="dashboard-review-form" onSubmit={submit} className="space-y-5">
           <p className="text-sm text-neutral-600">Submitting as <strong className="font-semibold text-neutral-900">{user?.firstName} {user?.lastName}</strong></p>
-          <label className="block text-sm font-medium text-neutral-800">
-            What are you reviewing?
-            <select className={fieldClass} value={reviewType} onChange={(event) => setReviewType(event.target.value as ReviewType)}>
-              <option value="planning">Planning</option>
-              <option value="collaboration">Collaboration</option>
-              <option value="delivery">Delivery</option>
-            </select>
-          </label>
+          <fieldset>
+            <legend className="text-sm font-medium text-neutral-800">What are you reviewing?</legend>
+            <div className="mt-2 grid grid-cols-3 gap-2" aria-label="Review category">
+              {(['planning', 'collaboration', 'delivery'] as const).map((type) => (
+                <label key={type} className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-2 text-center text-sm font-medium capitalize transition-[background-color,border-color,color,box-shadow] duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-600 ${reviewType === type ? 'border-primary-500 bg-primary-50 text-primary-800 shadow-[inset_0_0_0_1px_rgba(13,148,136,.2)]' : 'border-neutral-200 bg-white text-neutral-600 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-800'}`}>
+                  <input type="radio" name="reviewType" value={type} checked={reviewType === type} onChange={() => setReviewType(type)} className="sr-only" />
+                  {type}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <label className="block text-sm font-medium text-neutral-800">
             Headline
             <input className={fieldClass} required minLength={8} maxLength={120} value={headline} onChange={(event) => setHeadline(event.target.value)} placeholder="What changed for your team?" />
