@@ -12,7 +12,7 @@ import { useOrgMembers } from '@/features/organizations/hooks/useOrganizations';
 import { useUpdateTask } from '@/features/tasks/hooks/useTasks';
 import { Badge } from '@/components/ui/badge';
 import { Select } from '@/components/ui/select';
-import { IconMenu } from '@/components/icons';
+import { BoardGripIcon } from '@/shared/assets/board-icons';
 import { useToast } from '@/components/toast/toast-provider';
 
 interface TaskBoardCardProps {
@@ -75,49 +75,41 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
     <div
       ref={setNodeRef}
       style={style}
-      className={`group rounded-lg border bg-white transition-all select-none ${
+      className={`group overflow-hidden rounded-xl border bg-white transition-[border-color,box-shadow] select-none ${
         isDragging
           ? 'border-primary-300 shadow-medium ring-2 ring-primary-100'
           : 'border-neutral-200/90 shadow-xs hover:border-neutral-300 hover:shadow-soft'
       }`}
     >
-      <div className="flex gap-0">
-        <button
-          type="button"
-          className="hidden shrink-0 cursor-grab touch-none rounded-l-lg border-r border-neutral-100 px-1.5 py-3 text-neutral-300 hover:bg-neutral-50 active:cursor-grabbing md:block"
-          aria-label="Drag to move task"
-          {...attributes}
-          {...listeners}
-        >
-          <IconMenu className="h-4 w-4 -rotate-90" />
-        </button>
-
-        <div className="min-w-0 flex-1">
+      <div className="min-w-0">
+        <div className="flex items-start gap-1 px-3 pt-3">
           <button
             type="button"
-            className="w-full cursor-pointer px-2 py-3 text-left"
+            className="min-h-11 min-w-0 flex-1 cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-primary-600"
             onClick={() => onOpenDetails(task)}
           >
-            <div className="flex items-start justify-between gap-2">
-              <p className="text-[13px] font-semibold leading-snug text-neutral-900">{task.title}</p>
-              <Badge variant={priorityConfig.variant} className="shrink-0 text-[10px]">
-                {formatTaskPriority(task.priority)}
-              </Badge>
-            </div>
-
-            {dueLabel && (
-              <p
-                className={`mt-2 text-[11px] font-medium ${
-                  dueUrgent ? 'text-danger-600' : 'text-neutral-500'
-                }`}
-              >
-                {dueLabel}
-              </p>
-            )}
+            <p className="text-sm font-semibold leading-snug text-neutral-900 transition-colors group-hover:text-primary-800">{task.title}</p>
           </button>
+          <button
+            type="button"
+            className="flex h-11 w-8 shrink-0 cursor-grab touch-none items-start justify-center rounded-md pt-1.5 text-neutral-400 transition-colors hover:bg-neutral-50 hover:text-neutral-700 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-primary-600"
+            aria-label={`Drag ${task.title} to another column`}
+            {...attributes}
+            {...listeners}
+          >
+            <BoardGripIcon className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
+          <Badge variant={priorityConfig.variant} className="text-[10px]">
+            {formatTaskPriority(task.priority)}
+          </Badge>
+          {dueLabel && <span className={`text-[11px] font-medium ${dueUrgent ? 'text-danger-600' : 'text-neutral-500'}`}>{dueLabel}</span>}
+        </div>
 
           <div
-            className="grid grid-cols-2 gap-2 border-t border-neutral-100 px-2 pb-2.5 pt-2 md:block md:pt-1"
+            className="grid grid-cols-2 gap-2 border-t border-neutral-100 px-3 pb-3 pt-2 md:block"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
           >
@@ -147,7 +139,6 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
               />
             </div>
           </div>
-        </div>
       </div>
 
       <button
@@ -156,7 +147,7 @@ export function TaskBoardCard({ task, onOpenDetails, onEdit }: TaskBoardCardProp
           e.stopPropagation();
           onEdit(task);
         }}
-        className="w-full cursor-pointer rounded-b-lg border-t border-neutral-100 py-2.5 text-xs font-medium text-primary-700 transition-colors hover:bg-neutral-50 md:py-1.5 md:text-[11px] md:text-neutral-400 md:opacity-0 md:transition-opacity md:group-hover:opacity-100 md:hover:text-neutral-700"
+        className="w-full min-h-10 cursor-pointer border-t border-neutral-100 py-1.5 text-[11px] font-medium text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-600"
       >
         Edit task
       </button>
