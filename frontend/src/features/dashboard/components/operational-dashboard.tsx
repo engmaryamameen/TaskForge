@@ -187,14 +187,22 @@ export function OperationalDashboard({
           className={`${panel} flex min-h-0 min-w-0 flex-col overflow-hidden lg:col-span-8 lg:h-0 lg:min-h-full`}
           aria-labelledby="priority-heading"
         >
-          <h2
-            id="priority-heading"
-            className="text-base font-bold tracking-[-.03em] text-slate-900"
-          >
-            {selectedDayLabel
-              ? `Tasks due ${selectedDayLabel}`
-              : "My priority tasks"}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <h2
+              id="priority-heading"
+              className="text-base font-bold tracking-[-.03em] text-slate-900"
+            >
+              {selectedDayLabel
+                ? `Tasks due ${selectedDayLabel}`
+                : "My priority tasks"}
+            </h2>
+            <Link
+              href="/tasks?assignee=me"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#1F7A6E] transition-colors hover:text-[#15594f] focus-visible:outline-2 focus-visible:outline-[#1F7A6E]"
+            >
+              See all {mine.length} open tasks <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
           {selectedDayLabel && (
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
               <p className="text-xs text-slate-600">
@@ -326,12 +334,6 @@ export function OperationalDashboard({
               )}
             </div>
           )}
-          <Link
-            href="/tasks?assignee=me"
-            className="mt-4 inline-flex min-h-10 shrink-0 items-center gap-2 self-start text-xs font-semibold text-[#1F7A6E] hover:underline"
-          >
-            See all {mine.length} open tasks <ArrowRight size={15} />
-          </Link>
         </section>
         <div className="grid min-w-0 content-start gap-4 lg:col-span-4">
           <section
