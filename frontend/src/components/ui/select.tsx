@@ -79,14 +79,24 @@ export function Select({
     const el = triggerRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
+    const footer = el.closest('[role="dialog"]')?.querySelector('[data-modal-footer]')?.getBoundingClientRect();
+    const lowerEdge = Math.min(window.innerHeight - 8, footer?.top ?? window.innerHeight - 8);
+    const estimatedHeight = Math.min(options.length * 36 + 8, 248);
+    const below = lowerEdge - r.bottom - 6;
+    const above = r.top - 8;
+    const opensAbove = below < estimatedHeight && above > below;
+    const availableHeight = Math.max(72, opensAbove ? above - 6 : lowerEdge - r.bottom - 6);
+    const menuHeight = Math.min(estimatedHeight, availableHeight);
     setMenuStyle({
       position: 'fixed',
-      left: r.left,
-      top: r.bottom + 4,
-      width: Math.max(r.width, size === 'sm' ? 140 : 168),
+      left: Math.max(8, Math.min(r.left, window.innerWidth - Math.max(r.width, size === 'sm' ? 140 : 168) - 8)),
+      top: opensAbove ? Math.max(8, r.top - menuHeight - 6) : r.bottom + 6,
+      width: Math.min(Math.max(r.width, size === 'sm' ? 140 : 168), window.innerWidth - 16),
+      maxHeight: menuHeight,
+      transformOrigin: opensAbove ? 'bottom' : 'top',
       zIndex: 100,
     });
-  }, [size]);
+  }, [options.length, size]);
 
   useLayoutEffect(() => {
     if (open) positionMenu();
@@ -187,9 +197,9 @@ export function Select({
         tabIndex={-1}
         style={menuStyle}
         onKeyDown={onMenuKeyDown}
-        className="overflow-hidden rounded-xl border border-neutral-200/90 bg-white py-1 shadow-overlay outline-none ring-1 ring-neutral-900/4"
+        className="select-menu-enter overflow-y-auto overscroll-contain rounded-xl border border-neutral-200/90 bg-white p-1 shadow-overlay outline-none ring-1 ring-neutral-900/4"
       >
-        <div className="max-h-[min(280px,calc(100vh-120px))] overflow-y-auto overscroll-contain px-1 py-0.5">
+        <div>
           {options.map((opt, index) => {
             const isSelected = opt.value === value;
             const isHighlighted = index === highlightedIndex;
@@ -204,10 +214,12 @@ export function Select({
                 aria-selected={isSelected}
                 disabled={opt.disabled}
                 tabIndex={-1}
-                className={`flex w-full rounded-lg px-3 py-2 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                  isHighlighted || isSelected
-                    ? 'font-semibold text-primary-700'
-                    : 'font-normal text-neutral-600 hover:text-neutral-900'
+                className={`flex min-h-9 w-full cursor-pointer items-center rounded-lg px-3 py-1.5 text-left text-sm transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40 ${
+                  isHighlighted
+                    ? 'bg-primary-50 font-medium text-primary-800'
+                    : isSelected
+                      ? 'font-medium text-primary-700'
+                      : 'font-normal text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900'
                 }`}
                 onMouseEnter={() => setHighlightedIndex(index)}
                 onClick={() => selectIndex(index)}

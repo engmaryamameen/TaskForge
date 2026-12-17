@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Calendar } from '@/components/ui/calendar';
-import { IconCalendar } from '@/components/icons';
+import { DueDateIcon } from '@/shared/assets/due-date-icon';
 import { formatLocaleShortDate, parseISODateLocal, toLocalISODateString } from '@/lib/utils/dates';
 
 function startOfMonth(d: Date): Date {
@@ -188,18 +188,16 @@ export function DatePicker({
         <span className={`min-w-0 truncate ${display ? 'text-neutral-900' : 'text-neutral-400'}`}>
           {display || placeholder}
         </span>
-        <IconCalendar className="h-5 w-5 shrink-0 text-neutral-400" />
+        <DueDateIcon className="h-5 w-5 shrink-0 text-primary-700" />
       </button>
 
       {popover}
 
-      <div className="mt-1.5 min-h-6">
-        {error ? (
-          <p className="text-xs leading-snug text-danger-600">{error}</p>
-        ) : hint ? (
-          <p className="text-xs text-neutral-500">{hint}</p>
-        ) : null}
-      </div>
+      {(error || hint) && (
+        <div className="mt-1.5">
+          {error ? <p className="text-xs leading-snug text-danger-600">{error}</p> : <p className="text-xs text-neutral-500">{hint}</p>}
+        </div>
+      )}
     </div>
   );
 }

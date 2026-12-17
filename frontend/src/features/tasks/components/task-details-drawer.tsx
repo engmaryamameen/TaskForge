@@ -12,6 +12,7 @@ import { getTaskDueLabel } from '@/features/tasks/lib/due-date-label';
 import { formatTaskPriority, formatTaskStatus } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { TaskAttachments } from './task-attachments';
+import { TaskDescription } from './task-description-editor';
 import { useUpdateTask } from '@/features/tasks/hooks/useTasks';
 import { Select } from '@/components/ui/select';
 import { TaskPriority } from '@/types';
@@ -219,7 +220,7 @@ export function TaskDetailsDrawer({
                 Description
               </h3>
               <button type="button" onClick={() => setPreviewDescription(!previewDescription)} className="mt-2 cursor-pointer text-xs font-semibold text-primary-700 hover:text-primary-800">{previewDescription ? 'Edit' : 'Preview'}</button>
-              {previewDescription ? <div className="mt-2 min-h-28 whitespace-pre-wrap rounded-xl bg-neutral-50 px-4 py-3 text-sm leading-6 text-neutral-700">{descriptionDraft || 'No description added yet.'}</div> : <textarea aria-label="Description" value={descriptionDraft} onChange={(event) => setDescriptionDraft(event.target.value)} onBlur={() => { const description = descriptionDraft.trim(); if (description !== (panelTask.description ?? '')) saveField({ description }); }} rows={5} placeholder="Add context, decisions, or notes…" className="mt-2 w-full resize-y rounded-xl border border-neutral-200 px-4 py-3 text-sm leading-6 text-neutral-700 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100" />}
+              {previewDescription ? <div className="mt-2 min-h-28 rounded-xl bg-neutral-50 px-4 py-3">{descriptionDraft ? <TaskDescription>{descriptionDraft}</TaskDescription> : <p className="text-sm text-neutral-500">No description added yet.</p>}</div> : <textarea aria-label="Description" value={descriptionDraft} onChange={(event) => setDescriptionDraft(event.target.value)} onBlur={() => { const description = descriptionDraft.trim(); if (description !== (panelTask.description ?? '')) saveField({ description }); }} rows={5} maxLength={5000} placeholder="Add context, decisions, or notes…" className="mt-2 w-full resize-y rounded-xl border border-neutral-200 px-4 py-3 text-sm leading-6 text-neutral-700 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100" />}
             </section>
 
             {panelTask.githubIssueUrl && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues\/[1-9][0-9]*\/?$/.test(panelTask.githubIssueUrl) && (

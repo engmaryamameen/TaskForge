@@ -77,7 +77,7 @@ export function Modal({ isOpen, onClose, title, description, children, footer, s
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className={`relative z-10 flex w-full flex-col overflow-hidden bg-white shadow-overlay transition-[transform,opacity] duration-300 ease-out max-md:max-h-[min(92dvh,100%)] max-md:rounded-b-none max-md:rounded-t-2xl md:max-h-[min(90vh,100%)] md:rounded-2xl ${sizeStyles[size]} ${panelMotion}`}
+        className={`relative z-10 flex min-h-0 w-full flex-col overflow-hidden bg-white shadow-overlay transition-[transform,opacity] duration-300 ease-out max-md:max-h-[92dvh] max-md:rounded-b-none max-md:rounded-t-2xl md:max-h-[90dvh] md:rounded-2xl ${sizeStyles[size]} ${panelMotion}`}
       >
         {/* Header */}
         <div className="flex shrink-0 items-start justify-between border-b border-neutral-100 px-6 py-4 max-md:pt-5">
@@ -100,7 +100,7 @@ export function Modal({ isOpen, onClose, title, description, children, footer, s
 
         {/* Body — scrolls when content is tall */}
         <div
-          className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5 ${
+          className={`min-h-0 flex-[0_1_auto] overflow-y-auto overscroll-contain px-6 py-5 ${
             !footer ? 'max-md:pb-[max(1.25rem,env(safe-area-inset-bottom))]' : ''
           }`}
         >
@@ -109,7 +109,7 @@ export function Modal({ isOpen, onClose, title, description, children, footer, s
 
         {/* Footer */}
         {footer && (
-          <div className="flex shrink-0 justify-end gap-3 border-t border-neutral-100 bg-neutral-50/50 px-6 py-4 max-md:pb-[max(1rem,env(safe-area-inset-bottom))] md:rounded-b-2xl">
+          <div data-modal-footer className="flex shrink-0 justify-end gap-3 border-t border-neutral-100 bg-neutral-50/50 px-6 py-4 max-md:pb-[max(1rem,env(safe-area-inset-bottom))] md:rounded-b-2xl">
             {footer}
           </div>
         )}

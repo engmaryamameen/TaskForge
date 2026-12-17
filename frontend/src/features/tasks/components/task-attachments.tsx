@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Paperclip, Download, Trash2, LoaderCircle } from 'lucide-react';
+import Image from 'next/image';
 import { tasksApi, type TaskAttachment } from '@/lib/api/tasks.api';
 import { useOrgWorkspaceContext } from '@/features/organizations/hooks/useOrgWorkspaceContext';
 import { useAuthStore } from '@/store/auth.store';
@@ -15,6 +16,18 @@ export function TaskAttachments({ taskId }: { taskId: string }) {
   const { currentOrganizationId, hasValidOrgContext, orgs } = useOrgWorkspaceContext();
   const user = useAuthStore((state) => state.user);
   const [error, setError] = useState('');
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+
+  useEffect(() => {
+    if (!pendingFile?.type.startsWith('image/')) {
+      setPreviewUrl('');
+      return;
+    }
+    const url = URL.createObjectURL(pendingFile);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [pendingFile]);
   const key = ['task-attachments', currentOrganizationId, taskId];
   const { data, isLoading } = useQuery({
     queryKey: key,
@@ -23,7 +36,11 @@ export function TaskAttachments({ taskId }: { taskId: string }) {
   });
   const upload = useMutation({
     mutationFn: (file: File) => tasksApi.uploadAttachment(taskId, file),
-    onSuccess: () => { setError(''); queryClient.invalidateQueries({ queryKey: key }); },
+    onSuccess: async () => {
+      setError('');
+      await queryClient.invalidateQueries({ queryKey: key });
+      setPendingFile(null);
+    },
     onError: (e: Error) => setError(e.message || 'Upload failed. Try again.'),
   });
   const remove = useMutation({
@@ -54,6 +71,7 @@ export function TaskAttachments({ taskId }: { taskId: string }) {
       return;
     }
     setError('');
+    setPendingFile(file);
     upload.mutate(file);
   }
 
@@ -71,6 +89,13 @@ export function TaskAttachments({ taskId }: { taskId: string }) {
         </button>
       </div>
       {error && <p role="alert" className="mt-3 text-sm text-danger-600">{error}</p>}
+      {pendingFile && (
+        <div className="mt-3 flex min-w-0 items-center gap-3 rounded-lg border border-primary-200 bg-primary-50/50 p-2">
+          {previewUrl ? <Image src={previewUrl} alt={`Preview of ${pendingFile.name}`} width={52} height={52} unoptimized className="h-[52px] w-[52px] shrink-0 rounded-md object-cover" /> : <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-md bg-white text-primary-700"><Paperclip className="h-5 w-5" /></span>}
+          <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-neutral-800" title={pendingFile.name}>{pendingFile.name}</p><p className="text-xs text-neutral-500">{upload.isPending ? 'Uploading…' : 'Upload failed'}</p></div>
+          {!upload.isPending && <button type="button" onClick={() => upload.mutate(pendingFile)} className="min-h-9 rounded-md px-2 text-xs font-semibold text-primary-700 hover:bg-primary-100 focus-visible:outline-2 focus-visible:outline-primary-600">Retry</button>}
+        </div>
+      )}
       {isLoading ? <div className="mt-4 space-y-3" role="status" aria-label="Loading files">{[0, 1].map((item) => <div key={item} className="flex items-center gap-3 rounded-xl border border-neutral-100 bg-white px-3 py-3"><span className="h-9 w-9 animate-pulse rounded-lg bg-neutral-100" /><span className="h-4 w-2/3 animate-pulse rounded bg-neutral-100" /></div>)}</div> : data?.length ? (
         <ul className="mt-4 divide-y divide-neutral-100 rounded-xl border border-neutral-200 bg-white">
           {data.map((file) => (
