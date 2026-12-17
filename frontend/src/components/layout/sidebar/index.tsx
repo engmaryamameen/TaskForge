@@ -110,7 +110,10 @@ export function Sidebar() {
       >
         {/* Logo */}
         <div className={`flex h-16 shrink-0 items-center gap-2.5 pl-5 pr-3 ${sidebarCollapsed ? 'md:justify-center md:px-2' : ''}`}>
-          <Link href="/dashboard" className="inline-flex min-h-11 items-center" aria-label="TaskForge dashboard"><Wordmark inverse className={`text-[21px] ${sidebarCollapsed ? 'md:hidden' : ''}`} /><TaskForgeIcon size={30} className={`hidden ${sidebarCollapsed ? 'md:inline' : ''}`} /></Link>
+          <Link href="/dashboard" className="inline-flex min-h-11 min-w-0 items-center overflow-hidden" aria-label="TaskForge dashboard">
+            <span className={sidebarCollapsed ? 'md:hidden' : ''}><Wordmark inverse className="text-[21px]" /></span>
+            {sidebarCollapsed && <span className="hidden md:flex"><TaskForgeIcon size={30} /></span>}
+          </Link>
           <button type="button" onClick={closeMobileSidebar} aria-label="Close navigation" className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#7ee1d0] md:hidden">
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

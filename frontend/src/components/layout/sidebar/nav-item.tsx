@@ -49,7 +49,7 @@ function CollapsedNavLink({ href, label, icon: Icon, isActive, onClick }: Pick<N
         aria-describedby={tooltipPosition ? tooltipId : undefined}
         className={`group relative hidden min-h-12 items-center justify-center rounded-xl transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#87e3d4] md:flex ${isActive ? 'text-[#a8f1e3]' : 'text-[#9bbabb] hover:text-[#a8f1e3] focus-visible:text-[#a8f1e3]'}`}
       >
-        <span aria-hidden="true" className={`pointer-events-none absolute inset-0 rounded-xl bg-white/10 shadow-[inset_2px_0_0_#79d8cc] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${isActive ? 'opacity-100' : '-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100'}`} />
+        <span aria-hidden="true" className={`pointer-events-none absolute inset-0 rounded-xl bg-white/10 transition-opacity duration-200 motion-reduce:transition-none ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`} />
         <Icon className="relative h-5 w-5 transition-colors duration-200" aria-hidden="true" />
       </Link>
       {tooltipPosition && createPortal(
@@ -110,7 +110,7 @@ export function NavItem({
           onClick={() => setExpanded(!expanded)}
           className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 ${
             isActive
-              ? 'bg-white/12 text-white shadow-[inset_2px_0_0_#79d8cc]'
+              ? 'bg-white/12 text-white'
               : 'text-[#bed2d2] hover:bg-white/8 hover:text-white'
           }`}
         >
@@ -164,7 +164,7 @@ export function NavItem({
       href={href}
       onClick={onClick}
       className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
-        isActive ? 'bg-white/12 font-semibold text-white shadow-[inset_2px_0_0_#79d8cc]' : 'text-[#bed2d2] hover:bg-white/8 hover:text-white'
+        isActive ? 'bg-white/12 font-semibold text-white' : 'text-[#bed2d2] hover:bg-white/8 hover:text-white'
       }`}
     >
       <Icon className={`h-[18px] w-[18px] shrink-0 transition-colors ${isActive ? 'text-[#8be3d4]' : 'text-[#8dadb2]'}`} />

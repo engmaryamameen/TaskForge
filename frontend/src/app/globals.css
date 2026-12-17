@@ -891,6 +891,18 @@
   }
 }
 
+@keyframes empty-deadline-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-deadline-enter { animation: empty-deadline-enter 360ms cubic-bezier(.22, 1, .36, 1) both; }
+.empty-deadline-orbit { transform-origin: 146px 84px; animation: empty-deadline-enter 480ms cubic-bezier(.22, 1, .36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-deadline-enter, .empty-deadline-orbit { animation: none; }
+}
+
 @keyframes toast-progress-fill {
   from {
     transform: scaleX(0);

@@ -21,6 +21,10 @@ function statusColor(status: TaskStatus): string {
       return 'border-0 bg-neutral-100 text-neutral-600';
     case TaskStatus.IN_PROGRESS:
       return 'border-0 bg-primary-50 text-primary-700';
+    case TaskStatus.READY_FOR_REVIEW:
+    case TaskStatus.READY_FOR_QA:
+    case TaskStatus.IN_QA:
+      return 'border-0 bg-amber-50 text-amber-800';
     case TaskStatus.DONE:
       return 'border-0 bg-green-50 text-green-700';
   }

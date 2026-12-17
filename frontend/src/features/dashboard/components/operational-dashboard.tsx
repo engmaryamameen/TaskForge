@@ -18,6 +18,8 @@ import {
   resolveActorDisplayName,
 } from "@/features/dashboard/lib/activity-format";
 import { useToast } from "@/components/toast/toast-provider";
+import { TaskDetailsDrawer } from "@/features/tasks/components/task-details-drawer";
+import { EmptyDeadlineIllustration } from "@/shared/assets/empty-deadline-illustration";
 
 type Props = {
   projects: Project[];
@@ -27,8 +29,7 @@ type Props = {
   currentUserId?: string;
 };
 type Filter = "all" | "today" | "high" | "overdue";
-const panel =
-  "rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,.035)]";
+const panel = "rounded-xl bg-white p-5 shadow-[0_5px_24px_rgba(15,23,42,.075)]";
 const dayKey = (value: string) => value.slice(0, 10);
 const localDayKey = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -113,6 +114,14 @@ export function OperationalDashboard({
 }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const [detailsTask, setDetailsTask] = useState<Task | null>(null);
+  const selectedDayLabel = selectedDay
+    ? new Date(`${selectedDay}T12:00:00`).toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      })
+    : null;
   const updateTask = useUpdateTask();
   const toast = useToast();
   const open = tasks.filter((t) => t.status !== "done");
@@ -196,17 +205,33 @@ export function OperationalDashboard({
           rate={rate}
         />
       </section>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,1fr)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,1fr)]">
         <section
-          className={`${panel} min-w-0`}
+          className={`${panel} flex min-w-0 flex-col lg:h-[34rem]`}
           aria-labelledby="priority-heading"
         >
           <h2
             id="priority-heading"
             className="text-base font-bold tracking-[-.03em] text-slate-900"
           >
-            My priority tasks
+            {selectedDayLabel
+              ? `Tasks due ${selectedDayLabel}`
+              : "My priority tasks"}
           </h2>
+          {selectedDayLabel && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="text-xs text-slate-600">
+                Showing your open tasks due on {selectedDayLabel}.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedDay(null)}
+                className="min-h-8 cursor-pointer text-xs font-semibold text-[#1F7A6E] hover:text-[#15594f] focus-visible:outline-2 focus-visible:outline-[#1F7A6E]"
+              >
+                Clear date filter
+              </button>
+            </div>
+          )}
           <div
             role="tablist"
             aria-label="Task filters"
@@ -236,8 +261,8 @@ export function OperationalDashboard({
             ))}
           </div>
           {visible.length ? (
-            <ul className="divide-y divide-slate-100">
-              {visible.slice(0, 6).map((t) => (
+            <ul className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto px-1.5 [scrollbar-color:#a8cbc7_transparent]">
+              {visible.map((t) => (
                 <li
                   key={t.id}
                   className="flex min-h-12 items-center gap-3 py-2"
@@ -258,17 +283,24 @@ export function OperationalDashboard({
                         },
                       )
                     }
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-300 text-transparent hover:border-[#1F7A6E] hover:text-[#1F7A6E] focus-visible:outline-2 focus-visible:outline-[#1F7A6E]"
+                    className="group flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-transparent transition-[background-color,border-color,color,transform] duration-200 hover:scale-110 hover:border-[#1F7A6E] hover:bg-[#e9f6f2] hover:text-[#1F7A6E] focus-visible:outline-2 focus-visible:outline-[#1F7A6E] disabled:cursor-wait disabled:opacity-50 motion-reduce:transform-none"
                   >
                     <Check size={15} />
                   </button>
-                  <Link
-                    href={`/projects/${t.projectId}`}
-                    className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 hover:text-[#1F7A6E] hover:underline"
+                  <button
+                    type="button"
+                    onClick={() => setDetailsTask(t)}
+                    className="min-w-0 flex-1 cursor-pointer truncate text-left text-sm font-medium text-slate-900 transition-colors hover:text-[#1F7A6E] focus-visible:outline-2 focus-visible:outline-[#1F7A6E]"
                   >
                     {t.title}
-                  </Link>
-                  <span className="hidden max-w-28 truncate rounded-full bg-slate-100 px-2 py-1 text-[11px] text-slate-600 sm:block">
+                  </button>
+                  <span
+                    className="hidden min-w-0 max-w-[min(34%,16rem)] shrink-0 truncate rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-600 sm:block"
+                    title={
+                      projects.find((p) => p.id === t.projectId)?.name ??
+                      "Project"
+                    }
+                  >
                     {projects.find((p) => p.id === t.projectId)?.name ??
                       "Project"}
                   </span>
@@ -284,158 +316,193 @@ export function OperationalDashboard({
               ))}
             </ul>
           ) : (
-            <p className="py-9 text-sm text-slate-500">
-              {mine.length
-                ? "No tasks match this filter."
-                : "No tasks assigned to you yet."}
-            </p>
+            <div
+              key={`${selectedDay ?? "none"}-${filter}`}
+              className="empty-deadline-enter flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-5 text-center"
+            >
+              <EmptyDeadlineIllustration />
+              <h3 className="mt-2 text-base font-bold tracking-[-.02em] text-slate-900">
+                {selectedDayLabel
+                  ? "A clear day ahead"
+                  : mine.length
+                    ? "Nothing in this view"
+                    : "Your list is clear"}
+              </h3>
+              <p className="mt-1 max-w-sm text-sm leading-6 text-slate-600">
+                {selectedDayLabel
+                  ? `No open tasks are due on ${selectedDayLabel}. Try another day or return to all tasks.`
+                  : mine.length
+                    ? "No open tasks match this filter. Choose another view to find your work."
+                    : "Tasks assigned to you will appear here."}
+              </p>
+              {(selectedDay || filter !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDay(null);
+                    setFilter("all");
+                  }}
+                  className="mt-3 min-h-10 cursor-pointer rounded-full bg-[#e8f6f2] px-4 text-xs font-bold text-[#15594f] transition-colors hover:bg-[#d7f0e9] focus-visible:outline-2 focus-visible:outline-[#1F7A6E]"
+                >
+                  Show all my tasks
+                </button>
+              )}
+            </div>
           )}
           <Link
             href="/tasks?assignee=me"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#1F7A6E] hover:underline"
+            className="mt-4 inline-flex min-h-10 shrink-0 items-center gap-2 self-start text-xs font-semibold text-[#1F7A6E] hover:underline"
           >
             See all {mine.length} open tasks <ArrowRight size={15} />
           </Link>
         </section>
-        <section
-          className={`${panel} min-w-0`}
-          aria-labelledby="projects-heading"
-        >
-          <h2
-            id="projects-heading"
-            className="text-base font-bold tracking-[-.03em] text-slate-900"
+        <div className="grid min-w-0 gap-5">
+          <section
+            className={`${panel} min-w-0`}
+            aria-labelledby="projects-heading"
           >
-            Active projects ({projects.length})
-          </h2>
-          {projects.length ? (
-            <ul className="mt-4 divide-y divide-slate-100">
-              {projects.slice(0, 4).map((p) => {
-                const list = tasks.filter((t) => t.projectId === p.id);
-                const progress = list.length
-                  ? Math.round(
-                      (list.filter((t) => t.status === "done").length /
-                        list.length) *
-                        100,
-                    )
-                  : 0;
-                return (
-                  <li key={p.id} className="py-3 first:pt-0">
-                    <Link
-                      href={`/projects/${p.id}`}
-                      className="block truncate text-sm font-semibold text-slate-900 hover:text-[#1F7A6E]"
-                    >
-                      {p.name}
-                    </Link>
-                    <div className="mt-2 flex items-center gap-2">
-                      <span className="text-xs font-semibold tabular-nums text-[#1F7A6E]">
-                        {progress}%
-                      </span>
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-                        <div
-                          className="h-full rounded-full bg-[#1F7A6E] transition-[width] duration-500"
-                          style={{ width: `${progress}%` }}
-                        />
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <h2
+                id="projects-heading"
+                className="text-base font-bold tracking-[-.03em] text-slate-900"
+              >
+                Active projects ({projects.length})
+              </h2>
+              <Link
+                href="/projects"
+                className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#1F7A6E] transition-colors hover:text-[#15594f] focus-visible:outline-2 focus-visible:outline-[#1F7A6E]"
+              >
+                View all <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            {projects.length ? (
+              <ul className="mt-4 divide-y divide-slate-100">
+                {projects.slice(0, 4).map((p) => {
+                  const list = tasks.filter((t) => t.projectId === p.id);
+                  const progress = list.length
+                    ? Math.round(
+                        (list.filter((t) => t.status === "done").length /
+                          list.length) *
+                          100,
+                      )
+                    : 0;
+                  return (
+                    <li key={p.id} className="py-3 first:pt-0">
+                      <Link
+                        href={`/projects/${p.id}`}
+                        className="block truncate text-sm font-semibold text-slate-900 hover:text-[#1F7A6E]"
+                      >
+                        {p.name}
+                      </Link>
+                      <div className="mt-2 flex items-center gap-2">
+                        <span className="text-xs font-semibold tabular-nums text-[#1F7A6E]">
+                          {progress}%
+                        </span>
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className="h-full rounded-full bg-[#1F7A6E] transition-[width] duration-500"
+                            style={{ width: `${progress}%` }}
+                          />
+                        </div>
                       </div>
-                    </div>
-                    <p className="mt-1 text-right text-[11px] text-slate-500">
-                      {list.length} tasks
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="py-9 text-sm text-slate-500">
-              Projects you create will appear here.
-            </p>
-          )}
-          <Link
-            href="/projects"
-            className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#1F7A6E] hover:underline"
-          >
-            View all projects <ArrowRight size={15} />
-          </Link>
-        </section>
-      </div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,1fr)]">
-        <section className={panel} aria-labelledby="recent-heading">
-          <div className="flex items-center justify-between">
+                      <p className="mt-1 text-right text-[11px] text-slate-500">
+                        {list.length} tasks
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="py-9 text-sm text-slate-500">
+                Projects you create will appear here.
+              </p>
+            )}
+          </section>
+          <section className={panel} aria-labelledby="deadlines-heading">
             <h2
-              id="recent-heading"
+              id="deadlines-heading"
               className="text-base font-bold tracking-[-.03em] text-slate-900"
             >
-              Recent activity
+              7-day deadlines
             </h2>
-            <Link
-              href="/activity"
-              className="text-xs font-semibold text-[#1F7A6E] hover:underline"
-            >
-              All activity →
-            </Link>
-          </div>
-          {activities.length ? (
-            <ol className="mt-4 divide-y divide-slate-100">
-              {activities.slice(0, 4).map((a) => (
-                <li key={a.id} className="flex items-start gap-3 py-2 text-sm">
-                  <ActivityIcon
-                    size={16}
-                    className="mt-0.5 shrink-0 text-[#1F7A6E]"
-                  />
-                  <span className="min-w-0 flex-1 text-slate-700">
-                    {formatActivityLine(
-                      a,
-                      resolveActorDisplayName(
-                        a.triggeredBy,
-                        names,
-                        currentUserId,
-                      ),
-                    )}
-                  </span>
-                  <time className="shrink-0 text-[11px] text-slate-400">
-                    {formatRelative(a.createdAt)}
-                  </time>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="py-8 text-sm text-slate-500">
-              Recent workspace changes will appear here.
+            <p className="mt-1 text-xs text-slate-500">
+              Select a day to filter your due tasks.
             </p>
-          )}
-        </section>
-        <section className={panel} aria-labelledby="deadlines-heading">
+            <div className="mt-5 grid grid-cols-7 gap-1">
+              {week.map((d) => (
+                <button
+                  key={d.key}
+                  type="button"
+                  onClick={() => {
+                    setSelectedDay(selectedDay === d.key ? null : d.key);
+                    setFilter("all");
+                  }}
+                  aria-pressed={selectedDay === d.key}
+                  aria-label={`${d.name} ${d.date}, ${mine.filter((t) => t.dueDate && dayKey(t.dueDate) === d.key).length} tasks due`}
+                  className={`flex min-h-16 flex-col items-center justify-center rounded-lg border text-xs ${selectedDay === d.key ? "border-[#1F7A6E] bg-[#ECF8F5] text-[#175F56]" : "border-slate-200 text-slate-600 hover:border-[#1F7A6E]"}`}
+                >
+                  <span>{d.name}</span>
+                  <strong className="mt-1 tabular-nums">{d.date}</strong>
+                  <span
+                    className={`mt-1 h-1 w-1 rounded-full ${mine.some((t) => t.dueDate && dayKey(t.dueDate) === d.key) ? "bg-[#1F7A6E]" : "bg-transparent"}`}
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+      <section className={panel} aria-labelledby="recent-heading">
+        <div className="flex items-center justify-between">
           <h2
-            id="deadlines-heading"
+            id="recent-heading"
             className="text-base font-bold tracking-[-.03em] text-slate-900"
           >
-            7-day deadlines
+            Recent activity
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Select a day to filter your due tasks.
-          </p>
-          <div className="mt-5 grid grid-cols-7 gap-1">
-            {week.map((d) => (
-              <button
-                key={d.key}
-                type="button"
-                onClick={() => {
-                  setSelectedDay(selectedDay === d.key ? null : d.key);
-                  setFilter("all");
-                }}
-                aria-pressed={selectedDay === d.key}
-                aria-label={`${d.name} ${d.date}, ${mine.filter((t) => t.dueDate && dayKey(t.dueDate) === d.key).length} tasks due`}
-                className={`flex min-h-16 flex-col items-center justify-center rounded-lg border text-xs ${selectedDay === d.key ? "border-[#1F7A6E] bg-[#ECF8F5] text-[#175F56]" : "border-slate-200 text-slate-600 hover:border-[#1F7A6E]"}`}
-              >
-                <span>{d.name}</span>
-                <strong className="mt-1 tabular-nums">{d.date}</strong>
-                <span
-                  className={`mt-1 h-1 w-1 rounded-full ${mine.some((t) => t.dueDate && dayKey(t.dueDate) === d.key) ? "bg-[#1F7A6E]" : "bg-transparent"}`}
+          <Link
+            href="/activity"
+            className="text-xs font-semibold text-[#1F7A6E] hover:underline"
+          >
+            All activity →
+          </Link>
+        </div>
+        {activities.length ? (
+          <ol className="mt-4 divide-y divide-slate-100">
+            {activities.slice(0, 4).map((a) => (
+              <li key={a.id} className="flex items-start gap-3 py-2 text-sm">
+                <ActivityIcon
+                  size={16}
+                  className="mt-0.5 shrink-0 text-[#1F7A6E]"
                 />
-              </button>
+                <span className="min-w-0 flex-1 text-slate-700">
+                  {formatActivityLine(
+                    a,
+                    resolveActorDisplayName(
+                      a.triggeredBy,
+                      names,
+                      currentUserId,
+                    ),
+                  )}
+                </span>
+                <time className="shrink-0 text-[11px] text-slate-400">
+                  {formatRelative(a.createdAt)}
+                </time>
+              </li>
             ))}
-          </div>
-        </section>
-      </div>
+          </ol>
+        ) : (
+          <p className="py-8 text-sm text-slate-500">
+            Recent workspace changes will appear here.
+          </p>
+        )}
+      </section>
+      <TaskDetailsDrawer
+        task={detailsTask}
+        isOpen={!!detailsTask}
+        onClose={() => setDetailsTask(null)}
+        onEdit={() => {}}
+      />
     </div>
   );
 }
