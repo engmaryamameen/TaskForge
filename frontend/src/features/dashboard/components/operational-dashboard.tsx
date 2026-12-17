@@ -22,6 +22,7 @@ import {
 import { useToast } from "@/components/toast/toast-provider";
 import { TaskDetailsDrawer } from "@/features/tasks/components/task-details-drawer";
 import { EmptyDeadlineIllustration } from "@/shared/assets/empty-deadline-illustration";
+import { WavyProgress } from "@/shared/assets/wavy-progress";
 
 type Props = {
   projects: Project[];
@@ -75,33 +76,7 @@ function Kpi({
         <strong className="text-3xl font-bold tracking-[-.03em] tabular-nums text-slate-900">
           {value}
         </strong>
-        {rate !== undefined && (
-          <svg
-            viewBox="0 0 44 44"
-            className="h-10 w-10 -rotate-90"
-            aria-hidden="true"
-          >
-            <circle
-              cx="22"
-              cy="22"
-              r="17"
-              fill="none"
-              stroke="#E2E8F0"
-              strokeWidth="5"
-            />
-            <circle
-              cx="22"
-              cy="22"
-              r="17"
-              fill="none"
-              stroke="#1F7A6E"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeDasharray={`${rate * 1.068} 107`}
-              className="transition-all duration-500"
-            />
-          </svg>
-        )}
+        {rate !== undefined && <WavyProgress value={rate} />}
       </div>
       <p className="mt-2 text-xs text-slate-500">{detail}</p>
     </div>
