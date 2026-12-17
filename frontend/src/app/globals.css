@@ -1,12 +1,34 @@
 @import 'tailwindcss';
 
+.taskforge-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: var(--font-jakarta), Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.taskforge-logo svg { flex: none; }
+.taskforge-logo__word strong { color: #76D7C4; font-weight: 800; }
+
+.taskforge-app { color: #0F172A; background: #F8FAFC; }
+.taskforge-app :is(a, button):focus-visible { outline-color: #1F7A6E; }
+.taskforge-app .taskforge-logo { color: #FFFFFF; }
+
+.public-review-directory-header { max-width: none !important; background: #112226; }
+.public-review-directory-header .public-review-directory-nav-link { color: #FFFFFF; }
+.public-review-directory-header .public-review-directory-nav-link:hover { color: #8EE5D4; }
+
 @layer components {
   .public-hero-heading {
     max-width: 1024px;
-    font-family: var(--font-manrope), Arial, sans-serif;
-    font-weight: 500;
+    font-family: var(--font-jakarta), Arial, sans-serif;
+    font-weight: 700;
     font-size: clamp(36px, 10vw, 72px);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     line-height: 1.08;
     background: linear-gradient(0deg, #FFFFFF -4.78%, rgba(255, 255, 255, 0) 223.03%);
     -webkit-background-clip: text;
@@ -15,7 +37,7 @@
   }
 
   .public-hero-supporting {
-    font-family: var(--font-manrope), Arial, sans-serif;
+    font-family: var(--font-jakarta), Arial, sans-serif;
     background: linear-gradient(180deg, rgba(234, 234, 234, 0.66) 0%, rgba(234, 234, 234, 0.3) 321.67%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -25,12 +47,14 @@
   @media (max-width: 639px) {
     .public-hero-heading {
       max-width: 373px;
-      font-size: 30px;
+      font-size: 45px;
       line-height: 1.05;
+      font-weight: 700;
+
     }
 
     .public-hero-description {
-      font-family: var(--font-manrope), Arial, sans-serif;
+      font-family: var(--font-jakarta), Arial, sans-serif;
       background: linear-gradient(180deg, #EAEAEA 0%, rgba(234, 234, 234, 0) 321.67%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -610,7 +634,16 @@
 /* ─── TaskForge Premium Design System ─── */
 @theme {
   /* Shared TaskForge typeface for product and public pages. */
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-background: #F8FAFC;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-elevated: #F1F5F9;
+  --color-brand-accent: #76D7C4;
+  --color-brand-accent-bright: #8EE5D4;
+  --color-brand-text: #FFFFFF;
+  --color-brand-muted: #9FB3B7;
+  --color-brand-border: rgba(118, 215, 196, 0.16);
 
   /* Primary — the same deep teal and mint used across TaskForge's public pages. */
   --color-primary-50: #ECF8F5;
@@ -618,10 +651,10 @@
   --color-primary-200: #AFE4D9;
   --color-primary-300: #83D8CA;
   --color-primary-400: #62C7B8;
-  --color-primary-500: #35A89A;
-  --color-primary-600: #168D82;
-  --color-primary-700: #13766E;
-  --color-primary-800: #1E5D5C;
+  --color-primary-500: #1F7A6E;
+  --color-primary-600: #1F7A6E;
+  --color-primary-700: #175F56;
+  --color-primary-800: #358F84;
   --color-primary-900: #173A3B;
 
   /* Neutral — refined slate grays */
@@ -765,7 +798,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--color-brand-accent);
     outline-offset: 2px;
   }
 
@@ -1084,7 +1117,7 @@
 .public-plans-heading { max-width: 660px; margin: 0 auto 48px; text-align: center; }
 .public-plans-eyebrow { color: #91e6d7; font-size: 11px; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
 .public-plans-heading h2 { margin-top: 15px; color: #f9fffd; font-size: clamp(38px, 4.5vw, 62px); font-weight: 570; line-height: 1.08; letter-spacing: -.055em; }
-.public-plans-heading > p:last-child { margin-top: 18px; color: #c3dcd8; font-size: 17px; line-height: 1.65; }
+.public-plans-heading > p:last-child { margin-top: 2px; color: #c3dcd8; font-size: 15px; line-height: 1.65; }
 .public-plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
 .public-plan { display: flex; min-height: 345px; flex-direction: column; padding: 32px; border: 1px solid rgba(190,237,226,.22); border-radius: 21px; background: rgba(235,255,250,.055); color: #e8f4f0; box-shadow: 0 18px 38px rgba(3,27,30,.08); transition: transform 500ms cubic-bezier(.2,.7,.2,1), background 300ms ease, box-shadow 300ms ease; }
 .public-plan:hover { transform: translateY(-7px); background: rgba(235,255,250,.085); box-shadow: 0 24px 48px rgba(3,27,30,.17); }
@@ -1172,9 +1205,9 @@
 .public-final-cta-inner { display: flex; min-height: 370px; flex-direction: column; align-items: center; justify-content: center; padding: 67px 30px; background: linear-gradient(115deg, rgba(233,255,248,.075), rgba(233,255,248,.04) 48%, rgba(85,190,174,.1)); text-align: center; }
 .public-final-cta-eyebrow { color: #a0e9dc; font-size: 11px; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
 .public-final-cta h2 { margin-top: 14px; color: #fbfffd; font-size: clamp(34px, 3.8vw, 49px); font-weight: 580; line-height: 1.1; letter-spacing: -.045em; }
-.public-final-cta-inner > p:not(.public-final-cta-eyebrow) { max-width: 620px; margin-top: 15px; color: #c6e1da; font-size: 16px; line-height: 1.6; }
+.public-final-cta-inner > p:not(.public-final-cta-eyebrow) { max-width: 620px; margin-top: 4px; color: #c6e1da; font-size: 14px; line-height: 1.6; }
 .public-final-cta-button { display: inline-flex; min-height: 51px; align-items: center; gap: 15px; margin-top: 29px; padding: 0 29px; border-radius: 999px; color: #113b3c; font-size: 14px; font-weight: 700; }
-@media (max-width: 640px) { .public-plans { padding-bottom: 48px; } .public-final-cta-inner { min-height: 310px; padding: 48px 21px; } .public-final-cta-inner > p:not(.public-final-cta-eyebrow) { font-size: 14px; } }
+@media (max-width: 640px) { .public-plans { padding-bottom: 48px; } .public-final-cta-inner { min-height: 310px; padding: 48px 21px; } .public-final-cta-inner > p:not(.public-final-cta-eyebrow) { font-size: 13px; } }
 .public-footer { padding: 45px 32px 35px; background: #153c3e; }
 .public-footer-inner { display: grid; max-width: 1320px; grid-template-columns: minmax(260px,1fr) auto; column-gap: 36px; row-gap: 38px; margin: auto; }
 .public-footer-brand p { max-width: 320px; margin-top: 12px; color: #a8c9c7; font-size: 13px; line-height: 1.55; }
@@ -1243,16 +1276,16 @@
 }
 @media (max-width: 640px) {
   .public-reviews { padding-block: 64px 46px; }
-  .public-review-grid { height: 326px; }
-  .public-review-grid .public-review-card { top: 0; width: calc(100% - 54px); height: 310px; padding: 22px; border-radius: 16px; }
+  .public-review-grid { height: 408px; }
+  .public-review-grid .public-review-card { top: 0; width: calc(100% - 104px); height: 392px; padding: 24px; border-radius: 16px; }
   .public-review-quote-mark { top: 38px; right: 17px; font-size: 92px; }
   .public-review-copy { padding-block: 15px; }
   .public-review-headline { font-size: 25px; line-height: 1.15; }
   .public-review-body { margin-top: 13px; font-size: 14px; line-height: 1.58; }
   .public-review-read-more { min-height: 30px; margin-top: 5px; font-size: 12px; }
   .public-review-byline { font-size: 12px; }
-  .public-reveal--visible .public-review-grid .public-review-card--next { transform: translateX(calc(-50% + 35px)) rotate(2deg) scale(.94); }
-  .public-reveal--visible .public-review-grid .public-review-card--previous { transform: translateX(calc(-50% - 35px)) rotate(-2deg) scale(.9); }
+  .public-reveal--visible .public-review-grid .public-review-card--next { transform: translateX(calc(-50% + 58px)) rotate(2deg) scale(.94); }
+  .public-reveal--visible .public-review-grid .public-review-card--previous { transform: translateX(calc(-50% - 58px)) rotate(-2deg) scale(.9); }
 }
 @media (prefers-reduced-motion: reduce) {
   .public-review-grid .public-review-card,

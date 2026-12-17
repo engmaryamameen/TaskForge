@@ -42,7 +42,7 @@ export function DashboardHeader({ actionsDisabled, onNewProject, onNewTask, onIn
           <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">Your workspace</h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{SUBTITLE}</p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 md:hidden">
           <Button
             type="button"
             variant="secondary"

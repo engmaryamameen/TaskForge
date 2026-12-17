@@ -1,5 +1,7 @@
 'use client';
 
+import { AuthPageSkeleton } from '@/components/ui/auth-page-skeleton';
+
 import { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -177,11 +179,7 @@ function LoginPageContent() {
 export default function LoginPage() {
   return (
     <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-neutral-500">
-          Loading…
-        </div>
-      }
+      fallback={<AuthPageSkeleton />}
     >
       <LoginPageContent />
     </Suspense>

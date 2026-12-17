@@ -71,7 +71,7 @@ export function TaskAttachments({ taskId }: { taskId: string }) {
         </button>
       </div>
       {error && <p role="alert" className="mt-3 text-sm text-danger-600">{error}</p>}
-      {isLoading ? <p className="mt-4 text-sm text-neutral-500">Loading files…</p> : data?.length ? (
+      {isLoading ? <div className="mt-4 space-y-3" role="status" aria-label="Loading files">{[0, 1].map((item) => <div key={item} className="flex items-center gap-3 rounded-xl border border-neutral-100 bg-white px-3 py-3"><span className="h-9 w-9 animate-pulse rounded-lg bg-neutral-100" /><span className="h-4 w-2/3 animate-pulse rounded bg-neutral-100" /></div>)}</div> : data?.length ? (
         <ul className="mt-4 divide-y divide-neutral-100 rounded-xl border border-neutral-200 bg-white">
           {data.map((file) => (
             <li key={file.id} className="flex items-center gap-3 px-3 py-2.5">

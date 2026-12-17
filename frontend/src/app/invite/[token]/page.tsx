@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/auth.store';
 import { useAcceptInvite } from '@/features/organizations/hooks/useOrganizations';
 import { organizationsApi } from '@/lib/api/organizations.api';
 import { ApiError } from '@/types';
+import { AuthPageSkeleton } from '@/components/ui/auth-page-skeleton';
 
 function getInviteErrorMessage(error: Error): string {
   if (error instanceof ApiError) {
@@ -82,11 +83,7 @@ export default function AcceptInvitePage({
 
   // Loading
   if (validating || !hydrated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary-600 border-t-transparent" />
-      </div>
-    );
+    return <AuthPageSkeleton />;
   }
 
   // Invalid/expired invite

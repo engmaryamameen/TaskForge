@@ -200,7 +200,7 @@ export default function HomePage() {
               <h1 id="home-title" className="public-hero-heading w-full">
                 Make work visible.<br />Move it forward.
               </h1>
-              <p className="public-hero-description mt-[26px] max-w-[310px] text-[12px] leading-[20px] text-[#B7CDD0] sm:mt-6 sm:max-w-[560px] sm:text-[18px] sm:leading-[1.7]"><span className="sm:hidden">Projects, tasks, and people in one workspace.</span><span className="hidden sm:inline">Projects, tasks, and the people responsible, together in one workspace.</span></p>
+              <p className="public-hero-description mt-[10px] max-w-[310px] text-[15px] leading-[20px] text-[#B7CDD0] sm:mt-1 sm:max-w-[560px] sm:text-[14px] sm:leading-[1.7]"><span className="sm:hidden">Projects, tasks, and people in one workspace.</span><span className="hidden sm:inline">Projects, tasks, and the people responsible, together in one workspace.</span></p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:mt-9 sm:gap-3">
                 <Link href="/register" className="public-primary-button inline-flex min-h-[50px] items-center justify-center rounded-full px-7 text-[14px] font-semibold text-[#0C3038]">Create a workspace<span aria-hidden="true" className="public-arrow-icon ml-3" /></Link>
                 <Link href="/login" className="public-secondary-button inline-flex min-h-[50px] items-center justify-center rounded-full px-7 text-[14px] font-semibold text-white">Sign in</Link>
@@ -224,7 +224,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1200px]">
             <div className="text-center">
               <h2 id="why-title" className="text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.2] tracking-[-0.045em] text-[#F5FAF8]">Everything in its place.</h2>
-              <p className="mx-auto mt-3 max-w-[560px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[18px]">Plan the work, make ownership clear, and follow progress as it happens.</p>
+              <p className="mx-auto mt-0.5 max-w-[560px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[15px]">Plan the work, make ownership clear, and follow progress as it happens.</p>
             </div>
             <div className="mt-10 grid gap-4 overflow-x-clip md:mt-12 md:grid-cols-2 md:gap-7 xl:gap-x-12 xl:gap-y-8">
               {features.map((feature) => (
@@ -242,7 +242,7 @@ export default function HomePage() {
             <div className="text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#82DED3]">Getting started</p>
               <h2 id="setup-title" className="mt-3 text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.2] tracking-[-0.045em] text-[#F5FAF8]">A clear path from idea to done.</h2>
-              <p className="mx-auto mt-3 max-w-[540px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[18px]">Start small. Your workspace grows with the work.</p>
+              <p className="mx-auto mt-0.5 max-w-[540px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[15px]">Start small. Your workspace grows with the work.</p>
             </div>
             <ol ref={setupRef} className={`public-setup-steps mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-10 ${setupVisible ? 'public-setup-steps--visible' : ''}`}>
               {setupSteps.map((step) => (
@@ -265,7 +265,7 @@ export default function HomePage() {
             <div className="text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#82DED3]">Connected work</p>
               <h2 id="connections-title" className="mx-auto mt-3 max-w-[760px] text-[clamp(2.15rem,4.3vw,3.7rem)] font-medium leading-[1.08] tracking-[-0.055em] text-[#F5FAF8]">Keep the thread. <span className="text-[#91E8DA]">Move the work.</span></h2>
-              <p className="mx-auto mt-5 max-w-[560px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[18px]">Connect the issue behind a task, then share its progress with your team.</p>
+              <p className="mx-auto mt-0.5 max-w-[560px] text-[15px] leading-[1.7] text-[#BBD2D0] sm:text-[15px]">Connect the issue behind a task, then share its progress with your team.</p>
             </div>
             <div className="public-connections-list mx-auto mt-10 max-w-[840px] sm:mt-12">
               <Link href={connectionsSignInHref} className="public-connection-row" aria-label="Sign in to connect GitHub issues">
@@ -286,7 +286,7 @@ export default function HomePage() {
             <div className="mx-auto max-w-[900px] px-5 text-center sm:px-8">
               <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9BDBD1]">From the team’s point of view</p>
               <h2 id="reviews-title" className="mt-4 text-[clamp(2.2rem,4.5vw,3.8rem)] font-medium leading-[1.08] tracking-[-0.055em] text-white">A clearer day, from every seat.</h2>
-              <p className="mx-auto mt-5 max-w-[580px] text-[15px] leading-[1.7] text-[#C2DAD7] sm:text-[18px]">The same workspace, seen through planning, collaboration, and delivery.</p>
+              <p className="mx-auto mt-0.5 max-w-[580px] text-[15px] leading-[1.7] text-[#C2DAD7] sm:text-[15px]">The same workspace, seen through planning, collaboration, and delivery.</p>
             </div>
 
             {reviewsState === 'loading' && <div className="public-review-grid mt-12" aria-label="Loading sample reviews">{[0, 1, 2].map((index) => <div key={index} className="public-review-skeleton h-64 animate-pulse rounded-[16px]" />)}</div>}

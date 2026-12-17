@@ -19,8 +19,12 @@ import {
   IconCreditCard,
 } from '@/components/icons';
 import { Wordmark } from '@/components/brand/wordmark';
-import { X } from 'lucide-react';
+import { TaskForgeIcon } from '@/components/brand/taskforge-logo';
+import { LogOut, X } from 'lucide-react';
 import { matchTasksSubNav } from '@/features/tasks/lib/task-subnav-match';
+import { useTasks } from '@/features/tasks/hooks/useTasks';
+import { useAuthStore } from '@/store/auth.store';
+import { useLogout } from '@/features/auth/hooks/useAuth';
 
 const navigation = [
   {
@@ -64,6 +68,10 @@ export function Sidebar() {
   const searchParams = useSearchParams();
   const [hash, setHash] = useState('');
   const { sidebarOpen, setSidebarOpen, sidebarCollapsed } = useUIStore();
+  const user = useAuthStore((state) => state.user);
+  const { data: taskPage } = useTasks({ limit: 100 });
+  const openTaskCount = taskPage?.data?.filter((task) => task.status !== 'done').length;
+  const logout = useLogout();
 
   useEffect(() => {
     const syncHash = () => setHash(window.location.hash);
@@ -96,13 +104,13 @@ export function Sidebar() {
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col bg-[linear-gradient(165deg,#10272e_0%,#173d40_58%,#16464a_100%)] text-white shadow-xl transition-[transform,width,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:relative md:translate-x-0 md:shadow-[8px_0_32px_rgba(17,52,55,0.12)] ${sidebarCollapsed ? 'md:w-[76px]' : 'md:w-[264px]'} ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col bg-[#112226] text-white shadow-xl transition-[transform,width,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:relative md:translate-x-0 md:shadow-[8px_0_32px_rgba(17,52,55,0.12)] ${sidebarCollapsed ? 'md:w-[68px]' : 'md:w-[250px]'} ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Logo */}
         <div className={`flex h-16 shrink-0 items-center gap-2.5 pl-5 pr-3 ${sidebarCollapsed ? 'md:justify-center md:px-2' : ''}`}>
-          <Link href="/dashboard" className="inline-flex min-h-11 items-center" aria-label="TaskForge dashboard"><Wordmark inverse className={`text-[21px] ${sidebarCollapsed ? 'md:hidden' : ''}`} /><span className={`hidden text-xl font-bold tracking-tight text-[#7ee1d0] ${sidebarCollapsed ? 'md:inline' : ''}`} aria-hidden="true">T</span></Link>
+          <Link href="/dashboard" className="inline-flex min-h-11 items-center" aria-label="TaskForge dashboard"><Wordmark inverse className={`text-[21px] ${sidebarCollapsed ? 'md:hidden' : ''}`} /><TaskForgeIcon size={30} className={`hidden ${sidebarCollapsed ? 'md:inline' : ''}`} /></Link>
           <button type="button" onClick={closeMobileSidebar} aria-label="Close navigation" className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#7ee1d0] md:hidden">
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -129,11 +137,12 @@ export function Sidebar() {
                     : item.exact ? pathname === path && !hash : pathname.startsWith(path) && !hash;
                   return (
                     <div key={item.href}>
-                    <div key={item.href} className={sidebarCollapsed ? 'md:hidden' : ''}><NavItem
+                    <div className={sidebarCollapsed ? 'md:hidden' : ''}><NavItem
                       href={item.href}
                       label={item.label}
                       icon={item.icon}
                       isActive={isActive}
+                      badge={item.href === '/tasks' ? openTaskCount : undefined}
                       onClick={closeMobileSidebar}
                       subLinks={item.subLinks}
                       subLinkIsActive={
@@ -142,7 +151,7 @@ export function Sidebar() {
                           : undefined
                       }
                     /></div>
-                    {sidebarCollapsed && <div className="hidden md:block" key={`${item.href}-compact`}><NavItem href={item.href} label={item.label} icon={item.icon} isActive={isActive} collapsed /></div>}
+                    {sidebarCollapsed && <div className="hidden md:block"><NavItem href={item.href} label={item.label} icon={item.icon} isActive={isActive} collapsed /></div>}
                     </div>
                   );
                 })}
@@ -150,6 +159,12 @@ export function Sidebar() {
             </div>
           ))}
         </nav>
+
+        {user && <div className={`flex shrink-0 items-center gap-2 border-t border-white/10 px-4 py-3 ${sidebarCollapsed ? 'md:justify-center md:px-2' : ''}`}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#76D7C4] text-xs font-bold text-[#112226]" aria-hidden="true">{user.firstName.slice(0, 1)}{user.lastName.slice(0, 1)}</span>
+          <div className={`min-w-0 flex-1 ${sidebarCollapsed ? 'md:hidden' : ''}`}><p className="truncate text-xs font-semibold text-white">{user.firstName} {user.lastName}</p><p className="truncate text-[11px] text-[#9FB3B7]">{user.email}</p></div>
+          <button type="button" onClick={() => logout.mutate()} disabled={logout.isPending} aria-label="Sign out" title="Sign out" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#9FB3B7] transition-colors hover:bg-[#1B353B] hover:text-white focus-visible:outline-2 focus-visible:outline-[#76D7C4] ${sidebarCollapsed ? 'md:hidden' : ''}`}><LogOut size={17} aria-hidden="true" /></button>
+        </div>}
 
       </aside>
     </>

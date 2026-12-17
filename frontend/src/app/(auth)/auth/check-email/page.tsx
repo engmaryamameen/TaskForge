@@ -1,5 +1,7 @@
 'use client';
 
+import { AuthPageSkeleton } from '@/components/ui/auth-page-skeleton';
+
 import { Suspense, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useResendVerification, useVerifyEmail } from '@/features/auth/hooks/useAuth';
@@ -166,11 +168,7 @@ function CheckEmailContent() {
 export default function CheckEmailPage() {
   return (
     <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] text-neutral-500">
-          Loading…
-        </div>
-      }
+      fallback={<AuthPageSkeleton />}
     >
       <CheckEmailContent />
     </Suspense>

@@ -26,7 +26,7 @@ export function DashboardKpiRow({
   ];
 
   return (
-    <section aria-label="Workspace at a glance" className="overflow-hidden rounded-2xl border border-[#dce8e5] bg-white shadow-xs">
+    <section aria-label="Workspace at a glance" className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_34px_-18px_rgba(17,62,59,0.24),0_2px_8px_-4px_rgba(17,62,59,0.1)]">
       <div className="flex items-center justify-between gap-4 px-5 pb-2 pt-5 sm:px-7">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#16877b]">At a glance</p>

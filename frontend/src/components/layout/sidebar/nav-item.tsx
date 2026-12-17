@@ -116,6 +116,7 @@ export function NavItem({
         >
           <Icon className={`h-[18px] w-[18px] shrink-0 transition-colors ${isActive ? 'text-[#8be3d4]' : 'text-[#8dadb2] group-hover:text-[#8be3d4]'}`} />
           <span className={`flex-1 text-left ${isActive ? 'font-semibold' : ''}`}>{label}</span>
+          {badge !== undefined && badge > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#76D7C4] px-1.5 text-[10px] font-bold tabular-nums text-[#112226]">{badge}</span>}
           <IconChevronRight
             className={`h-3.5 w-3.5 shrink-0 text-[#93b8b9] transition-transform duration-200 ${
               expanded ? 'rotate-90' : ''
@@ -169,7 +170,7 @@ export function NavItem({
       <Icon className={`h-[18px] w-[18px] shrink-0 transition-colors ${isActive ? 'text-[#8be3d4]' : 'text-[#8dadb2]'}`} />
       <span className="flex-1">{label}</span>
       {badge !== undefined && badge > 0 && (
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-100 px-1.5 text-[10px] font-semibold text-primary-700">
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#76D7C4] px-1.5 text-[10px] font-bold tabular-nums text-[#112226]">
           {badge}
         </span>
       )}
